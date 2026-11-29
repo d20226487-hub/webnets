@@ -96,8 +96,17 @@ docker logs --tail 5 satellite-gallery        # "Gallery ready" + PHP server sta
 
 ## Updating
 
+One command does all of it: new code, the container rebuilt when the Dockerfile changed, the code re-synced, then the
+old images and week-old build cache removed.
+
 ```bash
 cd /opt/website-gallery
+sh deploy/update.sh traefik
+```
+
+By hand, the same steps:
+
+```bash
 git pull
 docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d --build
 docker compose -f docker-compose.yml -f docker-compose.traefik.yml restart gallery   # re-syncs the code
@@ -105,7 +114,8 @@ docker image prune -f                          # old images a rebuild left behin
 docker builder prune -f --filter until=168h    # build cache older than a week
 ```
 
-Disk space: images and build cache are not cleaned up by Docker itself, hence the two prune lines. Container logs are
+Disk space: images and build cache are not cleaned up by Docker itself, hence the two prune lines (the script runs them
+every time). Container logs are
 capped by the compose files (10 MB × 3 per container), and the app trims its own logs in `data/logs/` past 1 MB.
 `docker system df` shows what images, containers and build cache take.
 
