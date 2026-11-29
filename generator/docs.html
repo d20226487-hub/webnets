@@ -331,12 +331,14 @@
   </ul>
   <h3>Обновление</h3>
   <p><code>git pull</code> в папке проекта и перезапуск контейнера (<code>docker compose restart</code>). После обновления движка нажмите «Пересобрать всё» в нужных заданиях.</p>
+  <p>Если обновление пересобирает образ (<code>up -d --build</code>, на сервере), после него освободите место: <code>docker image prune -f</code> удаляет старые образы, оставшиеся от прошлых сборок (около 1,7 ГБ каждый; работающие не трогаются), <code>docker builder prune -f --filter until=168h</code> — кэш сборки старше недели. Сам Docker их не удаляет. Сколько места занимают образы и кэш, показывает <code>docker system df</code>.</p>
   <h3>Проверка сервера</h3>
   <p><code>/generator/api/health</code> показывает расширения PHP (pdo_sqlite, mbstring, iconv, ctype, zlib), права на запись в папки, базу данных, python3 и Chromium. Ошибки PHP приходят в приложение с текстом, файлом и строкой и пишутся в лог: <code>docker compose logs gallery</code>.</p>
   <h3>Данные и место на диске</h3>
   <ul>
     <li>База заданий — на томе Docker. Резервная копия: <code>docker compose cp gallery:/db/generator.sqlite ./generator-backup.sqlite</code>.</li>
     <li>Готовые сайты — в <code>dist/generated</code>, около 0,6 МБ на сайт. Удаление задания или проекта удаляет его сайты, бренды, статьи и логи.</li>
+    <li>Логи не растут бесконечно: Docker хранит вывод контейнера не больше 3 файлов по 10 МБ, а логи генератора в <code>data/logs</code> (сборки, тексты, переводы, проверки рынков) при размере больше 1 МБ обрезаются до последних 256 КБ.</li>
     <li>Рынки — <code>markets/*.json</code>, типы сайтов — <code>blueprints/*.json</code>, подсказки ИИ — <code>ai/</code>. История изменений рынков и типов хранится в кэше генератора.</li>
   </ul>
 </section>

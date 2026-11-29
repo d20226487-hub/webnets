@@ -275,6 +275,30 @@ function gen_db(): PDO
     return $db;
 }
 
+/** The app's own log files (data/logs) keep at most this much: past it, only the newest part stays. */
+const GEN_LOG_MAX = 1048576;
+const GEN_LOG_KEEP = 262144;
+
+/**
+ * A log file of data/logs for a background run to append to: past GEN_LOG_MAX it is cut back to its newest
+ * GEN_LOG_KEEP bytes (from a line start), so logs never grow without end.
+ */
+function gen_log_file(string $name): string
+{
+    global $GEN_ROOT;
+    gen_mkdir("$GEN_ROOT/data/logs");
+    $f = "$GEN_ROOT/data/logs/$name";
+    clearstatcache(true, $f);
+    if (is_file($f) && filesize($f) > GEN_LOG_MAX && ($h = @fopen($f, 'r'))) {
+        fseek($h, -GEN_LOG_KEEP, SEEK_END);
+        $tail = (string)stream_get_contents($h);
+        fclose($h);
+        $cut = strpos($tail, "\n");
+        @file_put_contents($f, date('c') . " (older lines removed)\n" . ($cut === false ? $tail : substr($tail, $cut + 1)), LOCK_EX);
+    }
+    return $f;
+}
+
 /** Difference thresholds and how far the generator goes to meet them. */
 const GEN_SETTINGS = ['code_min' => 50, 'visual_min' => 25, 'scope' => 'all', 'rebuilds' => 2, 'visual' => true, 'variants' => true];
 
@@ -536,8 +560,7 @@ function gen_warm_availability(): void
     if (!gen_stale_markets()) {
         return;
     }
-    gen_mkdir("$GEN_ROOT/data/logs");
-    $cmd = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/probe.php') . ' warm >> ' . escapeshellarg("$GEN_ROOT/data/logs/availability.log") . ' 2>&1';
+    $cmd = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/probe.php') . ' warm >> ' . escapeshellarg(gen_log_file('availability.log')) . ' 2>&1';
     if (PHP_OS_FAMILY === 'Windows') {
         pclose(popen('start "" /B cmd /c "' . $cmd . '"', 'r'));
     } else {
@@ -1467,8 +1490,7 @@ function gen_diff(array $a, array $b): array
 function gen_spawn(int $jobId): void
 {
     global $GEN_ROOT;
-    gen_mkdir("$GEN_ROOT/data/logs");
-    $log = "$GEN_ROOT/data/logs/job-$jobId.log";
+    $log = gen_log_file("job-$jobId.log");
     $cmd = gen_php_cmd() . ' ' . escapeshellarg(__DIR__ . '/run.php') . ' ' . $jobId . ' >> ' . escapeshellarg($log) . ' 2>&1';
     if (PHP_OS_FAMILY === 'Windows') {
         pclose(popen('start "" /B /BELOWNORMAL cmd /c "' . $cmd . '"', 'r'));

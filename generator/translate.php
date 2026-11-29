@@ -195,8 +195,7 @@ function gen_tr_lock(int $jobId): string
 function gen_tr_spawn(int $jobId): void
 {
     global $GEN_ROOT;
-    gen_mkdir("$GEN_ROOT/data/logs");
-    $cmd = gen_php_cmd() . ' ' . escapeshellarg(__DIR__ . '/translatejob.php') . ' ' . $jobId . ' >> ' . escapeshellarg("$GEN_ROOT/data/logs/translate-$jobId.log") . ' 2>&1';
+    $cmd = gen_php_cmd() . ' ' . escapeshellarg(__DIR__ . '/translatejob.php') . ' ' . $jobId . ' >> ' . escapeshellarg(gen_log_file("translate-$jobId.log")) . ' 2>&1';
     if (PHP_OS_FAMILY === 'Windows') {
         pclose(popen('start "" /B cmd /c "' . $cmd . '"', 'r'));
     } else {

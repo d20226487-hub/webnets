@@ -727,8 +727,7 @@ function gen_content_lock(int $jobId): string
 function gen_content_spawn(int $jobId): void
 {
     global $GEN_ROOT;
-    gen_mkdir("$GEN_ROOT/data/logs");
-    $cmd = gen_php_cmd() . ' ' . escapeshellarg(__DIR__ . '/contentjob.php') . ' ' . $jobId . ' >> ' . escapeshellarg("$GEN_ROOT/data/logs/content-$jobId.log") . ' 2>&1';
+    $cmd = gen_php_cmd() . ' ' . escapeshellarg(__DIR__ . '/contentjob.php') . ' ' . $jobId . ' >> ' . escapeshellarg(gen_log_file("content-$jobId.log")) . ' 2>&1';
     if (PHP_OS_FAMILY === 'Windows') {
         pclose(popen('start "" /B cmd /c "' . $cmd . '"', 'r'));
     } else {

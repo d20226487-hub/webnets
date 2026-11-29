@@ -101,7 +101,13 @@ cd /opt/website-gallery
 git pull
 docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d --build
 docker compose -f docker-compose.yml -f docker-compose.traefik.yml restart gallery   # re-syncs the code
+docker image prune -f                          # old images a rebuild left behind (~1.7 GB each); running ones stay
+docker builder prune -f --filter until=168h    # build cache older than a week
 ```
+
+Disk space: images and build cache are not cleaned up by Docker itself, hence the two prune lines. Container logs are
+capped by the compose files (10 MB × 3 per container), and the app trims its own logs in `data/logs/` past 1 MB.
+`docker system df` shows what images, containers and build cache take.
 
 Or rebuild every demo from the settings page ("Rebuild review pages"), which re-syncs the code first.
 

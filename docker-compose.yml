@@ -20,6 +20,9 @@ services:
       - SX_GEN_CACHE=/db/cache
     restart: unless-stopped
     init: true  # reaps finished child processes (headless Chromium leaves many; without it the container runs out of PIDs)
+    logging:    # Docker keeps the container's output in files: at most 3 of 10 MB, the oldest dropped (every setup inherits this)
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
 
 volumes:
   generator-db:

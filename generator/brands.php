@@ -91,8 +91,8 @@ function gen_purge_deleted_jobs(): int
             $n++;
         }
     }
-    foreach (glob("$GEN_ROOT/data/logs/job-*.log") as $f) {
-        if (preg_match('/job-(\d+)\.log$/', $f, $m) && !isset($live[(int)$m[1]])) {
+    foreach (glob("$GEN_ROOT/data/logs/{job,content,translate}-*.log", GLOB_BRACE) as $f) { // a deleted job's build, text and translation logs
+        if (preg_match('/(?:job|content|translate)-(\d+)\.log$/', $f, $m) && !isset($live[(int)$m[1]])) {
             @unlink($f);
             $n++;
         }

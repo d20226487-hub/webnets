@@ -32,6 +32,20 @@ they need the CPU. The 2-CPU cap is the hard limit; raise `cpus` to 3 for faster
 5. nginx (user `www-data`) must be able to read `dist/`: the container writes it as root with world-readable files;
    if the project folder is not readable, `sudo chmod o+rx` on the folders above `dist/`.
 
+## Updating
+
+```bash
+cd /opt/webnets/satellite-system
+git pull
+docker compose -f docker-compose.yml -f docker-compose.vps.yml up -d --build
+docker image prune -f                          # old images a rebuild left behind (~1.7 GB each); running ones stay
+docker builder prune -f --filter until=168h    # build cache older than a week
+```
+
+Disk space: images and build cache are not cleaned up by Docker itself, hence the two prune lines. Container logs are
+capped (10 MB × 3), and the app trims its own logs in `data/logs/` past 1 MB. `docker system df` shows what images,
+containers and build cache take.
+
 ## Tuning
 
 - `GEN_PROBE_PARALLEL` (default 4) and `GEN_SHOT_PARALLEL` (default 2) in `docker-compose.vps.yml`: lower them on a
