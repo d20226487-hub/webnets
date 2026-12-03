@@ -415,7 +415,7 @@ function sx_logo(string $mode = 'brand'): string
     if (!empty($b['logo_image'])) { // an uploaded logo: a wide one carries the name and stands alone, a square one is the mark
         $img = sx_logo_img($b);
         return sx_logo_wide($b)
-            ? '<span class="' . cls('logo') . '">' . $img . '</span>'
+            ? '<span class="' . cls('logo') . '" style="min-width:0;max-width:100%">' . $img . '</span>' // shrinks with a narrow header or dialog
             : '<span class="' . cls('logo') . '"><span class="' . cls('logo', 'mark') . '">' . $img . '</span><span class="' . cls('logo', 'word') . '">' . e($b['name']) . '</span></span>';
     }
     $svg = file_get_contents(sx_brand_file(SX::$ctx['root'], $b['logo']));
@@ -435,7 +435,9 @@ function sx_logo_img(array $b): string
 {
     $w = max(1, (int)($b['logo_w'] ?? 1));
     $h = max(1, (int)($b['logo_h'] ?? 1));
-    $style = sx_logo_wide($b) ? 'display:block;height:2em;width:auto;max-width:11em' : 'display:block;width:100%;height:100%;object-fit:contain';
+    // a wordmark: 2em high where it fits; narrower on a phone (40% of the screen leaves room for the header's button)
+    $em = round(2 * $w / $h, 2);
+    $style = sx_logo_wide($b) ? "display:block;width:min({$em}em,11em,100%,40vw);height:auto" : 'display:block;width:100%;height:100%;object-fit:contain';
     return '<img src="' . e($b['logo_image']) . '" alt="' . e($b['name']) . '" width="' . $w . '" height="' . $h . '" style="' . $style . '" decoding="async">';
 }
 
