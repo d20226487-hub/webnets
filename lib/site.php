@@ -190,7 +190,17 @@ function sx_site_context(array $cfg, string $root): array
 
     $seed = $cfg['seed'] ?? ($cfg['id'] ?? 'site');
     $prefix = ($cfg['prefix'] ?? 'sx-') === 'auto' ? sx_auto_prefix($seed) : ($cfg['prefix'] ?? 'sx-');
-    $preset = sx_merge_tokens(sx_merge_tokens(sx_style_variant(sx_load_preset($cfg['preset'], $root), (int)($cfg['style']['hue'] ?? 0), !empty($cfg['style']['flip'])), sx_look_tokens($cfg['look'] ?? null, $brand, $root, $provider, (int)($cfg['look_variant'] ?? 0))), $cfg['tokens'] ?? []);
+    // fixed brand colours (job form or a site's edits): the whole palette follows them, with no colour rotation or
+    // light / dark swap of the preset, and the brand's mark takes the primary colour
+    $brandColors = array_filter(is_array($cfg['brand_colors'] ?? null) ? $cfg['brand_colors'] : [], fn($v) => is_string($v) && preg_match('/^#[0-9a-fA-F]{6}$/', $v));
+    if (!empty($brandColors['primary'])) {
+        $brand['brand_color'] = $brandColors['primary'];
+    }
+    $variant = $brandColors ? sx_load_preset($cfg['preset'], $root) : sx_style_variant(sx_load_preset($cfg['preset'], $root), (int)($cfg['style']['hue'] ?? 0), !empty($cfg['style']['flip']));
+    $preset = sx_merge_tokens(sx_merge_tokens($variant, sx_look_tokens($cfg['look'] ?? null, $brand, $root, $provider, (int)($cfg['look_variant'] ?? 0))), $cfg['tokens'] ?? []);
+    if ($brandColors) {
+        $preset = sx_brand_theme($preset, $brandColors);
+    }
     if (isset($cfg['platform']) && !in_array($cfg['platform'], ['ios', 'android'], true)) {
         throw new RuntimeException("platform must be 'ios' or 'android' (omit it for a site that serves both).");
     }

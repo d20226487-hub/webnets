@@ -49,6 +49,11 @@ function gen_apply_edits(array $cfg, string $type, array $e): array
     }
     if ($tok) {
         $cfg['tokens'] = gen_merge($cfg['tokens'] ?? [], $tok);
+        foreach (['primary', 'secondary', 'accent'] as $k) { // a site's own fixed colours drive its whole palette, as the job's do
+            if (!empty($e['colors'][$k]) && preg_match('/^#[0-9a-fA-F]{6}$/', $e['colors'][$k])) {
+                $cfg['brand_colors'][$k] = $e['colors'][$k];
+            }
+        }
     }
     if (!empty($e['style']['preset'])) {
         $cfg['preset'] = $e['style']['preset'];

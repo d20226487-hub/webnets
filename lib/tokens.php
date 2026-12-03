@@ -392,6 +392,63 @@ function sx_style_variant(array $p, int $hue = 0, bool $flip = false): array
     return $p;
 }
 
+/**
+ * The theme of a site with fixed brand colours (job form «Brand colours», a site's own edits): the whole palette
+ * follows them instead of the preset. $b: [primary, secondary, accent] as #RRGGBB, any may be missing.
+ *   accent (the hero background colour) sets the page: a dark accent gives a dark page in that colour, with cards,
+ *   borders and text in shades of it; a light one a light page. Without an accent the preset's page stays.
+ *   primary is the buttons, links and highlights, secondary the second highlight.
+ * Text on buttons and on the hero is black or white, whichever reads better, and text keeps 7:1 / 4.5:1 contrast.
+ */
+function sx_brand_theme(array $p, array $b): array
+{
+    $hex = fn($v) => is_string($v) && preg_match('/^#[0-9a-fA-F]{6}$/', $v) ? strtoupper($v) : null;
+    [$pri, $sec, $acc] = [$hex($b['primary'] ?? null), $hex($b['secondary'] ?? null), $hex($b['accent'] ?? null)];
+    $c = &$p['color'];
+    if ($acc) {
+        [$h, $s] = sx_hex_hsl($acc);
+        $l = sx_hex_hsl($acc)[2];
+        $dark = sx_luminance($acc) < 0.2;
+        $shade = fn(float $dl, float $sMax = 0.35) => sx_hsl_hex($h, min($s, $sMax), max(0, min(1, $l + ($dark ? $dl : -$dl))));
+        $p['theme'] = $dark ? 'dark' : 'light';
+        $c['bg'] = $acc;
+        $c['surface'] = $shade(0.045);
+        $c['surface2'] = $shade(0.085);
+        $c['border'] = $shade(0.14, 0.25);
+        $c['text'] = $dark ? sx_hsl_hex($h, min($s, 0.12), 0.95) : sx_hsl_hex($h, min($s, 0.25), 0.1);
+        $c['muted'] = $dark ? sx_hsl_hex($h, min($s, 0.1), 0.72) : sx_hsl_hex($h, min($s, 0.15), 0.36);
+        $glow = $pri ? sx_hex_rgba($pri, $dark ? 0.16 : 0.12) : 'transparent';
+        $p['decor']['heroBg'] = 'radial-gradient(110% 90% at 85% 0%, ' . $glow . ' 0%, ' . $acc . ' 62%)';
+        $c['heroText'] = $c['text'];
+        $c['heroMuted'] = $c['muted'];
+    }
+    if ($pri) {
+        $c['accent'] = $pri;
+        $p['decor']['heroAccent'] = $pri;
+    }
+    if ($sec) {
+        $c['accent2'] = $sec;
+    }
+    preg_match('/#[0-9a-fA-F]{6}/', $acc ?? ($p['decor']['heroBg'] ?? ''), $m);
+    $hero = $acc ?? ($m[0] ?? $c['bg']);
+    $c['text'] = sx_style_contrast(sx_style_contrast($c['text'], $c['bg'], 7), $c['surface'], 4.5);
+    $c['muted'] = sx_style_contrast(sx_style_contrast($c['muted'], $c['bg'], 4.5), $c['surface'], 4.5);
+    $c['heroText'] = sx_style_contrast($c['heroText'] ?? $c['text'], $hero, 7);
+    $c['heroMuted'] = sx_style_contrast($c['heroMuted'] ?? $c['muted'], $hero, 4.5);
+    $on = fn(string $bg) => sx_contrast('#FFFFFF', $bg) >= sx_contrast('#111111', $bg) ? '#FFFFFF' : '#111111';
+    $c['onAccent'] = $on($c['accent']); // the brand's own colour stays exactly; only the label colour adapts
+    $p['decor']['heroOnAccent'] = $on($p['decor']['heroAccent'] ?? $c['accent']);
+    unset($c);
+    return $p;
+}
+
+/** '#RRGGBB' + opacity -> 'rgba(r,g,b,a)'. */
+function sx_hex_rgba(string $hex, float $a): string
+{
+    $h = ltrim($hex, '#');
+    return 'rgba(' . hexdec(substr($h, 0, 2)) . ',' . hexdec(substr($h, 2, 2)) . ',' . hexdec(substr($h, 4, 2)) . ',' . $a . ')';
+}
+
 /** One colour of a variant: turned by $hue degrees; with $flip its lightness mirrored (light <-> dark). */
 function sx_style_turn(string $hex, int $hue, bool $flip): string
 {

@@ -781,6 +781,10 @@ function gen_site_config(string $type, string $market, ?string $brand, array $ch
         $cfg['style'] = ['hue' => (int)($style['hue'] ?? 0), 'flip' => !empty($style['flip'])];
     }
     $tok = [];
+    $fixed = array_intersect_key(array_filter($colors, fn($v) => is_string($v) && preg_match('/^#[0-9a-fA-F]{6}$/', $v)), ['primary' => 1, 'secondary' => 1, 'accent' => 1]);
+    if ($fixed) { // fixed brand colours: the renderer builds the whole palette from them (lib/tokens.php sx_brand_theme)
+        $cfg['brand_colors'] = $fixed;
+    }
     if (!empty($colors['primary'])) {
         $tok['color']['accent'] = $colors['primary'];
     }
