@@ -311,6 +311,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'The demo copy is in Russian: sites in Russian (demo market, Kazakhstan) get it; sites in other languages (Australia, Brazil) get placeholder text.':
       'Демо-тексты на русском: их получают русскоязычные сайты (демо-рынок, Казахстан); сайты на других языках (Австралия, Бразилия) получают заглушки.',
     'Colours': 'Цвета', 'Brand colours': 'Цвета бренда',
+    'With «Auto», a brand takes the primary brand colour below when one is set.': 'С «Авто» бренд берёт основной цвет из «Цвета бренда» ниже, если он задан.',
     'The brand’s colours for its sites. Upload a screenshot of the brand’s site (the top of the home page works best): the AI reads the primary, secondary and accent colours, and you can adjust them. Useful when the site blocks bots or visitors from other countries. New jobs of the project start with these colours; an existing job changes only when you press «Take the project colours» in «Edit job». The screenshot is not stored.': 'Цвета бренда для его сайтов. Загрузите скриншот сайта бренда (лучше всего — верх главной страницы): ИИ определит основной, дополнительный и акцентный цвета, их можно поправить. Удобно, когда сайт закрыт от ботов или посетителей из других стран. Новые задания проекта начинаются с этих цветов; у существующего задания цвета меняются, только когда вы нажмёте «Взять цвета проекта» в «Изменить задание». Скриншот не сохраняется.',
     'Upload a screenshot (AI)': 'Загрузить скриншот (ИИ)',
     'Not set': 'Не задан',
@@ -935,7 +936,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         + '<span class="muted" style="font-size:13px">' + L('Every site in several languages: the main one at the site’s root, each other one in its own folder (/kk/, /en/), with a language switcher placed and styled differently on each site. Each language follows the rules of the market chosen for it (age, licence and responsible-gambling texts, allowed offers). The other languages are written by «Translate» on the job page, after the main text.') + '</span></div>'
         + (FITS ? '<p class="note">' + L('This project is «{0}»: the form shows only what fits it. Change it in the project information.', L(PPROD.filter(function (o) { return o[0] === prod; })[0][1])) + '</p>' : '')
         + '<div class="field"><span class="lbl">' + L('Brands') + '</span><div id="brows" class="brows"></div><div class="row"><button type="button" id="addb">' + L('+ Add brand') + '</button></div>'
-        + '<span class="muted" style="font-size:13px">' + esc(L('Your own brands. Single-brand sites are spread across them; casino reviews and news sites list all of them. Domain is optional (links use it); colour is used by the "brand colours" design. Logos are generated from the initials, other brand data (bonuses, reviews, ratings, games) is placeholder.')) + '</span></div>'
+        + '<span class="muted" style="font-size:13px">' + esc(L('Your own brands. Single-brand sites are spread across them; casino reviews and news sites list all of them. Domain is optional (links use it); colour is used by the "brand colours" design. Logos are generated from the initials, other brand data (bonuses, reviews, ratings, games) is placeholder.')) + ' ' + esc(L('With «Auto», a brand takes the primary brand colour below when one is set.')) + '</span></div>'
         + '<div class="field"><span class="lbl">' + L('Brand colours') + '</span><div class="colors">'
         + [['primary', 'Primary', 'buttons, links, highlights', '#4F46E5'], ['secondary', 'Secondary', 'second highlight colour', '#14B8A6'], ['accent', 'Accent', 'hero background', '#111827']].map(function (c) {
           return '<div class="c"><label class="lbl" for="c-' + c[0] + '">' + L(c[1]) + '</label><span class="muted" style="font-size:12px">' + L(c[2]) + '</span><div class="row"><input type="color" id="c-' + c[0] + '" value="' + c[3] + '" disabled><label><input type="checkbox" class="cauto" data-c="' + c[0] + '" checked> ' + L('Automatic') + '</label></div></div>';
@@ -1109,8 +1110,10 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         cb.onchange = function () {
           document.getElementById('c-' + cb.dataset.c).disabled = cb.checked;
           document.getElementById('cnote').hidden = ![].some.call(document.querySelectorAll('.cauto'), function (x) { return !x.checked; });
+          brandAutoSync();
         };
       });
+      document.getElementById('c-primary').addEventListener('input', function () { brandAutoSync(); }); // «Auto» brands follow the primary as it is picked
       function useProjectColors(msg) { // the project's brand colours into the job's fixed colours
         Object.keys(PCOLS).forEach(function (c) {
           var cb = document.querySelector('.cauto[data-c="' + c + '"]');
@@ -1140,15 +1143,20 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           + '<button type="button" class="bdel" aria-label="' + L('Remove brand') + '">✕</button>';
         r.querySelector('.bname').value = b.name || '';
         r.querySelector('.bdom').value = b.domain || '';
-        r.querySelector('.bcol').value = b.color || '#4F46E5';
+        r.querySelector('.bcol').value = b.color || brandAutoColor();
         r.querySelector('.bauto').checked = !b.color;
         r.querySelector('.bcol').disabled = !b.color;
         r.querySelector('.bprod').value = FITS ? prod : (b.products || 'both');
         if (FITS) r.querySelector('.bprod').hidden = true;
-        r.querySelector('.bauto').onchange = function () { r.querySelector('.bcol').disabled = this.checked; };
+        r.querySelector('.bauto').onchange = function () { r.querySelector('.bcol').disabled = this.checked; if (this.checked) r.querySelector('.bcol').value = brandAutoColor(); };
         r.querySelector('.bdel').onclick = function () { r.remove(); if (!document.querySelector('.brow')) document.getElementById('brows').appendChild(brandRow()); };
         return r;
       }
+      function brandAutoColor() { // «Auto»: the job's primary brand colour when it is fixed, else the picker's default
+        var cb = document.querySelector('.cauto[data-c="primary"]');
+        return cb && !cb.checked ? document.getElementById('c-primary').value : '#4F46E5';
+      }
+      function brandAutoSync() { [].forEach.call(document.querySelectorAll('.brow .bauto:checked'), function (a) { a.closest('.brow').querySelector('.bcol').value = brandAutoColor(); }); }
       function brandsValue() {
         return [].map.call(document.querySelectorAll('.brow'), function (r) {
           return { name: r.querySelector('.bname').value.trim(), domain: r.querySelector('.bdom').value.trim(), products: r.querySelector('.bprod').value,

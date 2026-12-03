@@ -164,7 +164,7 @@ function gen_brand_copy($v, string $path)
  * Write the user's brands for a job to the overlay. Returns their ids (u<job>-<slug>), in form order.
  * $brands: cleaned brands from gen_clean_brands().
  */
-function gen_materialise_brands(array $brands, string $market, int $jobId, string $copy = 'demo'): array
+function gen_materialise_brands(array $brands, string $market, int $jobId, string $copy = 'demo', string $autoColor = ''): array
 {
     global $GEN_ROOT;
     $ops = sx_json("$GEN_ROOT/brands/operators.json");
@@ -188,7 +188,8 @@ function gen_materialise_brands(array $brands, string $market, int $jobId, strin
         }
         $host = gen_brand_host($b, $market);
         $did = !empty($b['sample']) ? gen_sample_donor($b) : GEN_DONOR; // a made-up rival takes another demo brand's figures and texts
-        $color = $b['color'] ?: GEN_BRAND_COLORS[crc32($b['name']) % count(GEN_BRAND_COLORS)];
+        // a brand without its own colour («Auto») takes the job's primary brand colour, else one of the defaults
+        $color = $b['color'] ?: (preg_match('/^#[0-9a-fA-F]{6}$/', $autoColor) ? $autoColor : GEN_BRAND_COLORS[crc32($b['name']) % count(GEN_BRAND_COLORS)]);
         $verticals = ['casino' => ['casino', 'live-casino'], 'sports' => ['sports', 'live'], 'both' => ['sports', 'live', 'casino', 'live-casino']][$b['products']];
         $tag = [];
         foreach (array_unique(array_merge(array_keys($donor['tagline']), $locales)) as $l) {
@@ -749,7 +750,7 @@ function gen_job_brands_reload(int $jobId): void
     if (!gen_user_brands($spec)) {
         return;
     }
-    gen_materialise_brands($spec['brands'], $row['market'], $jobId, $spec['copy'] ?? 'demo');
+    gen_materialise_brands($spec['brands'], $row['market'], $jobId, $spec['copy'] ?? 'demo', $spec['colors']['primary'] ?? '');
     if (!empty($spec['sample_ids']) && ($rivals = gen_job_rivals($spec, $jobId))) { // same names, so the same ids
         gen_materialise_brands($rivals, $row['market'], $jobId, $spec['copy'] ?? 'demo');
     }

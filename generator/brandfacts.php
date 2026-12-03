@@ -233,7 +233,7 @@ function gen_bfacts_save(PDO $db, int $jobId, string $brandId, array $in): void
     // the brand data is made again from the example (so a fact taken back is example data again), then every confirmed fact goes on top
     $spec = json_decode($job['spec'], true);
     if (!empty($spec['brands'])) {
-        gen_materialise_brands($spec['brands'], $job['market'], $jobId, $spec['copy'] ?? 'demo');
+        gen_materialise_brands($spec['brands'], $job['market'], $jobId, $spec['copy'] ?? 'demo', $spec['colors']['primary'] ?? '');
     } else {
         gen_bfacts_apply($db, $brandId, $job['market']);
     }

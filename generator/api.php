@@ -74,7 +74,7 @@ function gen_rebuild_job(int $jobId): void
     $row = $j->fetchAll()[0] ?? throw new RuntimeException('No such job.');
     $spec = json_decode($row['spec'], true);
     if (gen_user_brands($spec)) { // brand data is placeholder data: re-created with the current generator, same ids
-        gen_materialise_brands($spec['brands'], $row['market'], $jobId, $spec['copy'] ?? 'demo');
+        gen_materialise_brands($spec['brands'], $row['market'], $jobId, $spec['copy'] ?? 'demo', $spec['colors']['primary'] ?? '');
         $rivals = gen_job_rivals($spec, $jobId); // and the rivals of casino rankings (named competitors, else made-up ones)
         $spec['sample_ids'] = $rivals ? gen_materialise_brands($rivals, $row['market'], $jobId, $spec['copy'] ?? 'demo') : [];
         $db->prepare('UPDATE jobs SET spec = ? WHERE id = ?')->execute([json_encode($spec, JSON_UNESCAPED_UNICODE), $jobId]);
@@ -672,7 +672,7 @@ function gen_job_input(array $b): array
 function gen_replan_job(int $jobId, array $spec): int
 {
     $db = gen_db();
-    $spec['brand_ids'] = gen_materialise_brands($spec['brands'], $spec['market'], $jobId, $spec['copy'] ?? 'demo');
+    $spec['brand_ids'] = gen_materialise_brands($spec['brands'], $spec['market'], $jobId, $spec['copy'] ?? 'demo', $spec['colors']['primary'] ?? '');
     $rivals = gen_user_brands($spec) ? gen_job_rivals($spec, $jobId) : []; // rivals in casino rankings, next to the job's own brands: named competitors, else made-up ones
     $spec['sample_ids'] = $rivals ? gen_materialise_brands($rivals, $spec['market'], $jobId, $spec['copy'] ?? 'demo') : [];
     $db->prepare('UPDATE jobs SET spec = ? WHERE id = ?')->execute([json_encode($spec, JSON_UNESCAPED_UNICODE), $jobId]);
