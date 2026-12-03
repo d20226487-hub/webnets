@@ -25,8 +25,22 @@ function gen_project_info($in): array
         }
     }
     $out['brand_facts'] = gen_pfacts_clean($facts);
+    $out['colors'] = gen_colors_clean(is_array($in) ? ($in['colors'] ?? null) : null); // brand colours, e.g. read from a screenshot of the site
     $out['product'] = in_array($out['product'], ['casino', 'sports'], true) ? $out['product'] : 'both'; // what the project's sites are about
     $out['below'] = in_array($out['below'], ['useful', 'every'], true) ? $out['below'] : 'none';
+    return $out;
+}
+
+/** Project brand colours as saved: [primary | secondary | accent => '#RRGGBB'], valid ones only (new jobs start with them). */
+function gen_colors_clean($in): array
+{
+    $out = [];
+    foreach (['primary', 'secondary', 'accent'] as $role) {
+        $v = is_array($in) ? strtoupper(trim((string)($in[$role] ?? ''))) : '';
+        if (preg_match('/^#[0-9A-F]{6}$/', $v)) {
+            $out[$role] = $v;
+        }
+    }
     return $out;
 }
 

@@ -58,7 +58,7 @@ input[type=text],input[type=number],input[type=search],select{font:14px system-u
 .poffers{display:grid;gap:10px;margin:6px 0 8px}.pofr{padding:12px;display:grid;gap:8px}.pofg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pofg .pof:has([data-f="title"]){grid-column:span 2}.pof{display:grid;gap:3px;font-size:13px}.pof[hidden]{display:none}.pof span{color:var(--muted)}
 .pfacts{display:grid;gap:6px;margin:6px 0 8px}.pfrow{display:grid;grid-template-columns:minmax(160px,260px) 1fr auto;gap:6px 10px;align-items:center}.pfrow .pf-fq{grid-column:1/-1;font-size:12px}.pfrow .pf-fname{font-size:14px}.pfrow button{padding:4px 10px}@media (max-width:640px){.pfrow{grid-template-columns:1fr auto}.pfrow .pf-fval{grid-column:1/-1;grid-row:2}}
 .pout{margin:0 0 22px}.poutlist{display:grid;gap:6px;margin:10px 0}.poutlist .inl{display:flex}
-.pinfo{margin:14px 0 22px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
+.pinfo{margin:14px 0 22px}.pcsw{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0}.pcsw i{display:inline-block;width:18px;height:18px;border:1px solid var(--line);border-radius:5px}.pf-cwhy{max-width:230px;font-size:12px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .list{display:grid;gap:10px;margin-top:14px}.list a.item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none}
 .list a.item:hover{border-color:var(--accent)}.chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
@@ -311,6 +311,19 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'The demo copy is in Russian: sites in Russian (demo market, Kazakhstan) get it; sites in other languages (Australia, Brazil) get placeholder text.':
       'Демо-тексты на русском: их получают русскоязычные сайты (демо-рынок, Казахстан); сайты на других языках (Австралия, Бразилия) получают заглушки.',
     'Colours': 'Цвета', 'Brand colours': 'Цвета бренда',
+    'The brand’s colours for its sites. Upload a screenshot of the brand’s site (the top of the home page works best): the AI reads the primary, secondary and accent colours, and you can adjust them. Useful when the site blocks bots or visitors from other countries. New jobs of the project start with these colours; an existing job changes only when you press «Take the project colours» in «Edit job». The screenshot is not stored.': 'Цвета бренда для его сайтов. Загрузите скриншот сайта бренда (лучше всего — верх главной страницы): ИИ определит основной, дополнительный и акцентный цвета, их можно поправить. Удобно, когда сайт закрыт от ботов или посетителей из других стран. Новые задания проекта начинаются с этих цветов; у существующего задания цвета меняются, только когда вы нажмёте «Взять цвета проекта» в «Изменить задание». Скриншот не сохраняется.',
+    'Upload a screenshot (AI)': 'Загрузить скриншот (ИИ)',
+    'Not set': 'Не задан',
+    'Reading the colours…': 'ИИ определяет цвета…',
+    'Colours read from the screenshot. Check them and save.': 'Цвета определены по скриншоту. Проверьте их и сохраните.',
+    'Take the project colours': 'Взять цвета проекта',
+    'The colours come from the project information. Tick «Automatic» to let each site pick its own.': 'Цвета взяты из информации о проекте. Отметьте «Автоматически», чтобы каждый сайт подбирал свои.',
+    'Project colours applied. Save to rebuild the job with them.': 'Цвета проекта подставлены. Сохраните, чтобы пересобрать задание с ними.',
+    'Upload a PNG, JPG or WebP screenshot.': 'Загрузите скриншот в PNG, JPG или WebP.',
+    'The screenshot could not be read.': 'Не удалось прочитать скриншот.',
+    'The screenshot is too large (more than 4 MB).': 'Скриншот слишком большой (больше 4 МБ).',
+    'Upload a screenshot of the site, at least 200 × 150 px.': 'Загрузите скриншот сайта не меньше 200 × 150 px.',
+    'Vertex AI did not return three colours for this screenshot. Try again, or try a screenshot of the top of the home page.': 'Vertex AI не вернул три цвета для этого скриншота. Попробуйте ещё раз или загрузите скриншот верха главной страницы.',
     'Any (each design in turn)': 'Любой (все по очереди)', 'Comparison table': 'Таблица сравнения', 'Cards': 'Карточки', 'Podium': 'Пьедестал', 'Download catalog (like uptodown)': 'Каталог загрузок (как uptodown)', 'APK page (like apkpure)': 'Страница APK (как apkpure)',
     'Download hub (like softonic)': 'Центр загрузок (как softonic)', 'Logo grid (like casino.ru)': 'Сетка логотипов (как casino.ru)', 'Offer cards (like liga.net)': 'Карточки бонусов (как liga.net)',
     'Portal (like affgambler.ru)': 'Портал (как affgambler.ru)', 'Bonus cards (like slotcatalog)': 'Карточки «Получить бонус» (как slotcatalog)',
@@ -616,6 +629,10 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     ['keywords', 'Topics and search phrases', 'One per line: what the text should cover and the phrases people search for.', 3],
     ['avoid', 'Avoid', 'One per line: words, claims and topics the text must not use.', 2]
   ];
+  var PCOL = [['primary', 'Primary', 'buttons, links, highlights', '#4F46E5'], ['secondary', 'Secondary', 'second highlight colour', '#14B8A6'], ['accent', 'Accent', 'hero background', '#111827']];
+  function colorSwatches(c) { // the project's brand colours as small swatches
+    return PCOL.filter(function (r) { return c[r[0]]; }).map(function (r) { return '<span class="pcsw"><i style="background:' + esc(c[r[0]]) + '"></i>' + L(r[1]) + ' <span class="muted">' + esc(c[r[0]]) + '</span></span>'; }).join('');
+  }
   var PBELOW = [['none', 'No: text only inside the sections'], ['useful', 'Where it helps: a short text below some sections'], ['every', 'Below every main section']];
   function projectUsage(d) {
     var u = d.usage;
@@ -661,11 +678,12 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     if (!editing) {
       box.innerHTML = '<section class="card pinfo"><div class="row"><h3 style="margin:0">' + L('Project information') + '</h3><span class="sp"></span><button type="button" id="pedit">' + L('Edit') + '</button></div>'
         + '<p class="muted" style="margin:8px 0 0;font-size:14px">' + L('Everything here, the files included, goes to the AI: it writes the text of the sites once the SEO approves them, and it is in every AI brief. Changes apply to the next text run and brief download; no rebuild is needed.') + '</p>'
-        + (filled.length || files.length || below !== 'none' || (info.product || 'both') !== 'both'
+        + (filled.length || files.length || below !== 'none' || (info.product || 'both') !== 'both' || Object.keys(info.colors || {}).length
           ? '<dl class="pdl">' + filled.map(function (f) { return '<dt>' + L(f[1]) + '</dt><dd>' + esc(info[f[0]]).replace(/\n/g, '<br>') + '</dd>'; }).join('')
             + (facts.filter(function (f) { return f.value; }).length ? '<dt>' + L('Master review') + '</dt><dd><ul class="pflist">' + facts.filter(function (f) { return f.value; }).map(function (f) { return '<li><span class="muted">' + esc(factName(f)) + ':</span> ' + esc(f.value) + '</li>'; }).join('') + '</ul></dd>' : '')
             + (offers.length ? '<dt>' + L('Offers') + '</dt><dd><ul class="pflist">' + offers.map(function (o) { return '<li>' + esc(o.title) + ' <span class="muted">' + esc(L(OTYPE_LABEL[o.type] || o.type)) + (o.code ? ' · ' + esc(o.code) : '') + '</span></li>'; }).join('') + '</ul></dd>' : '')
             + '<dt>' + L('Products') + '</dt><dd>' + L(PPROD.filter(function (o) { return o[0] === (info.product || 'both'); })[0][1]) + '</dd>'
+            + (Object.keys(info.colors || {}).length ? '<dt>' + L('Brand colours') + '</dt><dd>' + colorSwatches(info.colors) + '</dd>' : '')
             + (files.length ? '<dt>' + L('Files') + '</dt><dd><ul class="pflist">' + files.map(function (f) { return '<li>' + fileLink(id, f) + '</li>'; }).join('') + '</ul></dd>' : '')
             + '<dt>' + L('Text below sections') + '</dt><dd>' + L(PBELOW.filter(function (b) { return b[0] === below; })[0][1]) + '</dd></dl>'
           : '<p style="margin:10px 0 0">' + L('Nothing filled in yet: the AI uses only the site and market information.') + '</p>')
@@ -689,6 +707,11 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       + '<div class="field"><span class="lbl">' + L('Offers') + '</span><span class="muted" style="font-size:13px">' + L('The brand\u2019s real offers. They replace the example offers on every site of the project (offer cards, promo codes, bonus tables) and go to the AI. «Fill from the project» lists the offers the information and files describe.') + '</span>'
       + '<div id="pf-offers" class="poffers"></div>'
       + '<div class="row"><button type="button" id="pf-addo">' + L('+ Add an offer') + '</button><button type="button" id="pf-ofill">' + L('Fill from the project (AI)') + '</button><span id="pf-omsg" class="muted" role="status" style="font-size:13px"></span></div></div>'
+      + '<div class="field"><span class="lbl">' + L('Brand colours') + '</span><span class="muted" style="font-size:13px">' + L('The brand’s colours for its sites. Upload a screenshot of the brand’s site (the top of the home page works best): the AI reads the primary, secondary and accent colours, and you can adjust them. Useful when the site blocks bots or visitors from other countries. New jobs of the project start with these colours; an existing job changes only when you press «Take the project colours» in «Edit job». The screenshot is not stored.') + '</span><div class="colors">'
+      + PCOL.map(function (c) {
+        var v = (info.colors || {})[c[0]];
+        return '<div class="c"><label class="lbl" for="pf-c-' + c[0] + '">' + L(c[1]) + '</label><span class="muted" style="font-size:12px">' + L(c[2]) + '</span><div class="row"><input type="color" id="pf-c-' + c[0] + '" value="' + (v || c[3]).toLowerCase() + '"' + (v ? '' : ' disabled') + '><label><input type="checkbox" class="pf-cnone" data-c="' + c[0] + '"' + (v ? '' : ' checked') + '> ' + L('Not set') + '</label></div><span class="muted pf-cwhy" id="pf-cwhy-' + c[0] + '"></span></div>';
+      }).join('') + '</div><div class="row"><label class="btn" for="pf-shot">' + L('Upload a screenshot (AI)') + '</label><input type="file" id="pf-shot" accept="image/png,image/jpeg,image/webp" hidden><span id="pf-cmsg" class="muted" role="status" style="font-size:13px"></span></div></div>'
       + '<div class="field"><span class="lbl">' + L('Files') + '</span><span class="muted" style="font-size:13px">' + L('Brand overviews, bonus tables, briefs: .txt, .md, .csv, .docx or .odt, up to 3 MB each, at most 10. The AI reads them with the fields above. An old .doc: save it as .docx first.') + '</span>'
       + '<ul class="pflist" id="pf-files"></ul><div class="row"><label class="btn" for="pf-up">' + L('Add files') + '</label><input type="file" id="pf-up" multiple accept=".txt,.md,.csv,.tsv,.docx,.odt" hidden><span id="pf-msg" role="status"></span></div></div>'
       + '<div class="field"><span class="lbl">' + L('Text below sections') + '</span><span class="muted" style="font-size:13px">' + L('Whether the AI adds a short text below sections, written from this information (useful for search).') + '</span>'
@@ -841,6 +864,40 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         msg.innerHTML = errs.length ? errs.map(esc).join('<br>') : '';
       });
     };
+    [].forEach.call(document.querySelectorAll('.pf-cnone'), function (cb) { cb.onchange = function () { document.getElementById('pf-c-' + cb.dataset.c).disabled = cb.checked; }; });
+    document.getElementById('pf-shot').onchange = function () { // brand colours from a screenshot: shrunk in the browser, read by Vertex AI, not stored
+      var f = this.files[0], cmsg = document.getElementById('pf-cmsg');
+      this.value = '';
+      if (!f) return;
+      cmsg.className = 'muted'; cmsg.textContent = L('Reading the colours…');
+      var pal = []; // the screenshot's own colours, to snap the AI's estimates to an exact one
+      function hexRgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+      function snap(hex) { // the closest colour that really covers part of the screenshot, when the estimate is near one
+        var t = hexRgb(hex), best = null, bd = 40 * 40;
+        pal.forEach(function (q) { var d = (q[0] - t[0]) * (q[0] - t[0]) + (q[1] - t[1]) * (q[1] - t[1]) + (q[2] - t[2]) * (q[2] - t[2]); if (d < bd) { bd = d; best = q; } });
+        return best ? '#' + best.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase() : hex;
+      }
+      createImageBitmap(f).then(function (bm) {
+        var w = Math.min(1600, bm.width), h = Math.round(bm.height * w / bm.width), c = document.createElement('canvas'), g = c.getContext('2d');
+        c.width = w; c.height = Math.min(h, 2400); // a long full-page screenshot: its top part is enough
+        g.drawImage(bm, 0, 0, w, h);
+        var px = g.getImageData(0, 0, c.width, c.height).data, n = {}, step = 4 * Math.max(1, Math.floor(c.width * c.height / 120000));
+        for (var i = 0; i < px.length; i += step) { var k = px[i] + ',' + px[i + 1] + ',' + px[i + 2]; n[k] = (n[k] || 0) + 1; }
+        pal = Object.keys(n).filter(function (k) { return n[k] >= 12; }).map(function (k) { return k.split(',').map(Number); }); // colours that fill an area, not edge pixels
+        return api('projects/' + id + '/colors', { image: c.toDataURL('image/jpeg', 0.9), lang: LANG }, 'POST');
+      }).then(function (r) {
+        PCOL.forEach(function (c) {
+          var x = (r.colors || {})[c[0]];
+          if (!x) return;
+          x.hex = snap(x.hex);
+          var inp = document.getElementById('pf-c-' + c[0]);
+          inp.value = x.hex.toLowerCase(); inp.disabled = false;
+          document.querySelector('.pf-cnone[data-c="' + c[0] + '"]').checked = false;
+          document.getElementById('pf-cwhy-' + c[0]).textContent = x.hex + (x.why ? ' — ' + x.why : '');
+        });
+        cmsg.className = 'muted'; cmsg.textContent = L('Colours read from the screenshot. Check them and save.');
+      }).catch(function (er) { cmsg.className = 'err'; cmsg.textContent = L(er.message || String(er)); });
+    };
     document.getElementById('pf-cancel').onclick = function () { projectInfo(id, p, false); };
     document.getElementById('pf').onsubmit = function (e) {
       e.preventDefault();
@@ -848,6 +905,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       PINFO.forEach(function (f) { next[f[0]] = document.getElementById('pf-' + f[0]).value.trim(); });
       next.brand_facts = readFacts().filter(function (f) { return PFACTS_LABEL[f.key] || f.label; });
       next.offers = readOffers().filter(function (o) { return o.title; });
+      next.colors = {};
+      [].forEach.call(document.querySelectorAll('.pf-cnone'), function (cb) { if (!cb.checked) next.colors[cb.dataset.c] = document.getElementById('pf-c-' + cb.dataset.c).value.toUpperCase(); });
       api('projects/' + id, { name: document.getElementById('pf-name').value.trim(), info: next }, 'PUT').then(function () { project(id); })
         .catch(function (er) { document.getElementById('pf-err').textContent = L(er.message || String(er)); });
     };
@@ -858,9 +917,9 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     Promise.all([catalog(), editId ? api('jobs/' + editId) : null]).then(function (r) {
       var cat = r[0], ed = r[1] && r[1].job, prefilled = false;
       if (ed) pid = ed.project_id;
-      return api('projects/' + pid).then(function (pd) { return [cat, ed, ((pd.project || {}).info || {}).product || 'both']; });
+      return api('projects/' + pid).then(function (pd) { var pi = (pd.project || {}).info || {}; return [cat, ed, pi.product || 'both', pi.colors || {}]; });
     }).then(function (r) {
-      var cat = r[0], ed = r[1], prod = r[2], prefilled = false;
+      var cat = r[0], ed = r[1], prod = r[2], PCOLS = r[3] || {}, prefilled = false;
       // a project of one product: the job form offers only what fits it (brands, product variations, site types)
       var FITS = { casino: ['casino'], sports: ['sports', 'live'] }[prod] || null;
       main.innerHTML = '<p><a href="' + (ed ? '#/j/' + ed.id : '#/p/' + pid) + '">← ' + (ed ? esc(ed.name) : L('Project')) + '</a></p><h2>' + (ed ? L('Edit job') : L('New job')) + '</h2>'
@@ -878,7 +937,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         + '<div class="field"><span class="lbl">' + L('Brand colours') + '</span><div class="colors">'
         + [['primary', 'Primary', 'buttons, links, highlights', '#4F46E5'], ['secondary', 'Secondary', 'second highlight colour', '#14B8A6'], ['accent', 'Accent', 'hero background', '#111827']].map(function (c) {
           return '<div class="c"><label class="lbl" for="c-' + c[0] + '">' + L(c[1]) + '</label><span class="muted" style="font-size:12px">' + L(c[2]) + '</span><div class="row"><input type="color" id="c-' + c[0] + '" value="' + c[3] + '" disabled><label><input type="checkbox" class="cauto" data-c="' + c[0] + '" checked> ' + L('Automatic') + '</label></div></div>';
-        }).join('') + '</div><p class="note" id="cnote" hidden>' + L('Fixed colours are shared by every site in the job, so the sites look more alike. Leave them automatic for the most different sites.') + '</p></div>'
+        }).join('') + '</div><p class="note" id="cnote" hidden>' + L('Fixed colours are shared by every site in the job, so the sites look more alike. Leave them automatic for the most different sites.') + '</p>'
+        + '<div class="row" id="cprow"' + (Object.keys(PCOLS).length ? '' : ' hidden') + '><button type="button" id="cfromp">' + L('Take the project colours') + '</button><span class="muted" id="cpmsg" role="status" style="font-size:13px"></span></div></div>'
         + '<div class="field"><span class="lbl">' + L('Site types, how many and which variations') + '</span><div id="types" class="muted">' + L('Checking what this market allows…') + '</div></div>'
         + '<div class="field"><label class="lbl" for="jcopy">' + L('Copy') + '</label><select id="jcopy"><option value="demo">' + L('Demo copy, with your brand names') + '</option><option value="placeholder">' + L('Placeholder text') + '</option></select>'
         + '<span class="muted" style="font-size:13px">' + L('The demo copy is in Russian: sites in Russian (demo market, Kazakhstan) get it; sites in other languages (Australia, Brazil) get placeholder text.') + '</span></div>'
@@ -1049,6 +1109,16 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           document.getElementById('cnote').hidden = ![].some.call(document.querySelectorAll('.cauto'), function (x) { return !x.checked; });
         };
       });
+      function useProjectColors(msg) { // the project's brand colours into the job's fixed colours
+        Object.keys(PCOLS).forEach(function (c) {
+          var cb = document.querySelector('.cauto[data-c="' + c + '"]');
+          if (!cb) return;
+          cb.checked = false; document.getElementById('c-' + c).value = PCOLS[c].toLowerCase(); cb.onchange();
+        });
+        document.getElementById('cpmsg').textContent = msg;
+      }
+      document.getElementById('cfromp').onclick = function () { useProjectColors(ed ? L('Project colours applied. Save to rebuild the job with them.') : L('The colours come from the project information. Tick «Automatic» to let each site pick its own.')); };
+      if (!ed && Object.keys(PCOLS).length) useProjectColors(L('The colours come from the project information. Tick «Automatic» to let each site pick its own.')); // a new job starts with the project's colours
       function totals() {
         var n = 0;
         [].forEach.call(document.querySelectorAll('.tcount'), function (i) { if (i.closest('tr').querySelector('.ton').checked) n += +i.value || 0; });

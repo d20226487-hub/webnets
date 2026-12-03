@@ -386,6 +386,14 @@ try {
         } catch (InvalidArgumentException $e) {
             gen_json(['error' => $e->getMessage()], 422);
         }
+    } elseif ($seg[0] === 'projects' && ($seg[2] ?? '') === 'colors' && $method === 'POST') { // brand colours read from a screenshot by Vertex AI (suggestions, not saved)
+        require_once __DIR__ . '/colors.php';
+        try {
+            $b = gen_body();
+            gen_json(['colors' => gen_colors_detect((int)$seg[1], (string)($b['image'] ?? ''), ($b['lang'] ?? '') === 'en' ? 'en' : 'ru')]);
+        } catch (InvalidArgumentException $e) {
+            gen_json(['error' => $e->getMessage()], 422);
+        }
     } elseif ($seg[0] === 'projects' && ($seg[2] ?? '') === 'offers' && ($seg[3] ?? '') === 'fill' && $method === 'POST') { // offers read from the project by Vertex AI (suggestions, not saved)
         try {
             gen_json(['offers' => gen_poffers_fill($db, (int)$seg[1])]);
