@@ -315,7 +315,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Upload a screenshot (AI)': 'Загрузить скриншот (ИИ)',
     'Not set': 'Не задан',
     'Reading the colours…': 'ИИ определяет цвета…',
-    'Colours read from the screenshot. Check them and save.': 'Цвета определены по скриншоту. Проверьте их и сохраните.',
+    'Colours read from the screenshot by {0} ({1} tokens, {2}). Check them and save.': 'Цвета определены по скриншоту: {0} ({1} токенов, {2}). Проверьте их и сохраните.',
+    'no price set': 'цена не задана', 'brand colours': 'цвета бренда',
     'Take the project colours': 'Взять цвета проекта',
     'The colours come from the project information. Tick «Automatic» to let each site pick its own.': 'Цвета взяты из информации о проекте. Отметьте «Автоматически», чтобы каждый сайт подбирал свои.',
     'Project colours applied. Save to rebuild the job with them.': 'Цвета проекта подставлены. Сохраните, чтобы пересобрать задание с ними.',
@@ -895,7 +896,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           document.querySelector('.pf-cnone[data-c="' + c[0] + '"]').checked = false;
           document.getElementById('pf-cwhy-' + c[0]).textContent = x.hex + (x.why ? ' — ' + x.why : '');
         });
-        cmsg.className = 'muted'; cmsg.textContent = L('Colours read from the screenshot. Check them and save.');
+        cmsg.className = 'muted';
+        cmsg.textContent = L('Colours read from the screenshot by {0} ({1} tokens, {2}). Check them and save.', r.model, num((r.input || 0) + (r.output || 0)), r.cost === null || r.cost === undefined ? L('no price set') : usd(r.cost));
       }).catch(function (er) { cmsg.className = 'err'; cmsg.textContent = L(er.message || String(er)); });
     };
     document.getElementById('pf-cancel').onclick = function () { projectInfo(id, p, false); };
@@ -1699,7 +1701,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   /* Vertex AI cost (generator/vertex.php ai_usage): USD with enough decimals for small amounts, and a summary line */
   function usd(n) { n = +n || 0; return '$' + (n === 0 ? '0' : n < 0.01 ? n.toFixed(4) : n < 1 ? n.toFixed(3) : n.toFixed(2)); }
   function num(n) { return (+n || 0).toLocaleString(); }
-  var KIND = { text: 'site text', facts: 'brand facts', test: 'connection test' };
+  var KIND = { text: 'site text', facts: 'brand facts', colors: 'brand colours', test: 'connection test' };
   function usageLine(u, withKinds) {
     if (!u || !u.calls) return '';
     var kinds = withKinds && u.by_kind.length > 1 ? ' (' + u.by_kind.map(function (k) { return L(KIND[k.k] || k.k) + ' ' + usd(k.cost); }).join(', ') + ')' : '';

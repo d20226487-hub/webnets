@@ -390,7 +390,7 @@ try {
         require_once __DIR__ . '/colors.php';
         try {
             $b = gen_body();
-            gen_json(['colors' => gen_colors_detect((int)$seg[1], (string)($b['image'] ?? ''), ($b['lang'] ?? '') === 'en' ? 'en' : 'ru')]);
+            gen_json(gen_colors_detect((int)$seg[1], (string)($b['image'] ?? ''), ($b['lang'] ?? '') === 'en' ? 'en' : 'ru')); // colours, model, tokens, cost
         } catch (InvalidArgumentException $e) {
             gen_json(['error' => $e->getMessage()], 422);
         }

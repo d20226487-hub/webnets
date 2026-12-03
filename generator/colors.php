@@ -11,7 +11,10 @@ require_once __DIR__ . '/vertex.php';
 const GEN_COLORS_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 const GEN_COLORS_MAX_BYTES = 4194304;
 
-/** Asks Vertex AI for the brand colours of a screenshot (a data: URL). Returns [role => ['hex' => '#RRGGBB', 'why' => text]]. */
+/**
+ * Asks Vertex AI for the brand colours of a screenshot (a data: URL). Returns ['colors' => [role => ['hex' => '#RRGGBB',
+ * 'why' => text]], 'model' => the model that answered, 'input' / 'output' => tokens, 'cost' => USD or null without a price].
+ */
 function gen_colors_detect(int $projectId, string $dataUrl, string $lang = 'ru'): array
 {
     if (!preg_match('~^data:(image/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=\s]+)$~', $dataUrl, $m)) {
@@ -61,5 +64,5 @@ function gen_colors_detect(int $projectId, string $dataUrl, string $lang = 'ru')
     if (count($out) < 3) {
         throw new RuntimeException('Vertex AI did not return three colours for this screenshot. Try again, or try a screenshot of the top of the home page.');
     }
-    return $out;
+    return ['colors' => $out, 'model' => $r['model'], 'input' => $r['input'], 'output' => $r['output'], 'cost' => gen_usage_cost($r['model'], $r['input'], $r['output'])];
 }
