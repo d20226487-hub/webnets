@@ -412,15 +412,39 @@ function sx_reset_used(): void
 function sx_logo(string $mode = 'brand'): string
 {
     $b = SX::$ctx['brand'];
+    if (!empty($b['logo_image'])) { // an uploaded logo: a wide one carries the name and stands alone, a square one is the mark
+        $img = sx_logo_img($b);
+        return sx_logo_wide($b)
+            ? '<span class="' . cls('logo') . '">' . $img . '</span>'
+            : '<span class="' . cls('logo') . '"><span class="' . cls('logo', 'mark') . '">' . $img . '</span><span class="' . cls('logo', 'word') . '">' . e($b['name']) . '</span></span>';
+    }
     $svg = file_get_contents(sx_brand_file(SX::$ctx['root'], $b['logo']));
     $style = $mode === 'brand' ? ' style="color:' . e($b['brand_color']) . '"' : '';
     return '<span class="' . cls('logo') . '"><span class="' . cls('logo', 'mark') . "\"$style>" . sx_logo_svg() . '</span>'
         . '<span class="' . cls('logo', 'word') . '">' . e($b['name']) . '</span></span>';
 }
 
-/** Brand mark as a sprite reference (defined once per page). */
+/** Whether an uploaded logo is wide (a wordmark): at least 1.6 times as wide as high. */
+function sx_logo_wide(array $b): bool
+{
+    return (int)($b['logo_w'] ?? 0) >= 1.6 * max(1, (int)($b['logo_h'] ?? 1));
+}
+
+/** An uploaded logo as an image: a wordmark at the header's height, a square mark filling its box. */
+function sx_logo_img(array $b): string
+{
+    $w = max(1, (int)($b['logo_w'] ?? 1));
+    $h = max(1, (int)($b['logo_h'] ?? 1));
+    $style = sx_logo_wide($b) ? 'display:block;height:2em;width:auto;max-width:11em' : 'display:block;width:100%;height:100%;object-fit:contain';
+    return '<img src="' . e($b['logo_image']) . '" alt="' . e($b['name']) . '" width="' . $w . '" height="' . $h . '" style="' . $style . '" decoding="async">';
+}
+
+/** Brand mark as a sprite reference (defined once per page); an uploaded square logo as an image. */
 function sx_logo_svg(): string
 {
+    if (!empty(SX::$ctx['brand']['logo_image']) && !sx_logo_wide(SX::$ctx['brand'])) {
+        return sx_logo_img(SX::$ctx['brand']);
+    }
     $file = sx_brand_file(SX::$ctx['root'], SX::$ctx['brand']['logo']);
     return sx_use('l-' . basename($file, '.svg'), fn() => file_get_contents($file));
 }

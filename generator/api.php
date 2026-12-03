@@ -271,6 +271,23 @@ try {
         }
         gen_tr_spawn((int)$seg[1]);
         gen_json(['ok' => true, 'sites' => count($todo)]);
+    } elseif ($path === 'logos' && $method === 'POST') { // a brand logo from the project form, prepared by the browser
+        require_once __DIR__ . '/logos.php';
+        try {
+            gen_json(gen_logo_save((string)(gen_body()['image'] ?? '')));
+        } catch (InvalidArgumentException $e) {
+            gen_json(['error' => $e->getMessage()], 422);
+        }
+    } elseif ($seg[0] === 'logos' && isset($seg[1]) && $method === 'GET') { // a stored logo (the project form's preview)
+        require_once __DIR__ . '/logos.php';
+        $f = gen_logo_file($seg[1]);
+        if (!$f) {
+            gen_json(['error' => 'No such logo.'], 404);
+            return;
+        }
+        header('Content-Type: ' . (str_ends_with($f, '.webp') ? 'image/webp' : 'image/png'));
+        header('Cache-Control: private, max-age=86400');
+        readfile($f);
     } elseif ($path === 'shots' && $method === 'POST') { // an app screenshot from the job form, prepared by the browser
         try {
             gen_json(['id' => gen_shot_save(gen_body())]);
@@ -373,7 +390,7 @@ try {
             throw new RuntimeException('No such project.');
         }
         $outdated = 0;
-        $licKeys = ['licence_regulator', 'licence_no', 'licence_short', 'brand_facts', 'offers']; // what the sites show: licence, brand facts and offers
+        $licKeys = ['licence_regulator', 'licence_no', 'licence_short', 'brand_facts', 'offers', 'logo']; // what the sites show: licence, brand facts, offers, logo
         if (array_intersect_key($old, array_flip($licKeys)) !== array_intersect_key($info, array_flip($licKeys))) {
             // the licence is on the pages: the jobs with built sites are marked, and the user picks which to rebuild
             $o = gen_db_write($db->prepare("UPDATE jobs SET outdated = 1 WHERE project_id = ? AND EXISTS (SELECT 1 FROM sites s WHERE s.job_id = jobs.id AND s.status IN ('built', 'failed'))"), [(int)$seg[1]]);

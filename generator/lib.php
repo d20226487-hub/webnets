@@ -1233,6 +1233,8 @@ function gen_build_site(array $site, string $market, array $brands = []): array
         }
     }
     gen_shots_copy($site['id'], $cfg['shots_used'] ?? []); // the screenshots it shows, in its img/ folder
+    require_once __DIR__ . '/logos.php';
+    gen_logos_copy($site['id'], $brands); // the project's uploaded brand logo, in its img/ folder
     file_put_contents($file, json_encode($cfg, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     $r = gen_export_site($site['id'], $file);
     if ($r[0]) {

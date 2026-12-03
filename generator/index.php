@@ -58,7 +58,7 @@ input[type=text],input[type=number],input[type=search],select{font:14px system-u
 .poffers{display:grid;gap:10px;margin:6px 0 8px}.pofr{padding:12px;display:grid;gap:8px}.pofg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pofg .pof:has([data-f="title"]){grid-column:span 2}.pof{display:grid;gap:3px;font-size:13px}.pof[hidden]{display:none}.pof span{color:var(--muted)}
 .pfacts{display:grid;gap:6px;margin:6px 0 8px}.pfrow{display:grid;grid-template-columns:minmax(160px,260px) 1fr auto;gap:6px 10px;align-items:center}.pfrow .pf-fq{grid-column:1/-1;font-size:12px}.pfrow .pf-fname{font-size:14px}.pfrow button{padding:4px 10px}@media (max-width:640px){.pfrow{grid-template-columns:1fr auto}.pfrow .pf-fval{grid-column:1/-1;grid-row:2}}
 .pout{margin:0 0 22px}.poutlist{display:grid;gap:6px;margin:10px 0}.poutlist .inl{display:flex}
-.pinfo{margin:14px 0 22px}.pcsw{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0}.pcsw i{display:inline-block;width:18px;height:18px;border:1px solid var(--line);border-radius:5px}.pf-cwhy{max-width:230px;font-size:12px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
+.pinfo{margin:14px 0 22px}.pcsw{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0}.pcsw i{display:inline-block;width:18px;height:18px;border:1px solid var(--line);border-radius:5px}.pf-cwhy{max-width:230px;font-size:12px}.plogo{display:inline-flex;gap:8px;align-items:center}.plogo span{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:56px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}.plogo img{max-height:40px;max-width:220px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .list{display:grid;gap:10px;margin-top:14px}.list a.item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none}
 .list a.item:hover{border-color:var(--accent)}.chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
@@ -165,7 +165,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Who issued the brand\'s licence, as it reads in the footer line «… licence no. …, issued by …», e.g. «Curaçao Gaming Control Board». Empty: the market\'s regulator.': 'Кто выдал лицензию бренда — так, как читается в строке подвала «… лицензия № …, выдана …», например «Curaçao Gaming Control Board». Пусто — регулятор рынка.',
     'The licence number shown on every site of the project (brand facts can give a brand its own). Empty: the brand\'s.': 'Номер лицензии на всех сайтах проекта (в фактах бренда можно задать бренду свой). Пусто — номер бренда.',
     'The short label in trust badges and app info, e.g. «Лицензия Кюрасао». Empty: «Licence issued by» above (or the number; without any project licence, the market\'s «Лицензия РК»).': 'Короткая подпись в значках доверия и данных приложения, например «Лицензия Кюрасао». Пусто — «Кем выдана лицензия» выше (или номер; а если лицензия проекта не задана — значок рынка «Лицензия РК»).',
-    'The licence changed. These jobs\u2019 sites still show the previous one:': 'Лицензия изменилась. На сайтах этих заданий пока прежняя:',
+    'The brand data changed (licence, facts, offers or logo). These jobs\u2019 sites still show the previous data:': 'Данные бренда изменились (лицензия, факты, акции или логотип). На сайтах этих заданий пока прежние:',
     'Update the data': 'Обновить данные', '{0} left as the template: figures not in the brand data': 'оставлено как в шаблоне: {0} (цифры не из данных бренда)', 'Offers': 'Акции', '+ Add an offer': '+ Добавить акцию', 'No offers: the sites show example offers.': 'Акций нет: сайты показывают пример акций.',
     'The brand\u2019s real offers. They replace the example offers on every site of the project (offer cards, promo codes, bonus tables) and go to the AI. «Fill from the project» lists the offers the information and files describe.':
       'Настоящие акции бренда. Они заменяют пример акций на всех сайтах проекта (карточки акций, промокоды, таблицы бонусов) и передаются ИИ. «Заполнить из проекта» находит акции, описанные в информации и файлах.',
@@ -225,7 +225,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Prices': 'Цены', 'Input, $ / 1M': 'Вход, $ за 1 млн', 'Output, $ / 1M': 'Выход, $ за 1 млн', 'used': 'используется', 'Save prices': 'Сохранить цены',
     'USD per 1 million tokens, from the Vertex AI price list of your Google Cloud account. A request\u2019s cost is worked out when it is made; requests made before a price was set get it when you save.': 'Доллары за 1 млн токенов — по прайсу Vertex AI вашего аккаунта Google Cloud. Стоимость запроса считается в момент запроса; запросы, сделанные до того, как цена задана, получат её при сохранении.', 'Updating the data: {0} sites left': 'Обновляю данные: осталось сайтов — {0}',
     'Pages are written again and new preview pictures taken, a few sites at a time; each card comes back when its site is done. Design and text stay. You can leave this page.': 'Страницы записываются заново и снимаются новые превью, по несколько сайтов; карточка возвращается, когда её сайт готов. Дизайн и тексты не меняются. Страницу можно закрыть.', 'Update the data ({0})': 'Обновить данные ({0})', 'Rebuild fully': 'Пересобрать полностью', 'Leave them as they are': 'Оставить как есть',
-    '«Update the data»: the pages are written again with the new licence and new preview pictures are taken, about 2 seconds per site; design and text stay. «Rebuild fully» also runs the difference checks, as «Rebuild all» on a job page.': '«Обновить данные»: страницы записываются заново с новой лицензией и снимаются новые превью — около 2 секунд на сайт; дизайн и тексты не меняются. «Пересобрать полностью» — ещё и с проверками различий, как «Пересобрать всё» на странице задания.',
+    '«Update the data»: the pages are written again with the new data and new preview pictures are taken, about 2 seconds per site; design and text stay. «Rebuild fully» also runs the difference checks, as «Rebuild all» on a job page.': '«Обновить данные»: страницы записываются заново с новыми данными и снимаются новые превью — около 2 секунд на сайт; дизайн и тексты не меняются. «Пересобрать полностью» — ещё и с проверками различий, как «Пересобрать всё» на странице задания.',
     'Pages written again with the current brand data, licence and AI text, and new preview pictures; design and text stay, no difference checks. About 2 seconds per site.': 'Страницы записываются заново с текущими данными бренда, лицензией и текстом ИИ, снимаются новые превью; дизайн и тексты не меняются, без проверок различий. Около 2 секунд на сайт.',
     'Save and update the sites': 'Сохранить и обновить сайты', 'refresh': 'ждёт обновления', 'refreshing': 'обновляется',
     'A rebuild keeps each site\u2019s design and text; jobs build one at a time. You can also rebuild a job later with «Rebuild all» on its page.': 'Пересборка сохраняет дизайн и тексты сайтов; задания собираются по очереди. Задание можно пересобрать и позже кнопкой «Пересобрать всё» на его странице.', 'from the project': 'из проекта', 'Files': 'Файлы', 'Add files': 'Добавить файлы', 'Remove': 'Удалить', 'Remove this file from the project?': 'Удалить этот файл из проекта?',
@@ -311,6 +311,20 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'The demo copy is in Russian: sites in Russian (demo market, Kazakhstan) get it; sites in other languages (Australia, Brazil) get placeholder text.':
       'Демо-тексты на русском: их получают русскоязычные сайты (демо-рынок, Казахстан); сайты на других языках (Австралия, Бразилия) получают заглушки.',
     'Colours': 'Цвета', 'Brand colours': 'Цвета бренда',
+    'Brand logo': 'Логотип бренда',
+    'The brand’s own logo: PNG, JPG, WebP or SVG, ideally with a transparent background. On the project’s sites it replaces the logo made from the initials: a wide logo (with the name) stands alone in the header and footer; a square icon shows next to the brand name and is also used for the app icon and the brand’s mark in rankings. Jobs that already have sites are marked out of date when it changes, and you choose which to rebuild.': 'Собственный логотип бренда: PNG, JPG, WebP или SVG, лучше с прозрачным фоном. На сайтах проекта он заменяет логотип из инициалов: широкий логотип (с названием) стоит один в шапке и подвале; квадратный значок стоит рядом с названием бренда и используется также для иконки приложения и значка бренда в рейтингах. Когда логотип меняется, задания с готовыми сайтами отмечаются как устаревшие, и вы выбираете, какие пересобрать.',
+    'Upload a logo': 'Загрузить логотип',
+    'Remove the logo': 'Убрать логотип',
+    'No logo: the sites show the brand’s initials.': 'Логотипа нет: на сайтах — инициалы бренда.',
+    'Preparing the logo…': 'Готовим логотип…',
+    'Logo ready ({0} × {1} px, {2}). Save to keep it.': 'Логотип готов ({0} × {1} px, {2}). Сохраните, чтобы оставить его.',
+    'wide: shown alone': 'широкий: стоит один',
+    'square: shown next to the name': 'квадратный: рядом с названием',
+    'The logo could not be read. Try a PNG or SVG file.': 'Не удалось прочитать логотип. Попробуйте файл PNG или SVG.',
+    'The logo is not a prepared WebP or PNG image.': 'Логотип не подготовлен как WebP или PNG.',
+    'The logo is too large.': 'Логотип слишком большой.',
+    'The logo is not a readable image.': 'Логотип не читается как изображение.',
+    'The logo must be between 16 and 1280 px wide and 16 and 640 px high.': 'Логотип должен быть от 16 до 1280 px в ширину и от 16 до 640 px в высоту.',
     'With «Auto», a brand takes the primary brand colour below when one is set.': 'С «Авто» бренд берёт основной цвет из «Цвета бренда» ниже, если он задан.',
     'The brand’s colours for its sites. Upload a screenshot of the brand’s site (the top of the home page works best): the AI reads the primary, secondary and accent colours, and you can adjust them. Useful when the site blocks bots or visitors from other countries. New jobs of the project start with these colours; an existing job changes only when you press «Take the project colours» in «Edit job». The screenshot is not stored.': 'Цвета бренда для его сайтов. Загрузите скриншот сайта бренда (лучше всего — верх главной страницы): ИИ определит основной, дополнительный и акцентный цвета, их можно поправить. Удобно, когда сайт закрыт от ботов или посетителей из других стран. Новые задания проекта начинаются с этих цветов; у существующего задания цвета меняются, только когда вы нажмёте «Взять цвета проекта» в «Изменить задание». Скриншот не сохраняется.',
     'Upload a screenshot (AI)': 'Загрузить скриншот (ИИ)',
@@ -632,6 +646,9 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     ['avoid', 'Avoid', 'One per line: words, claims and topics the text must not use.', 2]
   ];
   var PCOL = [['primary', 'Primary', 'buttons, links, highlights', '#4F46E5'], ['secondary', 'Secondary', 'second highlight colour', '#14B8A6'], ['accent', 'Accent', 'hero background', '#111827']];
+  function logoPreview(lg) { // the project's logo on a light and a dark background
+    return lg && lg.id ? '<span class="plogo"><span style="background:#fff"><img src="/generator/api/logos/' + esc(lg.id) + '" alt=""></span><span style="background:#111"><img src="/generator/api/logos/' + esc(lg.id) + '" alt=""></span></span>' : '';
+  }
   function colorSwatches(c) { // the project's brand colours as small swatches
     return PCOL.filter(function (r) { return c[r[0]]; }).map(function (r) { return '<span class="pcsw"><i style="background:' + esc(c[r[0]]) + '"></i>' + L(r[1]) + ' <span class="muted">' + esc(c[r[0]]) + '</span></span>'; }).join('');
   }
@@ -654,12 +671,12 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     var box = document.getElementById('pout'), old = jobs.filter(function (j) { return +j.outdated; });
     if (!box) return;
     if (!old.length) { box.innerHTML = ''; return; }
-    box.innerHTML = '<section class="card note pout"><b>' + L('The licence changed. These jobs\u2019 sites still show the previous one:') + '</b>'
+    box.innerHTML = '<section class="card note pout"><b>' + L('The brand data changed (licence, facts, offers or logo). These jobs\u2019 sites still show the previous data:') + '</b>'
       + '<div class="poutlist">' + old.map(function (j) {
         return '<label class="inl"><input type="checkbox" value="' + j.id + '"> ' + esc(j.name) + ' <span class="muted">· ' + esc(j.market.toUpperCase()) + ' · ' + L('{0} sites', j.sites) + '</span></label>';
       }).join('') + '</div>'
       + '<div class="row"><button type="button" class="primary" id="pout-go" disabled>' + L('Update the data') + '</button><button type="button" id="pout-full" disabled>' + L('Rebuild fully') + '</button><button type="button" id="pout-skip">' + L('Leave them as they are') + '</button><span class="err" id="pout-err"></span></div>'
-      + '<p class="muted" style="margin:6px 0 0;font-size:13px">' + L('«Update the data»: the pages are written again with the new licence and new preview pictures are taken, about 2 seconds per site; design and text stay. «Rebuild fully» also runs the difference checks, as «Rebuild all» on a job page.') + '</p></section>';
+      + '<p class="muted" style="margin:6px 0 0;font-size:13px">' + L('«Update the data»: the pages are written again with the new data and new preview pictures are taken, about 2 seconds per site; design and text stay. «Rebuild fully» also runs the difference checks, as «Rebuild all» on a job page.') + '</p></section>';
     var go = document.getElementById('pout-go'), full = document.getElementById('pout-full'), boxes = [].slice.call(box.querySelectorAll('input[type=checkbox]')), err = document.getElementById('pout-err');
     var picked = function () { return boxes.filter(function (c) { return c.checked; }).map(function (c) { return +c.value; }); };
     boxes.forEach(function (c) { c.onchange = function () { var n = picked().length; go.disabled = full.disabled = !n; go.textContent = n ? L('Update the data ({0})', n) : L('Update the data'); }; });
@@ -680,12 +697,13 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     if (!editing) {
       box.innerHTML = '<section class="card pinfo"><div class="row"><h3 style="margin:0">' + L('Project information') + '</h3><span class="sp"></span><button type="button" id="pedit">' + L('Edit') + '</button></div>'
         + '<p class="muted" style="margin:8px 0 0;font-size:14px">' + L('Everything here, the files included, goes to the AI: it writes the text of the sites once the SEO approves them, and it is in every AI brief. Changes apply to the next text run and brief download; no rebuild is needed.') + '</p>'
-        + (filled.length || files.length || below !== 'none' || (info.product || 'both') !== 'both' || Object.keys(info.colors || {}).length
+        + (filled.length || files.length || below !== 'none' || (info.product || 'both') !== 'both' || Object.keys(info.colors || {}).length || (info.logo && info.logo.id)
           ? '<dl class="pdl">' + filled.map(function (f) { return '<dt>' + L(f[1]) + '</dt><dd>' + esc(info[f[0]]).replace(/\n/g, '<br>') + '</dd>'; }).join('')
             + (facts.filter(function (f) { return f.value; }).length ? '<dt>' + L('Master review') + '</dt><dd><ul class="pflist">' + facts.filter(function (f) { return f.value; }).map(function (f) { return '<li><span class="muted">' + esc(factName(f)) + ':</span> ' + esc(f.value) + '</li>'; }).join('') + '</ul></dd>' : '')
             + (offers.length ? '<dt>' + L('Offers') + '</dt><dd><ul class="pflist">' + offers.map(function (o) { return '<li>' + esc(o.title) + ' <span class="muted">' + esc(L(OTYPE_LABEL[o.type] || o.type)) + (o.code ? ' · ' + esc(o.code) : '') + '</span></li>'; }).join('') + '</ul></dd>' : '')
             + '<dt>' + L('Products') + '</dt><dd>' + L(PPROD.filter(function (o) { return o[0] === (info.product || 'both'); })[0][1]) + '</dd>'
             + (Object.keys(info.colors || {}).length ? '<dt>' + L('Brand colours') + '</dt><dd>' + colorSwatches(info.colors) + '</dd>' : '')
+            + (info.logo && info.logo.id ? '<dt>' + L('Brand logo') + '</dt><dd>' + logoPreview(info.logo) + '</dd>' : '')
             + (files.length ? '<dt>' + L('Files') + '</dt><dd><ul class="pflist">' + files.map(function (f) { return '<li>' + fileLink(id, f) + '</li>'; }).join('') + '</ul></dd>' : '')
             + '<dt>' + L('Text below sections') + '</dt><dd>' + L(PBELOW.filter(function (b) { return b[0] === below; })[0][1]) + '</dd></dl>'
           : '<p style="margin:10px 0 0">' + L('Nothing filled in yet: the AI uses only the site and market information.') + '</p>')
@@ -714,6 +732,9 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         var v = (info.colors || {})[c[0]];
         return '<div class="c"><label class="lbl" for="pf-c-' + c[0] + '">' + L(c[1]) + '</label><span class="muted" style="font-size:12px">' + L(c[2]) + '</span><div class="row"><input type="color" id="pf-c-' + c[0] + '" value="' + (v || c[3]).toLowerCase() + '"' + (v ? '' : ' disabled') + '><label><input type="checkbox" class="pf-cnone" data-c="' + c[0] + '"' + (v ? '' : ' checked') + '> ' + L('Not set') + '</label></div><span class="muted pf-cwhy" id="pf-cwhy-' + c[0] + '"></span></div>';
       }).join('') + '</div><div class="row"><label class="btn" for="pf-shot">' + L('Upload a screenshot (AI)') + '</label><input type="file" id="pf-shot" accept="image/png,image/jpeg,image/webp" hidden><span id="pf-cmsg" class="muted" role="status" style="font-size:13px"></span></div></div>'
+      + '<div class="field"><span class="lbl">' + L('Brand logo') + '</span><span class="muted" style="font-size:13px">' + L('The brand’s own logo: PNG, JPG, WebP or SVG, ideally with a transparent background. On the project’s sites it replaces the logo made from the initials: a wide logo (with the name) stands alone in the header and footer; a square icon shows next to the brand name and is also used for the app icon and the brand’s mark in rankings. Jobs that already have sites are marked out of date when it changes, and you choose which to rebuild.') + '</span>'
+      + '<div class="row"><span id="pf-logo-prev">' + (logoPreview(info.logo) || '<span class="muted" style="font-size:13px">' + L('No logo: the sites show the brand\u2019s initials.') + '</span>') + '</span></div>'
+      + '<div class="row"><label class="btn" for="pf-logo">' + L('Upload a logo') + '</label><input type="file" id="pf-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><button type="button" id="pf-logo-rm"' + (info.logo && info.logo.id ? '' : ' hidden') + '>' + L('Remove the logo') + '</button><span id="pf-lmsg" class="muted" role="status" style="font-size:13px"></span></div></div>'
       + '<div class="field"><span class="lbl">' + L('Files') + '</span><span class="muted" style="font-size:13px">' + L('Brand overviews, bonus tables, briefs: .txt, .md, .csv, .docx or .odt, up to 3 MB each, at most 10. The AI reads them with the fields above. An old .doc: save it as .docx first.') + '</span>'
       + '<ul class="pflist" id="pf-files"></ul><div class="row"><label class="btn" for="pf-up">' + L('Add files') + '</label><input type="file" id="pf-up" multiple accept=".txt,.md,.csv,.tsv,.docx,.odt" hidden><span id="pf-msg" role="status"></span></div></div>'
       + '<div class="field"><span class="lbl">' + L('Text below sections') + '</span><span class="muted" style="font-size:13px">' + L('Whether the AI adds a short text below sections, written from this information (useful for search).') + '</span>'
@@ -901,6 +922,40 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         cmsg.textContent = L('Colours read from the screenshot by {0} ({1} tokens, {2}). Check them and save.', r.model, num((r.input || 0) + (r.output || 0)), r.cost === null || r.cost === undefined ? L('no price set') : usd(r.cost));
       }).catch(function (er) { cmsg.className = 'err'; cmsg.textContent = L(er.message || String(er)); });
     };
+    var LOGO = info.logo && info.logo.id ? info.logo : null;
+    function logoShow() {
+      document.getElementById('pf-logo-prev').innerHTML = logoPreview(LOGO) || '<span class="muted" style="font-size:13px">' + L('No logo: the sites show the brand\u2019s initials.') + '</span>';
+      document.getElementById('pf-logo-rm').hidden = !LOGO;
+    }
+    document.getElementById('pf-logo-rm').onclick = function () { LOGO = null; logoShow(); document.getElementById('pf-lmsg').textContent = ''; };
+    document.getElementById('pf-logo').onchange = function () { // drawn in the browser (SVG included) into a trimmed WebP or PNG, at most 640 × 160 px
+      var f = this.files[0], lmsg = document.getElementById('pf-lmsg');
+      this.value = '';
+      if (!f) return;
+      lmsg.className = 'muted'; lmsg.textContent = L('Preparing the logo…');
+      new Promise(function (ok, no) {
+        var im = new Image(), url = URL.createObjectURL(f);
+        im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(L('The logo could not be read. Try a PNG or SVG file.'))); };
+        im.src = url;
+      }).then(function (im) {
+        var w0 = im.naturalWidth || 512, h0 = im.naturalHeight || 512, k = Math.max(1, 1024 / Math.max(w0, h0)); // an SVG without a size is drawn large
+        var c = document.createElement('canvas'), g = c.getContext('2d');
+        c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+        g.drawImage(im, 0, 0, c.width, c.height);
+        var px = g.getImageData(0, 0, c.width, c.height).data, x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+        for (var y = 0; y < c.height; y++) for (var x = 0; x < c.width; x++) if (px[(y * c.width + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        if (x1 < 0) { x0 = 0; y0 = 0; x1 = c.width - 1; y1 = c.height - 1; } // nothing transparent to trim
+        var tw = x1 - x0 + 1, th = y1 - y0 + 1, s = Math.min(1, 640 / tw, 160 / th), o = document.createElement('canvas');
+        o.width = Math.max(16, Math.round(tw * s)); o.height = Math.max(16, Math.round(th * s));
+        o.getContext('2d').drawImage(c, x0, y0, tw, th, 0, 0, o.width, o.height);
+        var d = o.toDataURL('image/webp', 0.92);
+        if (d.indexOf('data:image/webp') !== 0) d = o.toDataURL('image/png');
+        return api('logos', { image: d }, 'POST');
+      }).then(function (r) {
+        LOGO = { id: r.id, w: r.w, h: r.h }; logoShow();
+        lmsg.className = 'muted'; lmsg.textContent = L('Logo ready ({0} × {1} px, {2}). Save to keep it.', r.w, r.h, L(r.w >= 1.6 * r.h ? 'wide: shown alone' : 'square: shown next to the name'));
+      }).catch(function (er) { lmsg.className = 'err'; lmsg.textContent = L(er.message || String(er)); });
+    };
     document.getElementById('pf-cancel').onclick = function () { projectInfo(id, p, false); };
     document.getElementById('pf').onsubmit = function (e) {
       e.preventDefault();
@@ -908,6 +963,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       PINFO.forEach(function (f) { next[f[0]] = document.getElementById('pf-' + f[0]).value.trim(); });
       next.brand_facts = readFacts().filter(function (f) { return PFACTS_LABEL[f.key] || f.label; });
       next.offers = readOffers().filter(function (o) { return o.title; });
+      next.logo = LOGO || {};
       next.colors = {};
       [].forEach.call(document.querySelectorAll('.pf-cnone'), function (cb) { if (!cb.checked) next.colors[cb.dataset.c] = document.getElementById('pf-c-' + cb.dataset.c).value.toUpperCase(); });
       api('projects/' + id, { name: document.getElementById('pf-name').value.trim(), info: next }, 'PUT').then(function () { project(id); })

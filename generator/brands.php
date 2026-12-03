@@ -216,6 +216,12 @@ function gen_materialise_brands(array $brands, string $market, int $jobId, strin
             'domain' => $host,
             'user_brand' => true,
         ] + (!empty($b['sample']) ? ['sample' => true] : []);
+        if (empty($b['sample'])) { // the project's uploaded logo, when there is one, instead of the initials (generator/logos.php)
+            require_once __DIR__ . '/logos.php';
+            if ($logo = gen_job_logo($jobId)) {
+                $op += ['logo_image' => 'img/' . $logo['id'], 'logo_w' => (int)$logo['w'], 'logo_h' => (int)$logo['h']];
+            }
+        }
         gen_overlay_update('operators.json', fn($d) => array_merge($d, [$id => $op]));
         gen_mkdir(gen_overlay_dir() . '/logos');
         $logo = gen_overlay_dir() . "/logos/$id.svg";

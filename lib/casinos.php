@@ -190,6 +190,9 @@ function sx_casinos_gate(array $verticals = []): void
 function sx_brand_mark(string $id, string $class = ''): string
 {
     $b = sx_casino($id);
+    if (!empty($b['logo_image']) && !sx_logo_wide($b)) { // an uploaded square logo; a wide one does not fit the mark
+        return '<span class="' . e(trim(cls('bmark') . ' ' . $class)) . '">' . sx_logo_img($b) . '</span>';
+    }
     $file = sx_brand_file(SX::$ctx['root'], $b['logo']);
     return '<span class="' . e(trim(cls('bmark') . ' ' . $class)) . '" style="color:' . e($b['brand_color']) . '">'
         . sx_use('l-' . $id, fn() => file_get_contents($file)) . '</span>';

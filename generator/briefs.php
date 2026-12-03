@@ -26,6 +26,7 @@ function gen_project_info($in): array
     }
     $out['brand_facts'] = gen_pfacts_clean($facts);
     $out['colors'] = gen_colors_clean(is_array($in) ? ($in['colors'] ?? null) : null); // brand colours, e.g. read from a screenshot of the site
+    $out['logo'] = gen_logo_clean(is_array($in) ? ($in['logo'] ?? null) : null); // the brand's uploaded logo (generator/logos.php)
     $out['product'] = in_array($out['product'], ['casino', 'sports'], true) ? $out['product'] : 'both'; // what the project's sites are about
     $out['below'] = in_array($out['below'], ['useful', 'every'], true) ? $out['below'] : 'none';
     return $out;
@@ -42,6 +43,17 @@ function gen_colors_clean($in): array
         }
     }
     return $out;
+}
+
+/** Project logo as saved: ['id' => 'lg….webp|png', 'w', 'h'] when the stored file exists, else []. */
+function gen_logo_clean($in): array
+{
+    global $GEN_ROOT;
+    $id = is_array($in) ? (string)($in['id'] ?? '') : '';
+    if (!preg_match('/^lg[0-9a-f]{16}\.(webp|png)$/', $id) || !is_file("$GEN_ROOT/data/logos/$id")) {
+        return [];
+    }
+    return ['id' => $id, 'w' => max(1, (int)($in['w'] ?? 0)), 'h' => max(1, (int)($in['h'] ?? 0))];
 }
 
 /** The brief part written from the project information and its documents ($docs: gen_pfiles_brief()), or '' when there is neither. */
