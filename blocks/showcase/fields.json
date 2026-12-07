@@ -108,7 +108,7 @@
             "name": "tiles",
             "type": "repeater",
             "label": "Game tiles (game-strip layout)",
-            "max": 8,
+            "max": 48,
             "default": [],
             "fields": [
                 {

@@ -1241,6 +1241,7 @@ function gen_build_site(array $site, string $market, array $brands = []): array
     $r = gen_export_site($site['id'], $file);
     if ($r[0]) {
         $r[1] = array_merge($warn, $r[1]);
+        gen_slots_prune($site['id']); // thumbnails of a strip the site left out
     }
     return $r;
 }
@@ -1317,7 +1318,7 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
         }
     }
     require_once __DIR__ . '/slots.php';
-    [$cfg, $cfg['slots_used']] = gen_slots_apply($cfg, $site['id']); // real popular slots in the casino game strip (brands/slots/)
+    [$cfg, $cfg['slots_used']] = gen_slots_apply($cfg, $site['id'], $spec); // real popular slots in the casino game strips (brands/slots/), as many and which the job says
     return $cfg;
 }
 

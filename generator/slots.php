@@ -5,13 +5,17 @@
  * img/<slug>.webp is the 360 × 250 thumbnail. The thumbnails are the providers' game art: placeholders until licensed
  * art replaces them.
  *
- * Casino sites' game strip (showcase, game-strip) shows GEN_SLOTS_SHOWN slots from the library instead of the demo's
- * made-up live tables: drawn from the GEN_SLOTS_POOL most popular, a different set on every site (by its id), shown in
- * the library's order. Each build copies the thumbnails a site shows into its img/ folder.
+ * Casino sites' game strip (showcase, game-strip: the branded landing and the satellite's home and casino pages) shows
+ * slots from the library instead of the demo's made-up live tables. The job says how many and which (spec "slots"):
+ * - range: each site draws its own set from the library's places «from»–«to», in its own order;
+ * - pick: the slots chosen in the job form; when there are more than a site shows, each site draws its own set.
+ * The number is even and fills every row of the stacked grid (gen_slots_cols): 2 per row on phones, 3–6 on wider screens.
+ * Each build copies the thumbnails a site shows into its img/ folder.
  */
 
-const GEN_SLOTS_SHOWN = 8; // the strip's tiles (blocks/showcase/fields.json allows 8)
-const GEN_SLOTS_POOL = 150;
+const GEN_SLOTS_MAX = 48; // the most slots a site shows (blocks/showcase/fields.json allows as many tiles)
+const GEN_SLOTS_DEFAULT = ['count' => 8, 'mode' => 'range', 'from' => 1, 'to' => 150, 'picks' => []]; // jobs without settings
+const GEN_SLOTS_PICKS_MAX = 200;
 
 function gen_slots_dir(): string
 {
@@ -41,35 +45,123 @@ function gen_slot_file(string $name): ?string
     return is_file($f) ? $f : null;
 }
 
-/** The slots one site shows: GEN_SLOTS_SHOWN of the most popular, its own draw, in the library's order. */
-function gen_slots_pick(string $siteId, int $n = GEN_SLOTS_SHOWN): array
+/**
+ * Tiles per row of the stacked grid on wide screens for $n slots, so that every row is full: the most of 6, 5, 4, 3
+ * that divides it (2 for two slots); 0 when none does (14, 22, 26, …: a row would stay half empty). Phones show 2 per row.
+ */
+function gen_slots_cols(int $n): int
 {
-    $pool = array_slice(gen_slots_library(), 0, GEN_SLOTS_POOL);
-    usort($pool, fn($a, $b) => crc32("$siteId|{$a['slug']}") <=> crc32("$siteId|{$b['slug']}"));
-    $pick = array_slice($pool, 0, $n);
-    usort($pick, fn($a, $b) => $a['rank'] <=> $b['rank']);
+    if ($n === 2) {
+        return 2;
+    }
+    foreach ([6, 5, 4, 3] as $c) {
+        if ($n > 0 && $n % 2 === 0 && $n % $c === 0) {
+            return $c;
+        }
+    }
+    return 0;
+}
+
+/** The slot counts a job may ask for: even, up to GEN_SLOTS_MAX, filling every row (gen_slots_cols). */
+function gen_slots_counts(): array
+{
+    return array_values(array_filter(range(2, GEN_SLOTS_MAX, 2), 'gen_slots_cols'));
+}
+
+/** The job form's slot settings, checked: [settings or null (no library), error or null]. */
+function gen_slots_input($in): array
+{
+    $lib = gen_slots_library();
+    if (!$lib) {
+        return [null, null];
+    }
+    $in = is_array($in) ? $in : [];
+    $slugs = array_flip(array_column($lib, 'slug'));
+    $picks = array_values(array_unique(array_filter((array)($in['picks'] ?? []), fn($s) => is_string($s) && isset($slugs[$s]))));
+    $set = ['count' => (int)($in['count'] ?? GEN_SLOTS_DEFAULT['count']), 'mode' => ($in['mode'] ?? '') === 'pick' ? 'pick' : 'range',
+        'from' => (int)($in['from'] ?? GEN_SLOTS_DEFAULT['from']), 'to' => (int)($in['to'] ?? GEN_SLOTS_DEFAULT['to']), 'picks' => array_slice($picks, 0, GEN_SLOTS_PICKS_MAX)];
+    $max = count($lib);
+    return [$set, match (true) {
+        !in_array($set['count'], gen_slots_counts(), true) => 'Slots per site: an even number up to 48 that fills every row of the grid (2 per row on phones, 3 to 6 on wider screens), such as 8, 12, 16, 20, 24, 30, 36, 40 or 48.',
+        $set['mode'] === 'range' && ($set['from'] < 1 || $set['to'] > $max || $set['from'] > $set['to']) => 'Slot places: from 1 to the size of the library, the first number not above the second.',
+        $set['mode'] === 'range' && $set['to'] - $set['from'] + 1 < $set['count'] => 'The places hold fewer slots than each site shows: widen them or show fewer slots.',
+        $set['mode'] === 'pick' && count($set['picks']) < $set['count'] => 'Pick at least as many slots as each site shows, or show fewer.',
+        default => null,
+    }];
+}
+
+/** A job's slot settings (the defaults for a job from before they existed). */
+function gen_slots_settings(array $spec): array
+{
+    return is_array($spec['slots'] ?? null) ? $spec['slots'] + GEN_SLOTS_DEFAULT : GEN_SLOTS_DEFAULT;
+}
+
+/** The games in an order of their own for $seed (the same on every build). */
+function gen_slots_shuffle(array $list, string $seed): array
+{
+    $key = [];
+    foreach ($list as $g) { // md5, not crc32: crc32 orders of similar seeds («…-01», «…-02») come out nearly alike
+        $key[$g['slug']] = md5("$seed|{$g['slug']}");
+    }
+    usort($list, fn($a, $b) => $key[$a['slug']] <=> $key[$b['slug']]);
+    return $list;
+}
+
+/** The slots one strip shows ($seed: the site, and its page when it has several strips), by the job's settings. */
+function gen_slots_pick(array $set, string $seed): array
+{
+    $lib = gen_slots_library();
+    if ($set['mode'] === 'pick') { // the chosen slots, in the order they were picked; a site draws its own set when there are more
+        $by = array_column($lib, null, 'slug');
+        $pool = array_values(array_filter(array_map(fn($s) => $by[$s] ?? null, $set['picks'])));
+        $keep = array_flip(array_column(array_slice(gen_slots_shuffle($pool, $seed), 0, $set['count']), 'slug'));
+        $pick = array_values(array_filter($pool, fn($g) => isset($keep[$g['slug']])));
+    } else { // its own draw from the places, in its own order
+        $pool = array_values(array_filter($lib, fn($g) => $g['rank'] >= $set['from'] && $g['rank'] <= $set['to']));
+        $pick = array_slice(gen_slots_shuffle($pool, $seed), 0, $set['count']);
+    }
+    while ($pick && !gen_slots_cols(count($pick))) { // the library lost slots since the job was saved: rows stay full
+        array_pop($pick);
+    }
     return $pick;
 }
 
 /**
- * The library's slots in a casino site's game strip (config content.games, the showcase block's game-strip layout).
- * Returns [config, the thumbnail file names it shows]. Sites without the strip, or with an empty library, are unchanged.
+ * The library's slots in a casino site's game strips (config content.games, or content.<page>.games on a multi-page
+ * site: the showcase block's game-strip layout), by the job's settings. Returns [config, the thumbnail file names it
+ * shows]. Sites without a strip, or with an empty library, are unchanged.
  */
-function gen_slots_apply(array $cfg, string $siteId): array
+function gen_slots_apply(array $cfg, string $siteId, array $spec = []): array
 {
-    if (!isset($cfg['content']['games']['tiles']) || !gen_slots_library()) {
+    if (!gen_slots_library()) {
         return [$cfg, []];
     }
+    $set = gen_slots_settings($spec);
     $used = [];
-    $tiles = [];
-    foreach (gen_slots_pick($siteId) as $g) {
-        $file = basename($g['image']);
-        $used[] = $file;
-        $tiles[] = ['name' => $g['title'], 'studio' => $g['provider'], 'image' => "img/sl-$file"];
+    $fill = function (array $games, string $seed) use ($set, &$used): array {
+        $tiles = [];
+        foreach (gen_slots_pick($set, $seed) as $g) {
+            $file = basename($g['image']);
+            $used[$file] = true;
+            $tiles[] = ['name' => $g['title'], 'studio' => $g['provider'], 'image' => "img/sl-$file"];
+        }
+        if (!$tiles) {
+            return $games;
+        }
+        $games['tiles'] = $tiles;
+        $games['cols'] = gen_slots_cols(count($tiles)); // tiles per row of the stacked grid on wide screens
+        $games['library'] = true; // the block words the section for slots (blocks/showcase/variants/game-strip.php)
+        return $games;
+    };
+    if (isset($cfg['content']['games']['tiles'])) {
+        $cfg['content']['games'] = $fill($cfg['content']['games'], $siteId);
     }
-    $cfg['content']['games']['tiles'] = $tiles;
-    $cfg['content']['games']['library'] = true; // the block words the section for slots (blocks/showcase/variants/game-strip.php)
-    return [$cfg, $used];
+    foreach ($cfg['content'] ?? [] as $page => $c) {
+        if (is_array($c) && isset($c['games']['tiles'])) {
+            $cfg['content'][$page]['games'] = $fill($c['games'], "$siteId|$page");
+        }
+    }
+    return [$cfg, array_keys($used)];
 }
 
 /** Copies the thumbnails a site shows into its img/ folder as sl-<slug>.webp (an earlier build's are removed first). */
@@ -84,6 +176,29 @@ function gen_slots_copy(string $siteId, array $files): void
         if ($f = gen_slot_file($name)) {
             gen_mkdir($dir);
             copy($f, "$dir/sl-$name");
+        }
+    }
+}
+
+/** After a build: removes the thumbnails no page of the site shows (its strip is an optional section some sites leave out). */
+function gen_slots_prune(string $siteId): void
+{
+    global $GEN_ROOT;
+    $dir = "$GEN_ROOT/dist/generated/$siteId";
+    $files = glob("$dir/img/sl-*") ?: [];
+    if (!$files) {
+        return;
+    }
+    $html = '';
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS));
+    foreach ($it as $f) {
+        if ($f->getExtension() === 'html') {
+            $html .= file_get_contents($f->getPathname());
+        }
+    }
+    foreach ($files as $f) {
+        if (!str_contains($html, 'img/' . basename($f))) {
+            @unlink($f);
         }
     }
 }

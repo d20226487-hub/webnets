@@ -15,7 +15,8 @@ if (!empty($props['library'])) {
         <h2 class="<?= cls('showcase', 'title') ?>"><?= e($props['title']) ?></h2>
       </div>
     </header>
-    <ul class="<?= cls('showcase', 'strip') ?> <?= cls('swipe') ?>">
+    <?php $cols = (int)($props['cols'] ?? 0); // library slots: tiles per row of the stacked grid on wide screens, so every row is full ?>
+    <ul class="<?= cls('showcase', 'strip') ?> <?= cls('swipe') ?>"<?= $cols ? ' data-cols style="--cols: ' . $cols . '; --cols-t: ' . ($cols === 6 ? 3 : $cols) . '"' : '' ?>>
       <?php foreach ($props['tiles'] as $i => $g): $c = $g['colors'] ?? ['#444', '#111']; ?>
         <li class="<?= cls('showcase', 'game') ?>">
           <?php if (!empty($g['image'])): ?>

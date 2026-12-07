@@ -274,7 +274,7 @@ try {
     } elseif ($path === 'slots' && $method === 'GET') { // the slot library (generator/slots.php)
         require_once __DIR__ . '/slots.php';
         $lib = json_decode((string)@file_get_contents(gen_slots_dir() . '/library.json'), true) ?: [];
-        gen_json(['games' => gen_slots_library(), 'pool' => GEN_SLOTS_POOL, 'source' => $lib['source'] ?? '', 'collected' => $lib['collected'] ?? '']);
+        gen_json(['games' => gen_slots_library(), 'pool' => GEN_SLOTS_DEFAULT['to'], 'source' => $lib['source'] ?? '', 'collected' => $lib['collected'] ?? '']);
     } elseif ($seg[0] === 'slots' && ($seg[1] ?? '') === 'img' && isset($seg[2]) && $method === 'GET') { // a slot thumbnail
         require_once __DIR__ . '/slots.php';
         $f = gen_slot_file($seg[2]);
@@ -676,6 +676,11 @@ function gen_job_input(array $b): array
     if ($shots) {
         $spec['shots'] = $shots;
     }
+    require_once __DIR__ . '/slots.php';
+    [$slots, $slotErr] = gen_slots_input($b['slots'] ?? null); // the slots of casino game strips: how many and which
+    if ($slots) {
+        $spec['slots'] = $slots;
+    }
     [$langs, $langErr] = gen_job_langs_input((array)($b['langs'] ?? []));
     if ($langs) { // a multi-language job: its market is the main language's
         $spec['langs'] = $langs;
@@ -687,6 +692,7 @@ function gen_job_input(array $b): array
         $langErr !== null => $langErr,
         $revErr !== null => $revErr,
         $shotErr !== null => $shotErr,
+        $slotErr !== null => $slotErr,
         $rankErr !== null => $rankErr,
         !is_file("$GEN_ROOT/markets/{$spec['market']}.json") => 'Pick a market.',
         !$types => 'Tick at least one site type.',

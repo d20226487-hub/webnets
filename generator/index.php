@@ -58,7 +58,7 @@ input[type=text],input[type=number],input[type=search],select{font:14px system-u
 .poffers{display:grid;gap:10px;margin:6px 0 8px}.pofr{padding:12px;display:grid;gap:8px}.pofg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pofg .pof:has([data-f="title"]){grid-column:span 2}.pof{display:grid;gap:3px;font-size:13px}.pof[hidden]{display:none}.pof span{color:var(--muted)}
 .pfacts{display:grid;gap:6px;margin:6px 0 8px}.pfrow{display:grid;grid-template-columns:minmax(160px,260px) 1fr auto;gap:6px 10px;align-items:center}.pfrow .pf-fq{grid-column:1/-1;font-size:12px}.pfrow .pf-fname{font-size:14px}.pfrow button{padding:4px 10px}@media (max-width:640px){.pfrow{grid-template-columns:1fr auto}.pfrow .pf-fval{grid-column:1/-1;grid-row:2}}
 .pout{margin:0 0 22px}.poutlist{display:grid;gap:6px;margin:10px 0}.poutlist .inl{display:flex}
-.pinfo{margin:14px 0 22px}.pcsw{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0}.pcsw i{display:inline-block;width:18px;height:18px;border:1px solid var(--line);border-radius:5px}.pf-cwhy{max-width:230px;font-size:12px}.plogo{display:inline-flex;gap:8px;align-items:center}.plogo span{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:56px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}.plogo img{max-height:40px;max-width:220px}.slgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0}.slcard{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.slcard.pool{border-color:var(--accent,#4f46e5)}.slcard img{display:block;width:100%;height:auto;aspect-ratio:36/25;object-fit:cover}.slcard figcaption{display:grid;gap:2px;padding:8px 10px;font-size:13px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
+.pinfo{margin:14px 0 22px}.pcsw{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0}.pcsw i{display:inline-block;width:18px;height:18px;border:1px solid var(--line);border-radius:5px}.pf-cwhy{max-width:230px;font-size:12px}.plogo{display:inline-flex;gap:8px;align-items:center}.plogo span{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:56px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}.plogo img{max-height:40px;max-width:220px}.slgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0}.slcard{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.slcard.pool{border-color:var(--accent,#4f46e5)}.slcard img{display:block;width:100%;height:auto;aspect-ratio:36/25;object-fit:cover}.slcard figcaption{display:grid;gap:2px;padding:8px 10px;font-size:13px}.slres{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;max-height:320px;overflow:auto;margin:8px 0;padding:2px}.slopt{display:flex;gap:8px;align-items:center;padding:4px;text-align:left;font-weight:400;font-size:13px;line-height:1.3}.slopt img{width:72px;height:auto;aspect-ratio:36/25;object-fit:cover;border-radius:4px;flex:none}.slopt>span{display:grid;min-width:0}.slopt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slopt.on{border-color:var(--accent,#6d5dfc);box-shadow:inset 0 0 0 1px var(--accent,#6d5dfc)}.slsel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.slchip{display:inline-flex;align-items:center;gap:6px;padding:2px 2px 2px 4px;border:1px solid var(--line);border-radius:8px;font-size:13px}.slchip img{width:40px;height:auto;border-radius:3px}.slchip button{padding:0 7px;min-width:0}#jf-slots input[type=number]{width:84px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .list{display:grid;gap:10px;margin-top:14px}.list a.item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none}
 .list a.item:hover{border-color:var(--accent)}.chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
@@ -1015,6 +1015,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         + '<input type="file" id="jshotfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="jshotmore" accept="image/png,image/jpeg,image/webp" multiple hidden>'
         + '<p class="err" id="jshoterr" hidden></p>'
         + '<span class="muted" style="font-size:13px">' + L('Real screenshots of your app, portrait, at least 600 px wide. The main one takes the most prominent phone in every section; the others fill the rest, never twice in one section, in a different order on each site. A section shows no more phones than you upload. A screenshot always fills its phone and is trimmed, never stretched: «Keep in view» picks the part that stays visible, the two previews show a narrow and a wider phone. «What it shows» is used for the image description and the captions.') + '</span></div>'
+        + '<div class="field tset-box" id="jf-slots"></div>'
         + '<div class="field tset-box" id="jf-reviews"><span class="lbl">' + L('Sample user reviews') + ' <span class="muted tset-for">' + L('for every site of this job that shows user reviews (brand reviews, app pages)') + '</span></span>'
         + '<div class="row jrrow">' + L('From') + ' <input type="number" id="jrmin" min="1" max="60" value="12" aria-label="' + L('Fewest reviews per site') + '"> ' + L('to') + ' <input type="number" id="jrmax" min="1" max="60" value="30" aria-label="' + L('Most reviews per site') + '"> ' + L('reviews per site') + '</div>'
         + '<div class="row jrrow">' + [['5', 40], ['4', 25], ['3', 15], ['2', 10], ['1', 10]].map(function (x) { return '<label class="inl">' + x[0] + '★ <input type="number" class="jrstar" data-s="' + x[0] + '" min="0" max="100" value="' + x[1] + '" aria-label="' + L('Share of {0}-star reviews, %', x[0]) + '"> %</label>'; }).join('') + '<span class="muted" id="jrsum"></span></div>'
@@ -1235,7 +1236,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       }
       // per-type settings (screenshots, sample reviews) sit under the first ticked site type they apply to, and are
       // hidden while none of those types is ticked; the table is redrawn on market changes, so they are parked first
-      var TSET = [['jf-rank', ['casinos', 'casinos-one']], ['jf-shots', ['app', 'app-multi']], ['jf-reviews', ['reviews', 'app', 'app-multi']]];
+      var TSET = [['jf-rank', ['casinos', 'casinos-one']], ['jf-shots', ['app', 'app-multi']], ['jf-reviews', ['reviews', 'app', 'app-multi']], ['jf-slots', ['landing', 'satellite']]];
+      var SLOTS = GEN.slotsBox(document.getElementById('jf-slots')); // slots of the casino game strips (generator/slots.js)
       // rankings: the competitors, and whether the ranges leave room for the positions (as the server checks it)
       function rankRow(r) {
         r = r || {};
@@ -1394,6 +1396,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           (rk.rivals || []).forEach(rankRow);
           rankCheck();
         }
+        SLOTS.set(ed.spec.slots);
         if (ed.spec.reviews) {
           document.getElementById('jrmin').value = ed.spec.reviews.min;
           document.getElementById('jrmax').value = ed.spec.reviews.max;
@@ -1431,6 +1434,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         var brands = brandsValue();
         if (!brands.length) { err.hidden = false; err.textContent = L('Add at least one brand.'); document.querySelector('.bname').focus(); return; }
         if (!rankCheck()) { err.hidden = false; err.textContent = document.getElementById('jkmsg').textContent; return; }
+        if (!SLOTS.check()) { err.hidden = false; err.textContent = SLOTS.message(); return; }
         var rv = reviewsValue();
         if (rv.min < 1 || rv.max > 60 || rv.min > rv.max) { err.hidden = false; err.textContent = L('Reviews per site: from 1 to 60, the first number not above the second.'); return; }
         if (reviewsSum() !== 100) { err.hidden = false; err.textContent = L('The shares of reviews by stars must add up to 100%.'); return; }
@@ -1439,7 +1443,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         try { localStorage.setItem(bkey, JSON.stringify(brands)); } catch (e) {}
         document.getElementById('go').disabled = true;
         api(ed ? 'jobs/' + ed.id : 'jobs', { project_id: +pid, name: document.getElementById('jname').value, market: mk.value, types: types, colors: colors,
-          brands: brands, copy: document.getElementById('jcopy').value, rows: document.getElementById('jrows').value, sample_brands: +document.getElementById('jsample').value || 0, disclosure: document.getElementById('jdisc').value, langs: langs, reviews: rv, shots: shotsValue(), rank: rankValue() }, ed ? 'PUT' : 'POST')
+          brands: brands, copy: document.getElementById('jcopy').value, rows: document.getElementById('jrows').value, sample_brands: +document.getElementById('jsample').value || 0, disclosure: document.getElementById('jdisc').value, langs: langs, reviews: rv, shots: shotsValue(), rank: rankValue(), slots: SLOTS.value() }, ed ? 'PUT' : 'POST')
           .then(function (r) { location.hash = '#/j/' + r.id; })
           .catch(function (x) { err.hidden = false; err.textContent = L(x.message); document.getElementById('go').disabled = false; });
       };
