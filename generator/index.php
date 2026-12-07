@@ -58,7 +58,7 @@ input[type=text],input[type=number],input[type=search],select{font:14px system-u
 .poffers{display:grid;gap:10px;margin:6px 0 8px}.pofr{padding:12px;display:grid;gap:8px}.pofg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pofg .pof:has([data-f="title"]){grid-column:span 2}.pof{display:grid;gap:3px;font-size:13px}.pof[hidden]{display:none}.pof span{color:var(--muted)}
 .pfacts{display:grid;gap:6px;margin:6px 0 8px}.pfrow{display:grid;grid-template-columns:minmax(160px,260px) 1fr auto;gap:6px 10px;align-items:center}.pfrow .pf-fq{grid-column:1/-1;font-size:12px}.pfrow .pf-fname{font-size:14px}.pfrow button{padding:4px 10px}@media (max-width:640px){.pfrow{grid-template-columns:1fr auto}.pfrow .pf-fval{grid-column:1/-1;grid-row:2}}
 .pout{margin:0 0 22px}.poutlist{display:grid;gap:6px;margin:10px 0}.poutlist .inl{display:flex}
-.pinfo{margin:14px 0 22px}.pcsw{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0}.pcsw i{display:inline-block;width:18px;height:18px;border:1px solid var(--line);border-radius:5px}.pf-cwhy{max-width:230px;font-size:12px}.plogo{display:inline-flex;gap:8px;align-items:center}.plogo span{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:56px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}.plogo img{max-height:40px;max-width:220px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
+.pinfo{margin:14px 0 22px}.pcsw{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0}.pcsw i{display:inline-block;width:18px;height:18px;border:1px solid var(--line);border-radius:5px}.pf-cwhy{max-width:230px;font-size:12px}.plogo{display:inline-flex;gap:8px;align-items:center}.plogo span{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:56px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}.plogo img{max-height:40px;max-width:220px}.slgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0}.slcard{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.slcard.pool{border-color:var(--accent,#4f46e5)}.slcard img{display:block;width:100%;height:auto;aspect-ratio:36/25;object-fit:cover}.slcard figcaption{display:grid;gap:2px;padding:8px 10px;font-size:13px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .list{display:grid;gap:10px;margin-top:14px}.list a.item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none}
 .list a.item:hover{border-color:var(--accent)}.chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
@@ -490,7 +490,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     document.documentElement.lang = LANG;
     document.title = 'WebNets';
     var h = location.hash.replace(/^#\/?/, '').split('/')[0];
-    document.getElementById('topnav').innerHTML = '<a href="#/"' + (['settings', 'markets', 'types', 'docs'].indexOf(h) < 0 ? ' aria-current="page"' : '') + '>' + L('Projects') + '</a><a href="#/types"' + (h === 'types' ? ' aria-current="page"' : '') + '>' + L('Site types') + '</a><a href="#/markets"' + (h === 'markets' ? ' aria-current="page"' : '') + '>' + L('Markets') + '</a><a href="#/settings"' + (h === 'settings' ? ' aria-current="page"' : '') + '>' + L('Settings') + '</a><a href="/">' + L('Gallery') + '</a><a href="/settings/">' + L('AI brief') + '</a><a href="#/docs"' + (h === 'docs' ? ' aria-current="page"' : '') + '>' + L('User guide') + '</a>';
+    document.getElementById('topnav').innerHTML = '<a href="#/"' + (['settings', 'markets', 'types', 'docs', 'slots'].indexOf(h) < 0 ? ' aria-current="page"' : '') + '>' + L('Projects') + '</a><a href="#/types"' + (h === 'types' ? ' aria-current="page"' : '') + '>' + L('Site types') + '</a><a href="#/markets"' + (h === 'markets' ? ' aria-current="page"' : '') + '>' + L('Markets') + '</a><a href="#/slots"' + (h === 'slots' ? ' aria-current="page"' : '') + '>' + L('Slots') + '</a><a href="#/settings"' + (h === 'settings' ? ' aria-current="page"' : '') + '>' + L('Settings') + '</a><a href="/">' + L('Gallery') + '</a><a href="/settings/">' + L('AI brief') + '</a><a href="#/docs"' + (h === 'docs' ? ' aria-current="page"' : '') + '>' + L('User guide') + '</a>';
     var lang = document.getElementById('ui-lang'), th = document.getElementById('ui-theme'), cur = document.documentElement.dataset.theme || 'auto';
     lang.value = LANG;
     lang.setAttribute('aria-label', L('Language'));
@@ -2129,6 +2129,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
 
   window.GEN = { api: api, esc: esc, L: L, fail: fail, main: main, RU: RU, pageName: pageLabel, lang: function () { return LANG; } };
 <?php readfile(__DIR__ . '/markets.js'); ?>
+<?php readfile(__DIR__ . '/slots.js'); ?>
 <?php readfile(__DIR__ . '/types.js'); ?>
 <?php readfile(__DIR__ . '/docs.js'); ?>
 
@@ -2138,6 +2139,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     if (h[0] === 'vertex' || (h[0] === 'settings' && h[1] === 'vertex')) return vertexPage();
     if (h[0] === 'settings') return settings();
     if (h[0] === 'markets') return GEN.markets(h);
+    if (h[0] === 'slots') return GEN.slots(h);
     if (h[0] === 'types') return GEN.types(h);
     if (h[0] === 'docs') return GEN.docs(h);
     if (h[0] === 'p' && h[2] === 'new') return jobForm(h[1]);

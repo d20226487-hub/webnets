@@ -762,6 +762,24 @@
     "kk": "{brand}-да {provider} ойнау",
     "pt": "Jogar {provider} na {brand}"
   },
+  "showcase.slots_eyebrow": {
+    "en": "Slots",
+    "ru": "Слоты",
+    "kk": "Слоттар",
+    "pt": "Slots"
+  },
+  "showcase.slots_title": {
+    "en": "Popular slots",
+    "ru": "Популярные слоты",
+    "kk": "Танымал слоттар",
+    "pt": "Slots populares"
+  },
+  "showcase.slots_note": {
+    "en": "The selection varies; check the game lobby for what is available.",
+    "ru": "Подборка меняется; что доступно сейчас — смотрите в лобби казино.",
+    "kk": "Таңдау өзгеріп отырады; қазір қолжетімдісін казино лоббиінен қараңыз.",
+    "pt": "A seleção varia; veja no lobby o que está disponível."
+  },
   "vendor.play": {
     "en": "Play",
     "ru": "Играть",

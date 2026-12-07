@@ -271,6 +271,20 @@ try {
         }
         gen_tr_spawn((int)$seg[1]);
         gen_json(['ok' => true, 'sites' => count($todo)]);
+    } elseif ($path === 'slots' && $method === 'GET') { // the slot library (generator/slots.php)
+        require_once __DIR__ . '/slots.php';
+        $lib = json_decode((string)@file_get_contents(gen_slots_dir() . '/library.json'), true) ?: [];
+        gen_json(['games' => gen_slots_library(), 'pool' => GEN_SLOTS_POOL, 'source' => $lib['source'] ?? '', 'collected' => $lib['collected'] ?? '']);
+    } elseif ($seg[0] === 'slots' && ($seg[1] ?? '') === 'img' && isset($seg[2]) && $method === 'GET') { // a slot thumbnail
+        require_once __DIR__ . '/slots.php';
+        $f = gen_slot_file($seg[2]);
+        if (!$f) {
+            gen_json(['error' => 'No such slot image.'], 404);
+            return;
+        }
+        header('Content-Type: image/webp');
+        header('Cache-Control: public, max-age=604800');
+        readfile($f);
     } elseif ($path === 'logos' && $method === 'POST') { // a brand logo from the project form, prepared by the browser
         require_once __DIR__ . '/logos.php';
         try {

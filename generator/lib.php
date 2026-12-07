@@ -1233,6 +1233,8 @@ function gen_build_site(array $site, string $market, array $brands = []): array
         }
     }
     gen_shots_copy($site['id'], $cfg['shots_used'] ?? []); // the screenshots it shows, in its img/ folder
+    require_once __DIR__ . '/slots.php';
+    gen_slots_copy($site['id'], $cfg['slots_used'] ?? []); // the slot thumbnails of its game strip, in its img/ folder
     require_once __DIR__ . '/logos.php';
     gen_logos_copy($site['id'], $brands); // the project's uploaded brand logo, in its img/ folder
     file_put_contents($file, json_encode($cfg, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
@@ -1314,6 +1316,8 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
             $cfg['content'] = gen_strip_paid_mentions($cfg['content']);
         }
     }
+    require_once __DIR__ . '/slots.php';
+    [$cfg, $cfg['slots_used']] = gen_slots_apply($cfg, $site['id']); // real popular slots in the casino game strip (brands/slots/)
     return $cfg;
 }
 

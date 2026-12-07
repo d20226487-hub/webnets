@@ -13,6 +13,8 @@
 .sx-showcase__cover[data-motif="rings"]::before { background: repeating-radial-gradient(circle, transparent 0 10px, rgba(255,255,255,.35) 11px 12px); }
 .sx-showcase__cover[data-motif="wheel"]::before { background: repeating-conic-gradient(rgba(255,255,255,.4) 0 10deg, transparent 10deg 20deg); -webkit-mask: radial-gradient(circle, transparent 28%, #000 29%); mask: radial-gradient(circle, transparent 28%, #000 29%); }
 .sx-showcase__cover[data-motif="cards"]::before { inset: 22% 28%; border-radius: 10px; background: rgba(255,255,255,.22); rotate: -10deg; box-shadow: 26px 6px 0 rgba(255,255,255,.16); }
+.sx-showcase__cover[data-art="img"] { aspect-ratio: 36 / 25; background: var(--c-surface, #222); }
+.sx-showcase__cover[data-art="img"] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .sx-showcase__tag { position: absolute; inset-block-start: var(--sp-2); inset-inline-start: var(--sp-2); padding: 2px var(--sp-2); border-radius: var(--r-sm); background: var(--c-danger); color: #fff; font-size: .7rem; font-weight: var(--fw-strong); text-transform: uppercase; letter-spacing: .06em; }
 .sx-showcase__gname { font-weight: var(--fw-strong); }
 .sx-showcase__gmeta { font-size: var(--fs-0); color: var(--c-muted); }

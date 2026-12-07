@@ -1,4 +1,12 @@
-<?php /** Horizontal strip of game or live-table tiles with CSS art. Casino markets only. */ ?>
+<?php
+/** Horizontal strip of game or live-table tiles with CSS art, or real slots with their thumbnails (props "library",
+ *  from the generator's slot library: the section is then worded for slots). Casino markets only. */
+if (!empty($props['library'])) {
+    $props['eyebrow'] = t('showcase.slots_eyebrow');
+    $props['title'] = t('showcase.slots_title');
+    $props['note'] = t('showcase.slots_note');
+}
+?>
 <section class="<?= cx('showcase', ['showcase', null, 'games']) ?>" id="games">
   <div class="<?= cx('container', ['showcase', 'inner']) ?>">
     <header class="<?= cls('showcase', 'head') ?>">
@@ -10,9 +18,13 @@
     <ul class="<?= cls('showcase', 'strip') ?> <?= cls('swipe') ?>">
       <?php foreach ($props['tiles'] as $i => $g): $c = $g['colors'] ?? ['#444', '#111']; ?>
         <li class="<?= cls('showcase', 'game') ?>">
+          <?php if (!empty($g['image'])): ?>
+          <span class="<?= cls('showcase', 'cover') ?>" data-art="img" aria-hidden="true"><img src="<?= e($g['image']) ?>" alt="" width="360" height="250" loading="lazy" decoding="async"></span>
+          <?php else: ?>
           <span class="<?= cls('showcase', 'cover') ?>" style="--g1: <?= e($c[0]) ?>; --g2: <?= e($c[1]) ?>" data-motif="<?= e($g['motif'] ?? 'rings') ?>" aria-hidden="true">
             <?php if (!empty($g['tag'])): ?><span class="<?= cls('showcase', 'tag') ?>"><?= e($g['tag']) ?></span><?php endif; ?>
           </span>
+          <?php endif; ?>
           <span class="<?= cls('showcase', 'gname') ?>"><?= e($g['name']) ?></span>
           <span class="<?= cls('showcase', 'gmeta') ?>"><?= e($g['studio'] ?? '') ?><?= !empty($g['meta']) ? ' · ' . e($g['meta']) : '' ?></span>
         </li>
