@@ -24,7 +24,7 @@
     'The places hold fewer slots than each site shows: widen them or show fewer slots.': 'В этих местах меньше слотов, чем показывает каждый сайт: расширьте места или показывайте меньше слотов.',
     'Pick at least as many slots as each site shows, or show fewer.': 'Выберите не меньше слотов, чем показывает каждый сайт, или показывайте меньше.',
     'Counts such as 14, 22 or 26 are left out: they would leave the last row of the grid half empty.': 'Числа вроде 14, 22 или 26 не предлагаются: последний ряд сетки остался бы полупустым.',
-    'Show the slots': 'Как показывать слоты', 'Like the rows of cards (the setting above)': 'Как ряды карточек (настройка выше)', 'A grid on every site': 'Сеткой на всех сайтах',
+    'Show the slots': 'Как показывать слоты', 'Like the bonuses and reviews on the same site (the «Rows of cards» setting)': 'Так же, как бонусы и отзывы на этом сайте (настройка «Ряды карточек»)', 'A grid on every site': 'Сеткой на всех сайтах',
     'A slider on every site': 'Слайдером на всех сайтах', 'Both: a slider on some sites, a grid on others': 'Оба: на одних сайтах слайдер, на других сетка'
   });
 
@@ -38,7 +38,7 @@
      how many each site shows, and from where: random from places of the library, or the slots picked here. */
   G.slotsBox = function (box) {
     var set = { count: 8, mode: 'range', from: 1, to: 150, picks: [], layout: 'rows' };
-    var LAYOUTS = [['rows', 'Like the rows of cards (the setting above)'], ['stack', 'A grid on every site'], ['swipe', 'A slider on every site'], ['both', 'Both: a slider on some sites, a grid on others']];
+    var LAYOUTS = [['rows', 'Like the bonuses and reviews on the same site (the «Rows of cards» setting)'], ['stack', 'A grid on every site'], ['swipe', 'A slider on every site'], ['both', 'Both: a slider on some sites, a grid on others']];
     box.innerHTML = '<span class="lbl">' + L('Slots in the game strip') + ' <span class="muted tset-for">' + L('for every branded landing and satellite of this job') + '</span></span>'
       + '<div class="row jrrow"><label class="inl">' + L('Slots per site') + ' <select id="jslcount">' + COUNTS.map(function (n) { return '<option value="' + n + '"' + (n === set.count ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>'
       + '<label class="inl">' + L('Show the slots') + ' <select id="jsllayout">' + LAYOUTS.map(function (x) { return '<option value="' + x[0] + '">' + esc(L(x[1])) + '</option>'; }).join('') + '</select></label></div>'

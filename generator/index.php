@@ -3,11 +3,14 @@
  * Website network generator app: /generator (UI) and /generator/api/* (JSON). Served by build/local-router.php.
  * Local use only: it writes data/ (SQLite, site configs) and dist/generated/.
  */
+require_once __DIR__ . '/uiversion.php';
+header('X-Gen-UI: ' . gen_ui_version()); // the UI's version, so an open tab notices an update (uiStale below)
 if (str_starts_with(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/generator/api')) {
     require __DIR__ . '/api.php';
     return;
 }
 header('Content-Type: text/html; charset=utf-8');
+header('Cache-Control: no-cache'); // the browser checks for a newer page every time instead of showing a cached one
 ?><!doctype html>
 <html lang="en">
 <head>
@@ -510,9 +513,30 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     try { localStorage.setItem('gen-theme', v); } catch (e) {}
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // An updated generator: every API answer carries the UI's version (generator/uiversion.php). When it differs from this
+  // page's, the next move to another page reloads it, and a bar offers to reload now; a half-filled form is never reloaded
+  // on its own. Coming back to the tab checks too.
+  var GEN_UI = '<?= gen_ui_version() ?>', UI_STALE = false;
+  Object.assign(RU, { 'The generator was updated. The page reloads when you go to another page.': 'Генератор обновлён. Страница перезагрузится при переходе на другую страницу.', 'Reload now': 'Обновить сейчас' });
+  function uiCheck(v) {
+    if (!v || v === GEN_UI || UI_STALE) return;
+    UI_STALE = true;
+    if (!main.querySelector('form')) { location.reload(); return; } // nothing typed to lose
+    var bar = document.createElement('div');
+    bar.className = 'note row';
+    bar.id = 'ui-stale';
+    bar.style.cssText = 'position:sticky;top:0;z-index:50;margin:0 0 12px;align-items:center;gap:12px';
+    bar.innerHTML = '<span>' + L('The generator was updated. The page reloads when you go to another page.') + '</span><span class="sp"></span><button type="button">' + L('Reload now') + '</button>';
+    bar.querySelector('button').onclick = function () { location.reload(); };
+    main.parentNode.insertBefore(bar, main);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && !UI_STALE) fetch('/generator/api/health', { method: 'HEAD' }).then(function (r) { uiCheck(r.headers.get('X-Gen-UI')); }).catch(function () {});
+  });
   function api(path, body, method) {
     return fetch('/generator/api/' + path, body || method ? { method: method || 'POST', headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined } : {})
       .then(function (r) {
+        uiCheck(r.headers.get('X-Gen-UI'));
         return r.text().then(function (t) {
           var j;
           try { j = JSON.parse(t); } catch (e) { // not JSON: show what the server said (a PHP error page, a proxy error), not "not valid JSON"
@@ -2183,7 +2207,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     if (h[0] === 'j') return job(h[1]);
     projects();
   }
-  window.addEventListener('hashchange', function () { main.innerHTML = ''; chrome(); route(); });
+  window.addEventListener('hashchange', function () { if (UI_STALE) { location.reload(); return; } main.innerHTML = ''; chrome(); route(); }); // an updated generator: the new page
   chrome();
   route();
 })();
