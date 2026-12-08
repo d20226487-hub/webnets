@@ -368,7 +368,9 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'CTA below the fold ({0} px)': 'Кнопка ниже первого экрана ({0} px)', 'CTA on the first screen': 'Кнопка на первом экране',
     'Failed: {0}': 'Ошибка: {0}', 'picked by the generator': 'выбрано генератором', 'from the job form': 'из формы задания', 'style: {0}': 'стиль: {0}', '{0} pages': 'страниц: {0}',
     'Market rule overridden: {0}': 'Правило рынка обойдено: {0}', '{0} build notes': 'Заметок сборки: {0}', '1 build note': '1 заметка сборки',
-    'Open site': 'Открыть сайт', 'AI brief': 'ИИ-бриф',
+    'Open site': 'Открыть сайт', 'AI brief': 'ИИ-бриф', 'Rebuild': 'Пересобрать',
+    'Build this site again: the same plan (seed, style, variations) with the current engine, brand data and settings.': 'Собрать этот сайт заново: тот же план (сид, стиль, вариации) с текущим движком, данными бренда и настройками.',
+    'The job is building. Rebuild the site when it has finished.': 'Задание собирается. Пересоберите сайт, когда сборка закончится.',
     'Screenshots are compared once every site of the job is built': 'Скриншоты сравниваются, когда собраны все сайты задания', '{0}: checked after the build': '{0}: проверка после сборки',
     'No other site of this type to compare with': 'Нет других сайтов этого типа для сравнения', '{0}: nothing to compare': '{0}: не с чем сравнить',
     'Most similar: {0} · threshold {1}%': 'Самый похожий: {0} · порог {1}%', ' · under {0}%': ' · ниже {0}%', 'Code': 'Код', 'Visual': 'Визуально',
@@ -1503,6 +1505,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   /* ---------- job: gallery, differences, mobile checks */
   var PER_PAGE = 10, PAGE = {};
   var EDIT = true; // the job page always shows "Edit all" on each type and "Edit" on each site (hidden while building)
+  var JOB_RUNNING = false; // the job page's job is building: the cards' «Rebuild» buttons wait
   var AGAIN = { text: false, tr: false }; // job page: «rewrite the sites that have AI text», «translate the translated sites again»
   var BRIEFS = { open: false, off: {} }; // job page: the AI briefs download panel, and the site types left out
   function saveScroll() { try { sessionStorage.setItem('scroll:' + location.hash, String(window.scrollY)); } catch (e) {} }
@@ -1525,7 +1528,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   }
   /* a card = thumbnail (kept while the build is the same, so it does not reload) + body (redrawn when anything changes) */
   function drawCard(card, s) {
-    var tkey = s.status + '|' + (s.v || '') + '|' + (s.thumb || ''), bkey = JSON.stringify([s.status, s.mobile, s.warnings.length, s.blocks, s.pages, s.preset, s.brand, s.edited, EDIT, s.seo, s.content, s.ai]);
+    var tkey = s.status + '|' + (s.v || '') + '|' + (s.thumb || ''), bkey = JSON.stringify([s.status, s.mobile, s.warnings.length, s.blocks, s.pages, s.preset, s.brand, s.edited, EDIT, s.seo, s.content, s.ai, JOB_RUNNING]);
     if (card.dataset.t !== tkey) {
       card.dataset.t = tkey;
       var th = card.querySelector('.thumb') || card.appendChild(document.createElement('div'));
@@ -1560,7 +1563,11 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       + (s.warnings.length ? '<details class="warn"><summary>' + (s.warnings.length > 1 ? L('{0} build notes', s.warnings.length) : L('1 build note')) + '</summary><ul>' + s.warnings.slice(0, 12).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></details>' : '')
       + (s.status === 'built' ? seoCard(s) : '')
       + (s.status === 'built' ? '<div class="acts"><a class="btn primary" href="' + s.url + '" target="_blank" rel="noopener">' + L('Open site') + '</a>'
-        + (JLANGS && s.langs ? s.langs.map(function (c) { return '<a class="btn" href="/generated/' + s.id + '/' + c + '/index.html" target="_blank" rel="noopener" title="' + esc(L('Open the {0} version', langName(c))) + '">' + esc(c.toUpperCase()) + '</a>'; }).join('') : '') + (s.brief ? '<a class="btn" href="' + s.brief + '" download title="' + L('Download the AI brief for the whole site (.txt)') + '">' + L('AI brief') + ' ↓</a>' : '') + (EDIT ? '<a class="btn" href="#/s/' + s.id + '">' + L('Edit') + '</a>' : '') + '</div>' : '');
+        + (JLANGS && s.langs ? s.langs.map(function (c) { return '<a class="btn" href="/generated/' + s.id + '/' + c + '/index.html" target="_blank" rel="noopener" title="' + esc(L('Open the {0} version', langName(c))) + '">' + esc(c.toUpperCase()) + '</a>'; }).join('') : '') + (s.brief ? '<a class="btn" href="' + s.brief + '" download title="' + L('Download the AI brief for the whole site (.txt)') + '">' + L('AI brief') + ' ↓</a>' : '') + (EDIT ? '<a class="btn" href="#/s/' + s.id + '">' + L('Edit') + '</a>' : '') + (JOB_RUNNING ? '' : rebuildBtn(s)) + '</div>'
+      : s.status === 'failed' && !JOB_RUNNING ? '<div class="acts">' + rebuildBtn(s) + '</div>' : '');
+  }
+  function rebuildBtn(s) { // one site again (api.php sites/<id>/rebuild); hidden while the job builds
+    return '<button type="button" data-rebuild="' + esc(s.id) + '" title="' + esc(L('Build this site again: the same plan (seed, style, variations) with the current engine, brand data and settings.')) + '">' + L('Rebuild') + '</button>';
   }
 
   /* SEO review and AI text (generator/content.php): the SEO approves templates, then Vertex AI writes the approved sites' text */
@@ -1686,6 +1693,13 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     if (box.dataset.seo) return;
     box.dataset.seo = '1'; // one listener for every card's buttons
     box.addEventListener('click', function (e) {
+      var rb = e.target.closest('[data-rebuild]');
+      if (rb) {
+        rb.disabled = true; rb.textContent = L('Starting…');
+        api('sites/' + rb.dataset.rebuild + '/rebuild', null, 'POST').then(function () { job(location.hash.split('/')[2]); })
+          .catch(function (x) { rb.disabled = false; rb.textContent = L('Rebuild'); alert(L(x.message || String(x))); });
+        return;
+      }
       var b = e.target.closest('[data-seo],[data-aiw],[data-aiun],[data-trw]');
       if (!b) return;
       var sid = b.dataset.seo || b.dataset.aiw || b.dataset.aiun || b.dataset.trw, jid = location.hash.split('/')[2], done = function () { job(jid); }, err = function (x) { alert(L(x.message || String(x))); };
@@ -1881,6 +1895,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       if (location.hash !== '#/j/' + id) return;
       var j = d.job, built = d.sites.filter(function (s) { return s.status === 'built'; }).length, failed = d.sites.filter(function (s) { return s.status === 'failed'; }).length;
       var running = j.status === 'planned' || j.status === 'queued' || j.status === 'running' || j.status === 'checking';
+      JOB_RUNNING = running;
       var refreshing = d.sites.filter(function (s) { return s.status === 'refresh' || s.status === 'refreshing'; }).length; // «Update the data» in progress
       var byType = {};
       d.sites.forEach(function (s) { (byType[s.type] = byType[s.type] || []).push(s); });

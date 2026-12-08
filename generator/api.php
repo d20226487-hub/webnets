@@ -317,6 +317,18 @@ try {
         header('Content-Type: ' . (str_ends_with($f, '.webp') ? 'image/webp' : 'image/jpeg'));
         header('Cache-Control: private, max-age=86400');
         readfile($f);
+    } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'rebuild' && $method === 'POST') { // one site again: same plan, current engine and data
+        $q = $db->prepare('SELECT s.job_id, j.status FROM sites s JOIN jobs j ON j.id = s.job_id WHERE s.id = ?');
+        $q->execute([$seg[1]]);
+        $row = $q->fetch() ?: throw new RuntimeException('No such site.');
+        if (in_array($row['status'], ['planned', 'queued', 'running', 'checking'], true)) {
+            gen_json(['error' => 'The job is building. Rebuild the site when it has finished.'], 409);
+            return;
+        }
+        $db->prepare("UPDATE sites SET status = 'planned', error = NULL, mobile = NULL WHERE id = ?")->execute([$seg[1]]);
+        $db->prepare("UPDATE jobs SET status = 'planned' WHERE id = ?")->execute([(int)$row['job_id']]); // the job page polls until it is built
+        gen_spawn((int)$row['job_id']);
+        gen_json(['ok' => true]);
     } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'ai' && $method === 'DELETE') { // back to the template's text
         $q = $db->prepare('SELECT job_id, plan FROM sites WHERE id = ?');
         $q->execute([$seg[1]]);
