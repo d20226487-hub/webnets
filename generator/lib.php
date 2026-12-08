@@ -1318,7 +1318,7 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
         }
     }
     require_once __DIR__ . '/slots.php';
-    [$cfg, $cfg['slots_used']] = gen_slots_apply($cfg, $site['id'], $spec); // real popular slots in the casino game strips (brands/slots/), as many and which the job says
+    [$cfg, $cfg['slots_used']] = gen_slots_apply($cfg, $site['id'], $spec, $site['n'] - 1 + (int)$site['job_id']); // real popular slots in the casino game strips (brands/slots/), as many and which the job says
     return $cfg;
 }
 

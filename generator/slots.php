@@ -10,11 +10,14 @@
  * - range: each site draws its own set from the library's places «from»–«to», in its own order;
  * - pick: the slots chosen in the job form; when there are more than a site shows, each site draws its own set.
  * The number is even and fills every row of the stacked grid (gen_slots_cols): 2 per row on phones, 3–6 on wider screens.
+ * «layout» says whether the strip is a grid or a slider, on its own or like the site's other rows of cards.
  * Each build copies the thumbnails a site shows into its img/ folder.
  */
 
 const GEN_SLOTS_MAX = 48; // the most slots a site shows (blocks/showcase/fields.json allows as many tiles)
-const GEN_SLOTS_DEFAULT = ['count' => 8, 'mode' => 'range', 'from' => 1, 'to' => 150, 'picks' => []]; // jobs without settings
+const GEN_SLOTS_DEFAULT = ['count' => 8, 'mode' => 'range', 'from' => 1, 'to' => 150, 'picks' => [], 'layout' => 'rows']; // jobs without settings
+/** How the strip shows: like the site's rows of cards (the job's «Rows of cards»), a grid or a slider everywhere, or both. */
+const GEN_SLOTS_LAYOUTS = ['rows', 'stack', 'swipe', 'both'];
 const GEN_SLOTS_PICKS_MAX = 200;
 
 function gen_slots_dir(): string
@@ -79,7 +82,8 @@ function gen_slots_input($in): array
     $slugs = array_flip(array_column($lib, 'slug'));
     $picks = array_values(array_unique(array_filter((array)($in['picks'] ?? []), fn($s) => is_string($s) && isset($slugs[$s]))));
     $set = ['count' => (int)($in['count'] ?? GEN_SLOTS_DEFAULT['count']), 'mode' => ($in['mode'] ?? '') === 'pick' ? 'pick' : 'range',
-        'from' => (int)($in['from'] ?? GEN_SLOTS_DEFAULT['from']), 'to' => (int)($in['to'] ?? GEN_SLOTS_DEFAULT['to']), 'picks' => array_slice($picks, 0, GEN_SLOTS_PICKS_MAX)];
+        'from' => (int)($in['from'] ?? GEN_SLOTS_DEFAULT['from']), 'to' => (int)($in['to'] ?? GEN_SLOTS_DEFAULT['to']), 'picks' => array_slice($picks, 0, GEN_SLOTS_PICKS_MAX),
+        'layout' => in_array($in['layout'] ?? '', GEN_SLOTS_LAYOUTS, true) ? $in['layout'] : 'rows'];
     $max = count($lib);
     return [$set, match (true) {
         !in_array($set['count'], gen_slots_counts(), true) => 'Slots per site: an even number up to 48 that fills every row of the grid (2 per row on phones, 3 to 6 on wider screens), such as 8, 12, 16, 20, 24, 30, 36, 40 or 48.',
@@ -129,16 +133,22 @@ function gen_slots_pick(array $set, string $seed): array
 /**
  * The library's slots in a casino site's game strips (config content.games, or content.<page>.games on a multi-page
  * site: the showcase block's game-strip layout), by the job's settings. Returns [config, the thumbnail file names it
- * shows]. Sites without a strip, or with an empty library, are unchanged.
+ * shows]. Sites without a strip, or with an empty library, are unchanged. $k: the site's place in the job (its number
+ * plus the job id), which turns «both» layouts: two sites a slider, two a grid.
  */
-function gen_slots_apply(array $cfg, string $siteId, array $spec = []): array
+function gen_slots_apply(array $cfg, string $siteId, array $spec = [], int $k = 0): array
 {
     if (!gen_slots_library()) {
         return [$cfg, []];
     }
     $set = gen_slots_settings($spec);
+    $layout = match ($set['layout']) {
+        'stack', 'swipe' => $set['layout'],
+        'both' => ['swipe', 'stack'][intdiv($k + 1, 2) % 2], // offset from the rows of cards, so it does not follow them
+        default => null, // like the site's rows of cards
+    };
     $used = [];
-    $fill = function (array $games, string $seed) use ($set, &$used): array {
+    $fill = function (array $games, string $seed) use ($set, $layout, &$used): array {
         $tiles = [];
         foreach (gen_slots_pick($set, $seed) as $g) {
             $file = basename($g['image']);
@@ -151,6 +161,9 @@ function gen_slots_apply(array $cfg, string $siteId, array $spec = []): array
         $games['tiles'] = $tiles;
         $games['cols'] = gen_slots_cols(count($tiles)); // tiles per row of the stacked grid on wide screens
         $games['library'] = true; // the block words the section for slots (blocks/showcase/variants/game-strip.php)
+        if ($layout) {
+            $games['layout'] = $layout; // a grid or a slider whatever the site's rows of cards do
+        }
         return $games;
     };
     if (isset($cfg['content']['games']['tiles'])) {

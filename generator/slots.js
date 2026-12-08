@@ -23,7 +23,9 @@
     'Slot places: from 1 to the size of the library, the first number not above the second.': 'Места слотов: от 1 до размера библиотеки, первое число не больше второго.',
     'The places hold fewer slots than each site shows: widen them or show fewer slots.': 'В этих местах меньше слотов, чем показывает каждый сайт: расширьте места или показывайте меньше слотов.',
     'Pick at least as many slots as each site shows, or show fewer.': 'Выберите не меньше слотов, чем показывает каждый сайт, или показывайте меньше.',
-    'Counts such as 14, 22 or 26 are left out: they would leave the last row of the grid half empty.': 'Числа вроде 14, 22 или 26 не предлагаются: последний ряд сетки остался бы полупустым.'
+    'Counts such as 14, 22 or 26 are left out: they would leave the last row of the grid half empty.': 'Числа вроде 14, 22 или 26 не предлагаются: последний ряд сетки остался бы полупустым.',
+    'Show the slots': 'Как показывать слоты', 'Like the rows of cards (the setting above)': 'Как ряды карточек (настройка выше)', 'A grid on every site': 'Сеткой на всех сайтах',
+    'A slider on every site': 'Слайдером на всех сайтах', 'Both: a slider on some sites, a grid on others': 'Оба: на одних сайтах слайдер, на других сетка'
   });
 
   // tiles per row of the stacked grid on wide screens; 0: a row would stay half empty (the server's gen_slots_cols)
@@ -35,9 +37,11 @@
   /* The job form's «Slots in the game strip» box (spec "slots", checked again by generator/slots.php gen_slots_input):
      how many each site shows, and from where: random from places of the library, or the slots picked here. */
   G.slotsBox = function (box) {
-    var set = { count: 8, mode: 'range', from: 1, to: 150, picks: [] };
+    var set = { count: 8, mode: 'range', from: 1, to: 150, picks: [], layout: 'rows' };
+    var LAYOUTS = [['rows', 'Like the rows of cards (the setting above)'], ['stack', 'A grid on every site'], ['swipe', 'A slider on every site'], ['both', 'Both: a slider on some sites, a grid on others']];
     box.innerHTML = '<span class="lbl">' + L('Slots in the game strip') + ' <span class="muted tset-for">' + L('for every branded landing and satellite of this job') + '</span></span>'
-      + '<div class="row jrrow"><label class="inl">' + L('Slots per site') + ' <select id="jslcount">' + COUNTS.map(function (n) { return '<option value="' + n + '"' + (n === set.count ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label></div>'
+      + '<div class="row jrrow"><label class="inl">' + L('Slots per site') + ' <select id="jslcount">' + COUNTS.map(function (n) { return '<option value="' + n + '"' + (n === set.count ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>'
+      + '<label class="inl">' + L('Show the slots') + ' <select id="jsllayout">' + LAYOUTS.map(function (x) { return '<option value="' + x[0] + '">' + esc(L(x[1])) + '</option>'; }).join('') + '</select></label></div>'
       + '<div class="row jrrow"><label class="inl"><input type="radio" name="jslmode" value="range" checked> ' + L('Random from the library’s places') + '</label> <input type="number" id="jslfrom" min="1" value="1"> ' + L('to') + ' <input type="number" id="jslto" min="1" value="150"></div>'
       + '<div class="row jrrow"><label class="inl"><input type="radio" name="jslmode" value="pick"> ' + L('The slots I pick') + '</label></div>'
       + '<div id="jslpick" hidden><div class="row"><input type="search" id="jslq" placeholder="' + esc(L('Search the library by title or provider')) + '" style="flex:1;min-width:200px"></div>'
@@ -50,6 +54,7 @@
       set.mode = box.querySelector('[name=jslmode]:checked').value;
       set.from = +$('jslfrom').value || 0;
       set.to = +$('jslto').value || 0;
+      set.layout = $('jsllayout').value;
     }
     function bySlug() { var m = {}; (LIB || []).forEach(function (g) { m[g.slug] = g; }); return m; }
     function drawPicked() {
@@ -112,12 +117,13 @@
         box.querySelector('[name=jslmode][value=' + (v.mode === 'pick' ? 'pick' : 'range') + ']').checked = true;
         $('jslfrom').value = v.from || 1;
         $('jslto').value = v.to || 150;
+        $('jsllayout').value = LAYOUTS.some(function (x) { return x[0] === v.layout; }) ? v.layout : 'rows';
         set.picks = (v.picks || []).slice();
         drawResults(); drawPicked(); check();
       },
       check: check,
       message: function () { return $('jslmsg').textContent; },
-      value: function () { read(); return { count: set.count, mode: set.mode, from: set.from, to: set.to, picks: set.picks.slice() }; }
+      value: function () { read(); return { count: set.count, mode: set.mode, from: set.from, to: set.to, picks: set.picks.slice(), layout: set.layout }; }
     };
   };
 
