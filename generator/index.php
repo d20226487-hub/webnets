@@ -1164,11 +1164,35 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         langSync();
       };
       [].forEach.call(document.querySelectorAll('.cauto'), function (cb) {
-        cb.onchange = function () {
+        cb.onchange = function (e) {
           document.getElementById('c-' + cb.dataset.c).disabled = cb.checked;
           document.getElementById('cnote').hidden = ![].some.call(document.querySelectorAll('.cauto'), function (x) { return !x.checked; });
           brandAutoSync();
+          if (e) brandPalettes(); // the user's change (a saved job's colours are restored without an event)
         };
+      });
+      // Fixed brand colours tick «Brand colours» in every site type's colour axis (palette, or look for providers), so the
+      // sites use them; back to all «Automatic», those rows return to their first option. Rows whose colour options the user
+      // ticked themselves are left alone.
+      var PAL_USER = {}, PAL_AUTO = {}, PAL_SEL = '.opt[data-a=palette][value=brand], .opt[data-a=look][value=brand]'; // news has a «brand» topic too
+      function brandPalettes() {
+        var fixed = [].some.call(document.querySelectorAll('.cauto'), function (x) { return !x.checked; });
+        [].forEach.call(document.querySelectorAll('.ton'), function (cb) {
+          var t = cb.dataset.t, row = cb.closest('tr'), brand = row.querySelector(PAL_SEL);
+          if (!brand || PAL_USER[t] || brand.disabled) return;
+          var opts = row.querySelectorAll('.opt[data-a="' + brand.dataset.a + '"]');
+          if (fixed) {
+            [].forEach.call(opts, function (o) { o.checked = o === brand; });
+            PAL_AUTO[t] = true;
+          } else if (PAL_AUTO[t]) {
+            [].forEach.call(opts, function (o, k) { o.checked = k === 0; });
+            delete PAL_AUTO[t];
+          }
+        });
+      }
+      document.getElementById('types').addEventListener('change', function (e) { // the user's own colour choice for a type
+        var o = e.target;
+        if (o.classList.contains('opt') && (o.dataset.a === 'palette' || o.dataset.a === 'look') && o.closest('tr').querySelector('.opt[value=brand][data-a="' + o.dataset.a + '"]')) PAL_USER[o.dataset.t] = true;
       });
       document.getElementById('c-primary').addEventListener('input', function () { brandAutoSync(); }); // «Auto» brands follow the primary as it is picked
       function useProjectColors(msg) { // the project's brand colours into the job's fixed colours
@@ -1177,6 +1201,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           if (!cb) return;
           cb.checked = false; document.getElementById('c-' + c).value = PCOLS[c].toLowerCase(); cb.onchange();
         });
+        brandPalettes();
         document.getElementById('cpmsg').textContent = msg;
       }
       document.getElementById('cfromp').onclick = function () { useProjectColors(ed ? L('Project colours applied. Save to rebuild the job with them.') : L('The colours come from the project information. Tick «Automatic» to let each site pick its own.')); };
@@ -1330,6 +1355,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           }).join('') + '</tbody></table></div>';
         [].forEach.call(document.querySelectorAll('.ton,.tcount'), function (x) { x.oninput = x.onchange = totals; });
         if (keep) prefillTypes(keep, true);
+        if (!ed) brandPalettes(); // a new job with fixed colours: its rows start on «Brand colours»
         fitProducts();
         totals();
       }
