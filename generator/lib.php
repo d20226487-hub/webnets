@@ -1782,10 +1782,14 @@ function gen_type_siblings(array $site, string $scope): array
 
 /* ---------------------------------------------------------------- menus */
 
-/** Rows of cards on a site: "swipe" (sideways-scrolling rows), "stack" (wrapped), or "both" (every other site). */
+/**
+ * Rows of cards on a site: "swipe" (sideways-scrolling rows), "stack" (wrapped), or "both": two sites one way, two the
+ * other. Not every other site: automatic variations alternate site by site (a branded landing's full and compact
+ * length), and the compact one leaves out sections such as the slot strip, which then never stacked.
+ */
 function gen_rows_plan(string $mode, int $k): string
 {
-    return $mode === 'both' ? ['swipe', 'stack'][$k % 2] : ($mode === 'stack' ? 'stack' : 'swipe');
+    return $mode === 'both' ? ['swipe', 'stack'][intdiv($k, 2) % 2] : ($mode === 'stack' ? 'stack' : 'swipe');
 }
 
 /** How the phone menu opens: a dropdown under the ☰, a drawer from its side, a full-width panel under the header, the full screen. */
