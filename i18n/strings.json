@@ -342,6 +342,12 @@
     "kk": "Ең аз",
     "pt": "Mínimo"
   },
+  "app.screenshot_alt": {
+    "en": "{brand} app screenshot",
+    "ru": "Скриншот приложения {brand}",
+    "pt": "Captura de tela do app {brand}",
+    "kk": "{brand} қосымшасының скриншоты"
+  },
   "app.official": {
     "en": "Official {brand} app",
     "ru": "Официальное приложение {brand}",

@@ -205,7 +205,8 @@ function sx_phone(array $screen, string $extra = '', bool $lazy = true): string
         $src = sx_url($screen['image']);
         $set = !empty($screen['small']) ? ' srcset="' . sx_url($screen['small']) . ' 390w, ' . $src . ' 780w" sizes="(max-width: 640px) 50vw, 280px"' : '';
         $pos = ['top' => 'center top', 'center' => 'center', 'bottom' => 'center bottom'][$screen['focus'] ?? 'top'] ?? 'center top';
-        $inner = '<img src="' . $src . '"' . $set . ' alt="' . e($screen['alt'] ?? '') . '" width="390" height="844" style="object-position:' . $pos . '"'
+        $alt = trim((string)($screen['alt'] ?? '')) ?: t('app.screenshot_alt', ['brand' => SX::$ctx['brand']['name'] ?? '']); // «What it shows» from the job form, else «<brand> app screenshot»
+        $inner = '<img src="' . $src . '"' . $set . ' alt="' . e($alt) . '" width="390" height="844" style="object-position:' . $pos . '"'
             . ($lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"') . '>';
     } else {
         // Compact markup: <i> = text line (data-m muted, data-a accent, data-r right), <b> = odds chip (data-on).

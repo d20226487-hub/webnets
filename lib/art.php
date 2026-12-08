@@ -94,7 +94,7 @@ function sx_picture(array $item, string $ratio = '16/9', string $extra = '', str
 {
     SX::$used['_art'] = 1;
     $inner = !empty($item['image'])
-        ? '<img src="' . sx_url($item['image']) . '" alt="' . e($item['image_alt'] ?? '') . '" loading="lazy" decoding="async">'
+        ? '<img src="' . sx_url($item['image']) . '" alt="' . e(trim((string)($item['image_alt'] ?? '')) ?: ($item['title'] ?? '')) . '" loading="lazy" decoding="async">' // its own description, else its title
         : sx_cover_art($item['slug'] ?? $item['title'] ?? 'x', sx_art_theme(($item['title'] ?? '') . ' ' . ($item['slug'] ?? ''), $item['image_theme'] ?? null), $label, $glyphRight);
     return '<span class="' . e(trim(cls('pic') . ' ' . $extra)) . '" style="aspect-ratio:' . e($ratio) . '">' . $inner . '</span>';
 }
