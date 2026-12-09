@@ -249,6 +249,9 @@ function gen_db(): PDO
     if (!in_array('queued_at', array_column($db->query('PRAGMA table_info(jobs)')->fetchAll(), 'name'), true)) { // when the job joined the worker queue
         gen_db_add_column($db, 'ALTER TABLE jobs ADD COLUMN queued_at TEXT');
     }
+    if (!in_array('domain', array_column($db->query('PRAGMA table_info(sites)')->fetchAll(), 'name'), true)) { // the site's own address, for downloads (generator/export.php)
+        gen_db_add_column($db, 'ALTER TABLE sites ADD COLUMN domain TEXT');
+    }
     $cols = array_column($db->query('PRAGMA table_info(sites)')->fetchAll(), 'name');
     if (!in_array('checks', $cols, true) || array_search('fingerprint', $cols, true) < array_search('checks', $cols, true)) {
         // the code fingerprint and the screenshot print are large: they go last in each row, so reading the other
@@ -1267,6 +1270,9 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
     $cfg = gen_site_config($site['type'], $market, $site['brand'], $choice, $site['id'], $plan['seed'], $plan['preset'], $plan['colors'] ?? [], $brands, $plan['slot'] ?? $site['n'] - 1 + (int)$site['job_id'], $plan['copy'] ?? 'demo', (int)($plan['level'] ?? 0), isset($plan['palette']) ? (int)$plan['palette'] : null, $plan['nav'] ?? null, ['hue' => (int)($plan['hue'] ?? 0), 'flip' => !empty($plan['flip'])], $plan['menu'] ?? [], ($langs = gen_job_langs($spec)) ? array_key_first($langs) : null, gen_shots_count($spec));
     if ($langs) { // where its language switcher goes and how it looks
         $cfg['lang_ui'] = gen_lang_ui($plan, $site['id']);
+    }
+    if (!empty($plan['avoid'])) { // block layouts the layout check found broken on this site (generator/layout.php)
+        $cfg['avoid_variants'] = array_values(array_filter((array)$plan['avoid'], 'is_string'));
     }
     require_once __DIR__ . '/samplereviews.php';
     $cfg['reviews_pick'] = gen_sreviews_pick($spec, $site['id']); // sites that show user reviews: their own number of them

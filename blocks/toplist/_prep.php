@@ -35,3 +35,15 @@ $barKeys = function (string $id) use ($crit): array {
     $keys = array_values(array_unique(array_merge($crit && in_array($crit, $keys, true) ? [$crit] : [], array_diff($keys, ['safety']))));
     return array_slice($keys, 0, 4);
 };
+// the ranking for search engines (ItemList): each brand in the order shown, with its review page when the site has one
+$sxListPos = 0;
+sx_jsonld(['@type' => 'ItemList', 'name' => $props['title'] ?? '', 'numberOfItems' => count(array_unique(array_merge($featured ? [$featured] : [], $ids))),
+    'itemListElement' => array_map(function (string $id) use (&$sxListPos) {
+        $pid = null;
+        foreach (sx_pages() as $k => $p) {
+            if (($p['item'] ?? null) === $id) {
+                $pid = $k;
+            }
+        }
+        return array_filter(['@type' => 'ListItem', 'position' => ++$sxListPos, 'name' => sx_casino($id)['name'], 'url' => $pid ? sx_abs_url($pid) : null]);
+    }, array_values(array_unique(array_merge($featured ? [$featured] : [], $ids))))]);

@@ -35,6 +35,7 @@ foreach (['pdo_sqlite', 'mbstring'] as $ext) { // without these nothing works; s
 require_once __DIR__ . '/lib.php';
 require_once __DIR__ . '/diff.php';
 require_once __DIR__ . '/briefs.php';
+require_once __DIR__ . '/export.php';
 require_once __DIR__ . '/projectfiles.php';
 require_once __DIR__ . '/content.php';
 require_once __DIR__ . '/brandfacts.php';
@@ -128,7 +129,7 @@ function gen_site_row(array $s, array $cat): array
         'preset' => gen_style_label($plan), 'choice' => $labels, 'warnings' => $notes, 'blocks' => array_keys($blocks), 'brand_name' => $ops[$s['brand'] ?? '']['name'] ?? null, 'error' => $s['error'],
         'mobile' => $s['mobile'] ? json_decode($s['mobile'], true) : null, 'url' => "/generated/{$s['id']}/index.html", 'v' => $v = substr(md5($s['status'] . '|' . ($s['checks'] ?? '') . '|' . $s['plan']), 0, 10),
         'thumb' => !empty($s['shot']) && $s['status'] === 'built' ? "/generated/{$s['id']}/_thumb.png?v=$v-" . GEN_THUMB_REV : null, // no file checks on the mounted folder: slow for hundreds of sites
-        'brief' => $s['status'] === 'built' ? "/generator/api/sites/{$s['id']}/brief" : null, 'checks' => $s['checks'] ? json_decode($s['checks'], true) : null, 'edited' => !empty($plan['edits']),
+        'brief' => $s['status'] === 'built' ? "/generator/api/sites/{$s['id']}/brief" : null, 'domain' => $s['domain'] ?? null, 'checks' => $s['checks'] ? json_decode($s['checks'], true) : null, 'edited' => !empty($plan['edits']),
         'seo' => !empty($s['seo']) ? json_decode($s['seo'], true) : null, 'content' => !empty($s['content']) ? json_decode($s['content'], true) : null, 'ai' => !empty($plan['ai']),
         'tr' => !empty($s['tr']) ? json_decode($s['tr'], true) : null, 'langs' => array_keys(array_filter($plan['tr'] ?? []))];
 }
@@ -155,6 +156,19 @@ try {
         }
         gen_json(['types' => gen_catalog_full(), 'markets' => $markets, 'presets' => $presets, 'languages' => GEN_LANG_NAMES]);
         gen_warm_availability(); // the job form opens next: every market's checks are ready by the time it is switched
+    } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'download' && $method === 'GET') { // one site as a zip, ready for its host
+        gen_send_site_zip($db, $seg[1]);
+    } elseif ($seg[0] === 'jobs' && ($seg[2] ?? '') === 'download' && $method === 'GET') { // a job's sites as one zip (?sites=a,b; all built ones by default)
+        gen_send_job_zip($db, (int)$seg[1], array_values(array_filter(explode(',', (string)($_GET['sites'] ?? '')))));
+    } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'domain' && $method === 'PUT') { // the site's own address (downloads write it into canonical links and schema)
+        $b = gen_body();
+        $d = gen_domain_clean($b['domain'] ?? '');
+        if ($d === null) {
+            gen_json(['error' => 'Not a domain: write it like example.com.'], 400);
+            return;
+        }
+        gen_db_write($db->prepare('UPDATE sites SET domain = ? WHERE id = ?'), [$d === '' ? null : $d, $seg[1]]);
+        gen_json(['ok' => true, 'domain' => $d === '' ? null : $d]);
     } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'brief' && $method === 'GET') { // one site's AI brief, as a download
         gen_send_site_brief($db, $seg[1]);
     } elseif ($seg[0] === 'jobs' && ($seg[2] ?? '') === 'briefs' && $method === 'GET') { // a job's AI briefs as a zip (?types=a,b)
@@ -511,7 +525,7 @@ try {
         $cat = gen_catalog_full();
         gen_content_columns($db);
         gen_tr_columns($db);
-        $rows = $db->prepare('SELECT id, job_id, n, type, brand, choice, plan, status, warnings, error, pages, mobile, checks, created, seo, content, tr, visual IS NOT NULL AS shot
+        $rows = $db->prepare('SELECT id, job_id, n, type, brand, choice, plan, status, warnings, error, pages, mobile, checks, created, seo, content, tr, domain, visual IS NOT NULL AS shot
             FROM sites WHERE job_id = ? ORDER BY type, n'); // not the code fingerprints and screenshot prints: megabytes for a big job
         $rows->execute([$job['id']]);
         $job['spec'] = json_decode($job['spec'], true);

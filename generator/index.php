@@ -45,6 +45,7 @@ button.link{background:none;border:0;padding:4px 2px;color:var(--accent);font-we
 .ferr{color:var(--bad);font-size:13px}.bad-f>input,.bad-f input,.bad-f select{border-color:var(--bad)!important}.okmsg{color:var(--ok);font-size:14px}
 .msavebar{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
 .mkt-table td{vertical-align:middle}.tdes{display:flex;flex-wrap:wrap;gap:4px 12px}.tdes .inl{font-size:13px}.tsec td{vertical-align:top}.tsec td button{padding:2px 7px;font-size:12px}.tpages{display:flex;flex-wrap:wrap;gap:6px}.tpages button{padding:6px 10px;font-size:13px}.tangles{display:grid;gap:10px}.tangle{display:grid;gap:8px;padding:12px 14px}.tangle .field{margin-bottom:6px}.tlim{gap:6px 12px;font-size:13px}.trules{display:grid;gap:6px;margin-bottom:8px}.mform select{max-width:380px}
+.dsites{display:grid;gap:6px}.dsites h4{margin:6px 0 0;font-size:13px;color:var(--muted);font-weight:600}.dsite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:6px 12px;align-items:center;font-size:14px}.dsite label{display:flex;gap:8px;align-items:center;min-width:0}.dsite input[type=text]{width:100%;padding:5px 8px;font-size:13px}.dsite .err{grid-column:1/-1;margin:0;font-size:13px}
 .bfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.bfoot a[aria-disabled]{opacity:.5;pointer-events:none}.bnote{margin:0;font-size:13px}
 main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}h2{margin:0 0 4px;font-size:22px}h3{margin:22px 0 10px;font-size:16px}
 .muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.sp{flex:1}
@@ -385,6 +386,14 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Untick for a draft or test job: other jobs are not compared with its sites or rebuilt to differ from them. Its own sites are still checked.': 'Снимите отметку для черновика или тестового задания: другие задания не сравниваются с его сайтами и не пересобираются, чтобы от них отличаться. Его собственные сайты по-прежнему проверяются.',
     '{0} of {1} sites built': 'Собрано сайтов: {0} из {1}', ', {0} failed': ', с ошибкой: {0}',
     'Open a site to see every page, the phone view, the developer panel and the AI brief.': 'Откройте сайт, чтобы увидеть все страницы, вид на телефоне, панель разработчика и ИИ-бриф.',
+    'Checking the sites': 'Проверяем сайты',
+    'Screenshots are compared site by site and a site that looks too alike is rebuilt; then each site is checked on phone, tablet and desktop for broken layout, and fixed where another layout of the block helps. Cards can still change.': 'Скриншоты сравниваются по очереди, слишком похожий сайт пересобирается; затем каждый сайт проверяется на телефоне, планшете и компьютере на поломки вёрстки и исправляется, где помогает другой вариант блока. Карточки ещё могут измениться.',
+    'Layout OK': 'Вёрстка в порядке', 'Layout: {0} problems': 'Вёрстка: проблем — {0}', 'Layout: 1 problem': 'Вёрстка: 1 проблема', 'Layout not checked': 'Вёрстка не проверена',
+    'auto-fixed: {0}': 'исправлено: {0}', 'Rebuilt with another layout of: {0}': 'Пересобрано с другим вариантом блоков: {0}',
+    'Checked on phone (375 px), tablet (768 px) and desktop (1280 px), one page of each layout.': 'Проверено на телефоне (375 px), планшете (768 px) и компьютере (1280 px), по одной странице каждого макета.',
+    'Sticks out of its box': 'Выходит за край блока', 'Text wider than its box': 'Текст шире своего блока', 'Cut off': 'Обрезано', 'Covered by another element': 'Перекрыто другим элементом',
+    'Fixed bar off the screen': 'Закреплённая панель за краем экрана', 'Scrolls sideways': 'Прокрутка вбок', 'phone': 'телефон', 'tablet': 'планшет', 'desktop': 'компьютер',
+    'by {0}': 'на {0}', 'and {0} more': 'и ещё {0}', 'Not fixed automatically: another layout of the block did not help, or the problem is outside the blocks.': 'Не исправлено автоматически: другой вариант блока не помог, или проблема вне блоков.',
     'Checking the differences': 'Проверяем различия', 'Starting the build': 'Запускаем сборку', 'Rebuilding: {0} of {1} sites done': 'Пересборка: готово {0} из {1}',
     'Screenshots are compared site by site; a site that looks too alike is rebuilt, so its card can still change.': 'Скриншоты сравниваются по очереди; слишком похожий сайт пересобирается, поэтому его карточка ещё может измениться.',
     'Sites are built one by one; each card comes back when its site is ready.': 'Сайты собираются по одному; карточка появляется, когда сайт готов.',
@@ -403,6 +412,11 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'AI briefs': 'ИИ-брифы', 'Download AI briefs': 'Скачать ИИ-брифы', 'All': 'Все', 'None': 'Ни одного', 'Download .zip': 'Скачать .zip',
     'Download the AI brief for the whole site (.txt)': 'Скачать ИИ-бриф всего сайта (.txt)', '{0} sites in {1} folders': 'Сайтов: {0}, папок: {1}', '{0} sites': 'Сайтов: {0}',
     'Choose at least one site type.': 'Выберите хотя бы один тип сайтов.',
+    'Download sites': 'Скачать сайты', 'Domain of {0}': 'Домен {0}', 'Choose at least one site.': 'Выберите хотя бы один сайт.', 'Site': 'Сайт',
+    'Every page, language version, image, logo and font of each site, ready to upload to a host. The domain goes into the canonical links and schema addresses; a site without one gets no canonical links. With several site types, each type gets its own folder.':
+      'Все страницы, языковые версии, картинки, логотипы и шрифты каждого сайта — готово к загрузке на хостинг. Домен попадает в canonical-ссылки и адреса в схемах; у сайта без домена canonical-ссылок нет. Если типов сайтов несколько, у каждого своя папка.',
+    'Download the site, ready to upload (.zip). Set its domain in «Download sites» at the top.': 'Скачать сайт, готовый к загрузке (.zip). Домен задаётся в «Скачать сайты» вверху.',
+    'Not a domain: write it like example.com.': 'Это не домен: напишите как example.com.',
     'One .txt file per built site: the system prompt and the rebuild brief for all its pages. With several site types, each type gets its own folder.':
       'По одному .txt на каждый собранный сайт: системный промпт и бриф на все его страницы. Если выбрано несколько типов, у каждого типа своя папка.',
     'Server error ({0}): {1}': 'Ошибка сервера ({0}): {1}', 'The server is not set up completely:': 'Сервер настроен не полностью:',
@@ -1507,6 +1521,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   var EDIT = true; // the job page always shows "Edit all" on each type and "Edit" on each site (hidden while building)
   var JOB_RUNNING = false; // the job page's job is building: the cards' «Rebuild» buttons wait
   var AGAIN = { text: false, tr: false }; // job page: «rewrite the sites that have AI text», «translate the translated sites again»
+  var SITESDL = { open: false, off: {} }; // job page: the site download panel, and the sites left out
   var BRIEFS = { open: false, off: {} }; // job page: the AI briefs download panel, and the site types left out
   function saveScroll() { try { sessionStorage.setItem('scroll:' + location.hash, String(window.scrollY)); } catch (e) {} }
   var scrollTimer = null;
@@ -1521,6 +1536,26 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     if (y) window.scrollTo(0, y);
   }
 
+  /* the layout check (generator/layout.php): a chip, and the problems left in a list under it */
+  var LAYOUT_KINDS = {out: 'Sticks out of its box', overflow: 'Text wider than its box', cut: 'Cut off', covered: 'Covered by another element', fixed: 'Fixed bar off the screen', hscroll: 'Scrolls sideways'};
+  var LAYOUT_W = {p: 'phone', t: 'tablet', d: 'desktop'};
+  function layoutChip(l) {
+    if (!l) return '';
+    var fixed = l.fixed && l.fixed.length ? '<span class="chip auto" title="' + esc(L('Rebuilt with another layout of: {0}', l.fixed.join(', '))) + '">' + L('auto-fixed: {0}', l.fixed.length) + '</span>' : '';
+    if (l.error) return '<span class="chip" title="' + esc(L(l.error)) + '">' + L('Layout not checked') + '</span>';
+    return (l.count ? '<span class="chip warn" title="' + esc(L('Checked on phone (375 px), tablet (768 px) and desktop (1280 px), one page of each layout.')) + '">' + (l.count > 1 ? L('Layout: {0} problems', l.count) : L('Layout: 1 problem')) + '</span>'
+      : '<span class="chip ok" title="' + esc(L('Checked on phone (375 px), tablet (768 px) and desktop (1280 px), one page of each layout.')) + '">' + L('Layout OK') + '</span>') + fixed;
+  }
+  function layoutList(l) {
+    if (!l || !l.count || !l.issues) return '';
+    return '<details class="warn"><summary>' + (l.count > 1 ? L('Layout: {0} problems', l.count) : L('Layout: 1 problem')) + '</summary><ul>'
+      + l.issues.map(function (i) {
+        var where = (i.b ? '<b>' + esc(i.b) + '</b> · ' : '') + esc(i.el) + (i.t ? ' «' + esc(i.t.slice(0, 48)) + '»' : '');
+        var at = i.w.map(function (w) { return L(LAYOUT_W[w] || w); }).join(', ') + ' · ' + esc(i.pages.slice(0, 2).join(', ')) + (i.pages.length > 2 ? ' ' + L('and {0} more', i.pages.length - 2) : '');
+        return '<li>' + L(LAYOUT_KINDS[i.k] || i.k) + (i.px ? ' ' + L('by {0}', i.px + ' px') : '') + ': ' + where + ' <span class="muted">(' + at + ')</span></li>';
+      }).join('') + (l.count > l.issues.length ? '<li>' + L('and {0} more', l.count - l.issues.length) + '</li>' : '')
+      + '</ul><small class="muted">' + L('Not fixed automatically: another layout of the block did not help, or the problem is outside the blocks.') + '</small></details>';
+  }
   function mobileChips(m) {
     if (!m) return '<span class="chip">' + L('Phone check pending') + '</span>';
     return '<span class="chip ' + (m.overflow ? 'bad' : 'ok') + '">' + (m.overflow ? L('Scrolls sideways on phones') : L('Fits phones')) + '</span>'
@@ -1528,7 +1563,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   }
   /* a card = thumbnail (kept while the build is the same, so it does not reload) + body (redrawn when anything changes) */
   function drawCard(card, s) {
-    var tkey = s.status + '|' + (s.v || '') + '|' + (s.thumb || ''), bkey = JSON.stringify([s.status, s.mobile, s.warnings.length, s.blocks, s.pages, s.preset, s.brand, s.edited, EDIT, s.seo, s.content, s.ai, JOB_RUNNING]);
+    var tkey = s.status + '|' + (s.v || '') + '|' + (s.thumb || ''), bkey = JSON.stringify([s.status, s.mobile, s.warnings.length, s.blocks, s.pages, s.preset, s.brand, s.edited, EDIT, s.seo, s.content, s.ai, JOB_RUNNING, s.checks && s.checks.layout]);
     if (card.dataset.t !== tkey) {
       card.dataset.t = tkey;
       var th = card.querySelector('.thumb') || card.appendChild(document.createElement('div'));
@@ -1558,12 +1593,12 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     body.className = 'body';
     body.innerHTML = '<div class="row"><span class="name">' + esc(s.id) + '</span><span class="sp"></span>' + (s.brand ? '<span class="chip">' + esc(s.brand_name || s.brand) + '</span>' : '') + '</div>'
       + '<div class="chips">' + s.choice.map(function (c) { return '<span class="chip' + (c.auto ? ' auto' : '') + '" title="' + (c.auto ? L('picked by the generator') : L('from the job form')) + '">' + esc(optLabel(c.label)) + '</span>'; }).join('') + '<span class="chip auto">' + L('style: {0}', esc(s.preset)) + '</span>' + (s.edited ? '<span class="chip warn" title="' + L('This site has its own settings') + '">' + L('edited') + '</span>' : '') + (s.pages > 1 ? '<span class="chip auto">' + L('{0} pages', s.pages) + '</span>' : '') + '</div>'
-      + (s.status === 'built' ? '<div class="chips">' + checkChips(s.checks) + mobileChips(s.mobile) + '</div>' : '')
+      + (s.status === 'built' ? '<div class="chips">' + checkChips(s.checks) + mobileChips(s.mobile) + layoutChip(s.checks && s.checks.layout) + '</div>' + layoutList(s.checks && s.checks.layout) : '')
       + (s.blocks.length ? '<div>' + s.blocks.map(function (w) { return '<span class="wn" style="max-width:none">⚠ ' + L('Market rule overridden: {0}', esc(w)) + '</span>'; }).join('') + '</div>' : '')
       + (s.warnings.length ? '<details class="warn"><summary>' + (s.warnings.length > 1 ? L('{0} build notes', s.warnings.length) : L('1 build note')) + '</summary><ul>' + s.warnings.slice(0, 12).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></details>' : '')
       + (s.status === 'built' ? seoCard(s) : '')
       + (s.status === 'built' ? '<div class="acts"><a class="btn primary" href="' + s.url + '" target="_blank" rel="noopener">' + L('Open site') + '</a>'
-        + (JLANGS && s.langs ? s.langs.map(function (c) { return '<a class="btn" href="/generated/' + s.id + '/' + c + '/index.html" target="_blank" rel="noopener" title="' + esc(L('Open the {0} version', langName(c))) + '">' + esc(c.toUpperCase()) + '</a>'; }).join('') : '') + (s.brief ? '<a class="btn" href="' + s.brief + '" download title="' + L('Download the AI brief for the whole site (.txt)') + '">' + L('AI brief') + ' ↓</a>' : '') + (EDIT ? '<a class="btn" href="#/s/' + s.id + '">' + L('Edit') + '</a>' : '') + (JOB_RUNNING ? '' : rebuildBtn(s)) + '</div>'
+        + (JLANGS && s.langs ? s.langs.map(function (c) { return '<a class="btn" href="/generated/' + s.id + '/' + c + '/index.html" target="_blank" rel="noopener" title="' + esc(L('Open the {0} version', langName(c))) + '">' + esc(c.toUpperCase()) + '</a>'; }).join('') : '') + '<a class="btn" href="/generator/api/sites/' + s.id + '/download" download title="' + L('Download the site, ready to upload (.zip). Set its domain in «Download sites» at the top.') + '">' + L('Site') + ' ↓</a>' + (s.brief ? '<a class="btn" href="' + s.brief + '" download title="' + L('Download the AI brief for the whole site (.txt)') + '">' + L('AI brief') + ' ↓</a>' : '') + (EDIT ? '<a class="btn" href="#/s/' + s.id + '">' + L('Edit') + '</a>' : '') + (JOB_RUNNING ? '' : rebuildBtn(s)) + '</div>'
       : s.status === 'failed' && !JOB_RUNNING ? '<div class="acts">' + rebuildBtn(s) + '</div>' : '');
   }
   function rebuildBtn(s) { // one site again (api.php sites/<id>/rebuild); hidden while the job builds
@@ -1887,6 +1922,57 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     document.getElementById('bnone').onclick = function () { boxes.forEach(function (x) { x.checked = false; }); sync(); };
     sync();
   }
+  /* The sites download: the chosen built sites (all by default) as one zip, ready to upload; each site's domain is saved on it */
+  function dlPanel(j, d) {
+    var sites = d.sites.filter(function (s) { return s.status === 'built'; });
+    var types = [];
+    sites.forEach(function (s) { if (types.indexOf(s.type) < 0) types.push(s.type); });
+    return '<div id="dpanel" class="bpanel" role="group" aria-label="' + L('Download sites') + '"><div class="bhead"><b>' + L('Download sites') + '</b>'
+      + '<button type="button" class="link" id="dall">' + L('All') + '</button><button type="button" class="link" id="dnone">' + L('None') + '</button></div>'
+      + '<div class="dsites">' + types.map(function (t) {
+        return (types.length > 1 ? '<h4>' + esc(L(d.types[t] || t)) + '</h4>' : '') + sites.filter(function (s) { return s.type === t; }).map(function (s) {
+          return '<div class="dsite"><label><input type="checkbox" data-dsite="' + esc(s.id) + '"' + (SITESDL.off[s.id] ? '' : ' checked') + '> <span>' + esc(s.id) + (s.brand ? ' <span class="muted">· ' + esc(s.brand_name || s.brand) + '</span>' : '') + '</span></label>'
+            + '<input type="text" data-ddom="' + esc(s.id) + '" value="' + esc(s.domain || '') + '" placeholder="example.com" aria-label="' + esc(L('Domain of {0}', s.id)) + '" spellcheck="false" autocomplete="off"><p class="err" hidden></p></div>';
+        }).join('');
+      }).join('') + '</div>'
+      + '<div class="bfoot"><a class="btn primary" id="ddl" download>' + L('Download .zip') + '</a><span class="muted" id="dsum"></span></div>'
+      + '<p class="muted bnote">' + L('Every page, language version, image, logo and font of each site, ready to upload to a host. The domain goes into the canonical links and schema addresses; a site without one gets no canonical links. With several site types, each type gets its own folder.') + '</p></div>';
+  }
+  function dlWire(j, d) {
+    var b = document.getElementById('sitesdl');
+    if (b) b.onclick = function () { SITESDL.open = !SITESDL.open; job(j.id, true); };
+    var p = document.getElementById('dpanel');
+    if (!p) return;
+    var boxes = [].slice.call(p.querySelectorAll('[data-dsite]')), saving = [];
+    var a = document.getElementById('ddl');
+    var sync = function () {
+      var on = boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.dataset.dsite; });
+      boxes.forEach(function (x) { SITESDL.off[x.dataset.dsite] = !x.checked; });
+      if (on.length) { a.href = '/generator/api/jobs/' + j.id + '/download' + (on.length < boxes.length ? '?sites=' + on.join(',') : ''); a.removeAttribute('aria-disabled'); }
+      else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+      document.getElementById('dsum').textContent = on.length ? L('{0} sites', on.length) : L('Choose at least one site.');
+    };
+    boxes.forEach(function (x) { x.onchange = sync; });
+    [].slice.call(p.querySelectorAll('[data-ddom]')).forEach(function (inp) {
+      inp.onchange = function () {
+        var id = inp.dataset.ddom, er = inp.parentNode.querySelector('.err');
+        var q = api('sites/' + id + '/domain', { domain: inp.value }, 'PUT').then(function (r) {
+          inp.value = r.domain || ''; er.hidden = true;
+          d.sites.forEach(function (s) { if (s.id === id) s.domain = r.domain || null; });
+        }).catch(function (x) { er.textContent = L(x.message || String(x)); er.hidden = false; });
+        saving.push(q);
+      };
+    });
+    a.onclick = function (e) { // a domain typed just before the click is saved first
+      if (!saving.length || !a.href) return;
+      e.preventDefault();
+      var go = a.href;
+      Promise.all(saving).then(function () { saving = []; location.href = go; });
+    };
+    document.getElementById('dall').onclick = function () { boxes.forEach(function (x) { x.checked = true; }); sync(); };
+    document.getElementById('dnone').onclick = function () { boxes.forEach(function (x) { x.checked = false; }); sync(); };
+    sync();
+  }
   var LAST = {};
   /* local: redraw from the data already loaded (switching pages), without asking the server again */
   function job(id, local) {
@@ -1905,7 +1991,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       JLANGS = jobLangs(j);
       document.getElementById('jobhead').innerHTML = '<div class="row"><h2>' + esc(j.name) + '</h2>' + (JLANGS ? JLANGS.map(function (x, i) { return '<span class="chip' + (i ? ' auto' : '') + '" title="' + esc(langName(x.lang) + (i ? '' : ' · ' + L('main language'))) + '">' + esc(x.lang.toUpperCase() + ' · ' + x.market.toUpperCase()) + '</span>'; }).join('') : '<span class="chip">' + esc(j.market.toUpperCase()) + '</span>') + '<span class="sp"></span>'
         + (j.status === 'stopped' ? '<button id="retry" class="primary">' + L('Continue the build') + '</button>' : failed && !running ? '<button id="retry">' + L('Retry failed ({0})', failed) + '</button>' : '')
-        + (running ? '' : '<a class="btn" href="#/j/' + j.id + '/edit">' + L('Edit job') + '</a><button id="restyle" title="' + L('New seed, style, palette and hero layout for every site; the variations stay') + '">' + L('New looks') + '</button><button id="refresh" title="' + L('Pages written again with the current brand data, licence and AI text, and new preview pictures; design and text stay, no difference checks. About 2 seconds per site.') + '">' + L('Update the data') + '</button><button id="rebuild" title="' + L('Same plans (seeds, styles, variations), current engine; sites under the difference thresholds are re-planned') + '">' + L('Rebuild all') + '</button>') + (built ? '<button id="briefs" aria-expanded="' + BRIEFS.open + '" aria-controls="bpanel">' + L('AI briefs') + ' ↓</button>' : '') + '<button class="danger" id="delj">' + L('Delete job') + '</button></div>'
+        + (running ? '' : '<a class="btn" href="#/j/' + j.id + '/edit">' + L('Edit job') + '</a><button id="restyle" title="' + L('New seed, style, palette and hero layout for every site; the variations stay') + '">' + L('New looks') + '</button><button id="refresh" title="' + L('Pages written again with the current brand data, licence and AI text, and new preview pictures; design and text stay, no difference checks. About 2 seconds per site.') + '">' + L('Update the data') + '</button><button id="rebuild" title="' + L('Same plans (seeds, styles, variations), current engine; sites under the difference thresholds are re-planned') + '">' + L('Rebuild all') + '</button>') + (built ? '<button id="sitesdl" aria-expanded="' + SITESDL.open + '" aria-controls="dpanel">' + L('Download sites') + ' ↓</button>' : '') + (built ? '<button id="briefs" aria-expanded="' + BRIEFS.open + '" aria-controls="bpanel">' + L('AI briefs') + ' ↓</button>' : '') + '<button class="danger" id="delj">' + L('Delete job') + '</button></div>'
+        + (built && SITESDL.open ? dlPanel(j, d) : '')
         + (built && BRIEFS.open ? briefPanel(j, d) : '')
         + '<div style="margin:6px 0 2px;font-size:14px"><label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="jcmp"' + (+j.compare ? ' checked' : '') + '> ' + L('Count this job in comparisons') + '</label>'
         + '<div class="muted" style="font-size:13px;margin-top:2px">' + L('Untick for a draft or test job: other jobs are not compared with its sites or rebuilt to differ from them. Its own sites are still checked.') + '</div></div>'
@@ -1915,8 +2002,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         + (j.status === 'queued' ? '<div class="notice" role="status"><span class="spin" aria-hidden="true"></span><span><b>' + L('Waiting for another job') + '.</b> ' + esc(L('Job "{0}" is building now. This job starts automatically when it is done; one job builds at a time, so the generator stays responsive.', j.busy ? j.busy.name : '…')) + '</span></div>'
         : running && refreshing && j.status !== 'queued' ? '<div class="notice" role="status"><span class="spin" aria-hidden="true"></span><span><b>' + L('Updating the data: {0} sites left', refreshing) + '.</b> '
           + L('Pages are written again and new preview pictures taken, a few sites at a time; each card comes back when its site is done. Design and text stay. You can leave this page.') + '</span></div>'
-        : running ? '<div class="notice" role="status"><span class="spin" aria-hidden="true"></span><span><b>' + (j.status === 'checking' ? L('Checking the differences') : j.status === 'planned' ? L('Starting the build') : L('Rebuilding: {0} of {1} sites done', built, d.sites.length)) + '.</b> '
-          + (j.status === 'checking' ? L('Screenshots are compared site by site; a site that looks too alike is rebuilt, so its card can still change.') : L('Sites are built one by one; each card comes back when its site is ready.'))
+        : running ? '<div class="notice" role="status"><span class="spin" aria-hidden="true"></span><span><b>' + (j.status === 'checking' ? L('Checking the sites') : j.status === 'planned' ? L('Starting the build') : L('Rebuilding: {0} of {1} sites done', built, d.sites.length)) + '.</b> '
+          + (j.status === 'checking' ? L('Screenshots are compared site by site and a site that looks too alike is rebuilt; then each site is checked on phone, tablet and desktop for broken layout, and fixed where another layout of the block helps. Cards can still change.') : L('Sites are built one by one; each card comes back when its site is ready.'))
           + ' ' + L('The comparison table updates when the job is done. You can leave this page; the build carries on.') + '</span></div>' : '')
         + usageLine(j.usage, true)
         + (!running && built ? seoPanel(j, d) : '')
@@ -1958,6 +2045,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       del.onclick = function () { if (confirm(L('Delete this job and its sites?'))) api('jobs/' + id, null, 'DELETE').then(function () { location.hash = '#/p/' + j.project_id; }).catch(jerr); };
       var retry = document.getElementById('retry');
       if (retry) retry.onclick = function () { retry.disabled = true; retry.textContent = L('Starting…'); api('jobs/' + id + '/retry', null, 'POST').then(function () { job(id); }).catch(jerr); };
+      dlWire(j, d);
       briefWire(j, d);
       seoWire(id, d, jerr);
       var cmp = document.getElementById('jcmp');

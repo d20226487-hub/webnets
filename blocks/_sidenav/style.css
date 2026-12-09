@@ -2,9 +2,20 @@
    panel: a solid box, its title on an accent band, large items with an arrow;
    rail: no box, big display-type items with an accent bar on the current one;
    cards: every item its own card. */
-.sx-sidenav__grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-6); align-items: start; padding-block-start: var(--sp-5); }
-.sx-sidenav__grid--right { grid-template-columns: minmax(0, 1fr) 260px; }
-.sx-sidenav__grid--right > .sx-sidenav { order: 2; }
+/* The page stays flat (body > header, aside, main, footer): the body is the grid. Everything spans the full width but
+   the aside and the main, which share the row under the header inside the container's width (1200px, its padding).
+   Dense placement puts the main in the aside's row whichever side the aside is on. */
+.sx-sidenav__page {
+  --sn-pad: max(16px, var(--sp-5)); --sn-side: 260px;
+  display: grid; grid-auto-flow: row dense; align-items: start;
+  grid-template-columns: [full-start] minmax(var(--sn-pad), 1fr) [side-start] var(--sn-side) [side-end] var(--sp-6) [main-start] minmax(0, calc(1200px - 2 * var(--sn-pad) - var(--sn-side) - var(--sp-6))) [main-end] minmax(var(--sn-pad), 1fr) [full-end];
+}
+.sx-sidenav__page--right {
+  grid-template-columns: [full-start] minmax(var(--sn-pad), 1fr) [main-start] minmax(0, calc(1200px - 2 * var(--sn-pad) - var(--sn-side) - var(--sp-6))) [main-end] var(--sp-6) [side-start] var(--sn-side) [side-end] minmax(var(--sn-pad), 1fr) [full-end];
+}
+.sx-sidenav__page > * { grid-column: full; min-width: 0; }
+.sx-sidenav__page > .sx-sidenav { grid-column: side; margin-block-start: var(--sp-5); }
+.sx-sidenav__page > main { grid-column: main; margin-block-start: var(--sp-5); }
 .sx-sidenav { position: sticky; top: var(--sp-4); display: grid; gap: var(--sp-3); }
 .sx-sidenav__title { font-size: .75rem; font-weight: var(--fw-strong); text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
 .sx-sidenav ol { display: grid; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
@@ -32,16 +43,16 @@
 .sx-sidenav--cards nav a:hover { transform: translateY(-2px); border-color: var(--c-accent); }
 .sx-sidenav--cards nav a[aria-current] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
 
-.sx-sidenav__main { min-width: 0; }
-.sx-sidenav__main .sx-container { max-width: none; padding-inline: clamp(16px, 3vw, 36px); } /* text never touches the edge of a coloured section */
-.sx-sidenav__main > section:first-child, .sx-sidenav__main > section:first-child > * { border-radius: var(--r-lg); }
+.sx-sidenav__page > main .sx-container { max-width: none; padding-inline: clamp(16px, 3vw, 36px); } /* text never touches the edge of a coloured section */
+.sx-sidenav__page > main > section:first-child, .sx-sidenav__page > main > section:first-child > * { border-radius: var(--r-lg); }
 /* phones: the header's menu (☰) holds the sidebar, so the content gets the full width; a one-page site without a
    phone menu (--inline) shows the sidebar as a panel under the content instead, links in two columns */
 @media (max-width: 860px) {
-  .sx-sidenav__grid, .sx-sidenav__grid--right { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: 0; }
+  .sx-sidenav__page, .sx-sidenav__page--right { grid-template-columns: [full-start side-start main-start] minmax(0, 1fr) [full-end side-end main-end]; }
+  .sx-sidenav__page > main { margin-block-start: 0; }
   .sx-sidenav { display: none; }
-  .sx-sidenav__grid--inline { gap: var(--sp-5); }
-  .sx-sidenav__grid--inline > .sx-sidenav { display: grid; position: static; order: 2; margin-block-end: var(--sp-5); }
-  .sx-sidenav__grid--inline .sx-sidenav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sx-sidenav__grid--inline .sx-sidenav nav a { font-size: var(--fs-0); }
+  .sx-sidenav__page--inline > .sx-sidenav { display: grid; position: static; order: 1; margin: var(--sp-5) var(--sn-pad); }
+  .sx-sidenav__page--inline > footer { order: 2; }
+  .sx-sidenav__page--inline .sx-sidenav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sx-sidenav__page--inline .sx-sidenav nav a { font-size: var(--fs-0); }
 }

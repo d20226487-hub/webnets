@@ -117,6 +117,9 @@ function sx_build_site(array $cfg, string $root): array
             'title' => $page['title'] ?? $ctx['site']['name'],
         ];
     }
+    if ($icon = sx_site_icon()['svg']) { // the favicon (sx_site_icon), written next to the pages
+        $out[] = ['id' => null, 'slug' => 'favicon.svg', 'file' => 'favicon.svg', 'html' => $icon, 'warnings' => [], 'summary' => null, 'prefix' => $ctx['prefix'], 'asset' => true];
+    }
     if ($map) {
         sx_site_checks($out, $style, $ctx['base'], $bp['cta_check'] ?? true);
         foreach (sx_sitemap() ?? [] as $file => $body) {
@@ -208,13 +211,16 @@ function sx_render_page(array $page, array $preset, array $ctx): string
         }
     }
 
+    $aside = '';
+    $bodyClass = '';
     if ($side = sx_side_menu()) { // sidebar layout: a sticky list beside the content (left, or right with nav_side); on phones the header's menu holds it
         SX::$used['_sidenav'] = 1;
         $cta = $side['cta'] ? sx_cta('sidenav', cx('btn', ['btn', null, 'primary'], ['sidenav', 'cta'])) : '';
         $inline = !empty($ctx['menu']['skip']) && !sx_pages(); // no phone menu: the sidebar shows under the content on phones
-        $slots['main'] = '<div class="' . cx('container', ['sidenav', 'grid']) . ($ctx['nav_side'] === 'right' ? ' ' . cls('sidenav', 'grid', 'right') : '') . ($inline ? ' ' . cls('sidenav', 'grid', 'inline') : '')
-            . '"><aside class="' . cx('sidenav', ['sidenav', null, $ctx['sidebar_look'] ?? 'panel']) . '"><p class="' . cls('sidenav', 'title') . '">' . e($side['title'])
-            . '</p><nav aria-label="' . e($side['title']) . '"><ol>' . sx_side_menu_items($side) . '</ol></nav>' . $cta . '</aside><div class="' . cls('sidenav', 'main') . '">' . $slots['main'] . '</div></div>';
+        // the page stays flat (header, aside, main, footer): the body's own grid puts the aside beside the main
+        $bodyClass = cls('sidenav', 'page') . ($ctx['nav_side'] === 'right' ? ' ' . cls('sidenav', 'page', 'right') : '') . ($inline ? ' ' . cls('sidenav', 'page', 'inline') : '');
+        $aside = '<aside class="' . cx('sidenav', ['sidenav', null, $ctx['sidebar_look'] ?? 'panel']) . '"><p class="' . cls('sidenav', 'title') . '">' . e($side['title'])
+            . '</p><nav aria-label="' . e($side['title']) . '"><ol>' . sx_side_menu_items($side) . '</ol></nav>' . $cta . '</aside>';
     }
     if (!empty($ctx['sample_notice']) && !empty($ctx['show_sample_notice'])) { // banner is opt-in ("sample_notice": true); the demo gate still applies
         // Sample (made-up) reviews or articles: a banner on every page, not removable by config (briefs 07, 09).
@@ -247,13 +253,35 @@ function sx_render_page(array $page, array $preset, array $ctx): string
     $canonicalTag = ($canonical ? '<link rel="canonical" href="' . e($canonical) . '">' : '') . sx_lang_head();
     $bodyAttr = $pid ? ' data-page="' . e($pid) . '"' : ''; // analytics: which page a data-cta click came from
     $bodyAttr .= ($ctx['rows'] ?? 'swipe') === 'stack' ? ' data-rows="stack"' : ''; // rows of cards stack instead of scrolling sideways
+    $bodyAttr .= $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : ''; // sidebar layout
     $skip = '<a class="' . cls('skip') . '" href="#main">' . e(t('skip_link')) . '</a>';
     $webPage = ['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $page['title'] ?? $ctx['site']['name'], 'inLanguage' => $lang] + ($canonical ? ['url' => $canonical] : []);
+    $base = !empty($ctx['site']['url']) ? rtrim($ctx['site']['url'], '/') : null;
+    $icon = sx_site_icon();
+    $home = $pid ? sx_abs_url('home') : $base;
+    $org = array_filter(['@type' => 'Organization', 'name' => $ctx['site']['name'], 'url' => $home, 'logo' => $base ? "$base/{$icon['file']}" : null]);
     $ld = array_merge([$webPage], SX::$jsonld);
-    if ($pid === 'home' && $canonical) {
+    if (($pid === 'home' || !$pid) && $canonical) {
         $ld[] = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $ctx['site']['name'], 'url' => $canonical, 'inLanguage' => $lang];
+        $ld[] = ['@context' => 'https://schema.org'] + $org;
+    }
+    if (($item = sx_page_item()) && !empty($ctx['criteria'])) { // a brand's review page: the site's editorial score as the review's rating
+        $ld[] = ['@context' => 'https://schema.org', '@type' => 'Review', 'name' => $page['title'] ?? sx_casino($item)['name'], 'inLanguage' => $lang,
+            'itemReviewed' => ['@type' => 'Organization', 'name' => sx_casino($item)['name']],
+            'reviewRating' => ['@type' => 'Rating', 'ratingValue' => round(sx_casino_score($item), 1), 'bestRating' => 10, 'worstRating' => 0],
+            'author' => $org, 'publisher' => $org] + ($canonical ? ['url' => $canonical] : []);
     }
     $jsonld = implode("\n", array_map(fn($o) => '<script type="application/ld+json">' . json_encode($o, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>', $ld));
+    // sharing previews (Open Graph, X/Twitter): og-image.png is the site's first screen, added when the site is downloaded
+    $isArticle = (bool)array_filter(SX::$jsonld, fn($o) => in_array($o['@type'] ?? '', ['Article', 'NewsArticle'], true));
+    $og = ['og:type' => $isArticle ? 'article' : 'website', 'og:site_name' => $ctx['site']['name'], 'og:title' => $page['title'] ?? $ctx['site']['name'],
+        'og:description' => $page['description'] ?? '', 'og:locale' => str_replace('-', '_', $lang), 'og:url' => $canonical, 'og:image' => $base ? "$base/og-image.png" : null];
+    $social = '';
+    foreach (array_filter($og, fn($v) => $v !== null && $v !== '') as $k => $v) {
+        $social .= '<meta property="' . $k . '" content="' . e($v) . '">';
+    }
+    $social .= '<meta name="twitter:card" content="' . ($base ? 'summary_large_image' : 'summary') . '">';
+    $iconTag = '<link rel="icon" href="' . e($icon['file']) . '"' . ($icon['type'] ? ' type="' . $icon['type'] . '"' : '') . '>';
     // App pages: iOS Smart App Banner when the brand has an App Store ID and the site offers iOS.
     $appId = $ctx['brand']['app']['app_store_id'] ?? null;
     if (isset(SX::$used['app-hero']) && $appId && in_array('ios', sx_app_platforms(), true)) {
@@ -276,6 +304,8 @@ function sx_render_page(array $page, array $preset, array $ctx): string
 <title>$title</title>
 <meta name="description" content="$desc">
 $canonicalTag
+$iconTag
+$social
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="$fonts">
@@ -288,6 +318,7 @@ $css
 $skip
 {$slots['top']}
 {$slots['header']}
+$aside
 <main id="main">
 {$slots['main']}
 </main>
@@ -298,4 +329,35 @@ $sprite
 </html>
 
 HTML;
+}
+
+/**
+ * The site's icon (favicon, and the Organization logo in the schema): a square uploaded logo as it is; else favicon.svg,
+ * the brand mark in the brand colour, or, for a wide uploaded logo (a wordmark), the name's first letter on the brand colour.
+ * Returns ['file' => path from the site root, 'type' => MIME type or null, 'svg' => favicon.svg's content or null].
+ */
+function sx_site_icon(): array
+{
+    $b = SX::$ctx['brand'];
+    if (!empty($b['logo_image']) && !sx_logo_wide($b)) {
+        return ['file' => $b['logo_image'], 'type' => null, 'svg' => null];
+    }
+    $color = $b['brand_color'] ?? '#333333';
+    if (empty($b['logo_image']) && !empty($b['logo'])) {
+        $svg = trim(file_get_contents(sx_brand_file(SX::$ctx['root'], $b['logo'])));
+        $svg = preg_replace('/\s+aria-hidden="true"/', '', $svg);
+        if (!str_contains($svg, 'xmlns=')) {
+            $svg = preg_replace('/<svg\b/', '<svg xmlns="http://www.w3.org/2000/svg"', $svg, 1);
+        }
+        $svg = preg_replace('/<svg\b/', '<svg style="color:' . e($color) . '"', $svg, 1);
+    } else {
+        $hex = ltrim($color, '#');
+        $hex = strlen($hex) === 3 ? preg_replace('/(.)/', '$1$1', $hex) : str_pad(substr($hex, 0, 6), 6, '0');
+        [$r, $g, $bl] = array_map(fn($x) => hexdec($x) / 255, str_split($hex, 2));
+        $ink = 0.2126 * $r + 0.7152 * $g + 0.0722 * $bl > 0.55 ? '#111111' : '#FFFFFF';
+        $letter = e(mb_strtoupper(mb_substr(trim($b['name'] ?? SX::$ctx['site']['name'] ?? '?'), 0, 1)));
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="' . e($color) . '"/>'
+            . '<text x="32" y="44" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="' . $ink . '">' . $letter . '</text></svg>';
+    }
+    return ['file' => 'favicon.svg', 'type' => 'image/svg+xml', 'svg' => $svg . "\n"];
 }

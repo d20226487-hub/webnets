@@ -102,6 +102,15 @@ function sx_allowed_variants(string $block, ?array $list): array
 function sx_choose_variant(string $id, string $block, ?array $list, ?string $pinned, ?string $salt = null): string
 {
     $allowed = sx_allowed_variants($block, $list);
+    if ($avoid = SX::$ctx['avoid_variants'] ?? []) { // layouts the generator's layout check found broken on this site: another one, if there is
+        $keep = array_values(array_filter($allowed, fn($v) => !in_array("$block:$v", $avoid, true)));
+        if ($keep) {
+            $allowed = $keep;
+            if ($pinned && in_array("$block:$pinned", $avoid, true)) {
+                $pinned = null;
+            }
+        }
+    }
     if ($pinned && $pinned !== 'auto') {
         $req = sx_block_meta($block)['block']['sx']['variant_requires'][$pinned] ?? null;
         if (!in_array($pinned, $allowed, true) && $req && empty(SX::$ctx['market']['verticals'][$req])

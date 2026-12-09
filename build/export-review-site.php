@@ -93,6 +93,9 @@ foreach ($combos as $c) {
     $cfg['file_prefix'] = $prefix($c);
     $pages = [];
     foreach (sx_build_site($cfg, $root) as $p) {
+        if (($p['file'] ?? '') === 'favicon.svg') { // the site's icon, at the site's root (language versions link it one folder up)
+            file_put_contents("$dir/favicon.svg", $p['html']);
+        }
         if (empty($p['asset'])) {
             $pages[substr($p['file'], strlen($cfg['file_prefix']))] = $p;
             foreach ($p['warnings'] as $w) {
@@ -245,6 +248,7 @@ foreach ($langPages as $code => $pages) {
         $html = str_replace('</body>', sx_review_nav_script() . sx_review_device_toggle($p['file'], $code) . sx_review_devspec($p, $pages, $code, $p['prefix'], $brief) . '</body>', $p['html']);
         // the site's images (img/) are shared by the language versions, one folder up
         $html = preg_replace_callback('/\b(src|srcset)="([^"]*)"/', fn($m) => $m[1] . '="' . preg_replace('#(^|,\s*)img/#', '$1../img/', $m[2]) . '"', $html);
+        $html = preg_replace_callback('/<link\b[^>]*\brel="icon"[^>]*>/', fn($m) => preg_replace('/\bhref="(?!https?:|\/)/', 'href="../', $m[0]), $html); // the site's icon too
         file_put_contents("$dir/$code/{$p['file']}", sx_strip_comments($langLinks($html, $p, $code)));
         echo "dist/review/{$base['id']}/$code/{$p['file']}\n";
     }

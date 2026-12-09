@@ -241,6 +241,7 @@ function sx_site_context(array $cfg, string $root): array
         'rank_scores' => is_array($cfg['rank_scores'] ?? null) ? $cfg['rank_scores'] : [], // generated rankings: each brand's criterion scores on this site // generated sites: how many user reviews and their shares by stars // where the language switcher goes and how it looks
         'licence' => is_array($cfg['licence'] ?? null) ? $cfg['licence'] : [], // the site's own licence wording (regulator, badge), over the market's
         'pins_over_angle' => !empty($cfg['pins_over_angle']), // a pinned layout outside the angle's list is kept (generated sites)
+        'avoid_variants' => is_array($cfg['avoid_variants'] ?? null) ? $cfg['avoid_variants'] : [], // "block:variant" the generator's layout check found broken here
         'rows' => ($cfg['rows'] ?? 'swipe') === 'stack' ? 'stack' : 'swipe',
         // affiliate disclosure of review, ranking and news sites: a strip at the top of every page, or in the footer
         'disclosure' => in_array($cfg['disclosure'] ?? 'top', ['top', 'footer', 'off'], true) ? ($cfg['disclosure'] ?? 'top') : 'top', // off: the site owner's call, with a warning // rows of cards: a swipe row, or stacked (wrapped) everywhere

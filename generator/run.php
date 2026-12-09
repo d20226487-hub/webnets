@@ -7,6 +7,9 @@
  *   2. visual: once every site is built, one round of first-screen screenshots (desktop and phone); then, site by site
  *      in build order, code and visual are checked again against the final versions of the sites before it, and a site
  *      under either threshold is re-planned, rebuilt and shot again, up to the attempts limit, before the next site.
+ *   3. layout: every site built is opened at phone, tablet and desktop width for what a visitor sees as broken (text out
+ *      of its card, cut buttons, covered text, fixed bars off the screen); a site with problems is rebuilt with other
+ *      layouts of the blocks at fault while that helps (generator/layout.php); what is left shows on its card.
  * Each site keeps its best attempt; one that still misses a threshold is flagged on the job page, not retried forever.
  * One job builds at a time: a worker that finds another one building queues its job (status "queued") and exits; each
  * worker starts the next queued job when it is done. Jobs left "running" by a worker that died become "stopped".
@@ -68,6 +71,7 @@ function run_checks(?array $code, ?array $visual, array $set, int $attempts, boo
 }
 
 $state = [];
+$checkOnly = []; // refreshed sites: the layout check reports, but does not re-plan them (a refresh keeps the design)
 $refresh = $db->query("SELECT * FROM sites WHERE job_id = $jobId AND status IN ('refresh', 'refreshing') ORDER BY type, n")->fetchAll();
 foreach (array_chunk($refresh, 6) as $batch) { // a batch at a time: pages, then their pictures; a site counts as done (built) once both are new
     $fresh = [];
@@ -83,6 +87,7 @@ foreach (array_chunk($refresh, 6) as $batch) { // a batch at a time: pages, then
         $db->prepare('UPDATE sites SET warnings = ?, error = NULL, pages = ?, fingerprint = ? WHERE id = ?')
             ->execute([json_encode($warnings, JSON_UNESCAPED_UNICODE), $pages, json_encode($fp), $s['id']]);
         $fresh[] = $s['id'];
+        $checkOnly[$s['id']] = ['site' => $s];
     }
     $prints = [];
     if ($fresh) {
@@ -204,6 +209,44 @@ if ($set['visual'] && $state) {
         }
     } catch (Throwable $e) {
         fwrite(STDERR, date('c') . ' visual check: ' . $e->getMessage() . "\n");
+    }
+}
+// 3. layout: each site's pages at phone, tablet and desktop width, for what a visitor sees as broken; a site with
+// problems is rebuilt with other layouts of the blocks at fault while that helps (generator/layout.php)
+$built = array_filter($state + $checkOnly, fn($st) => is_file("$GEN_ROOT/dist/generated/{$st['site']['id']}/index.html"));
+if ($built) {
+    require_once __DIR__ . '/layout.php';
+    $db->prepare('UPDATE jobs SET status = ? WHERE id = ?')->execute(['checking', $jobId]);
+    try {
+        $refit = [];
+        $results = gen_layout_run($built, array_keys($state), function (array $s, array $plan) use ($job, $brandIds) {
+            $err = null;
+            return run_attempt($s, $job['market'], $brandIds, $plan, $err);
+        }, function (string $id, array $plan, array $res) use ($db, &$refit) {
+            [$warnings, $pages, $fp] = $res;
+            $db->prepare('UPDATE sites SET plan = ?, warnings = ?, pages = ?, fingerprint = ? WHERE id = ?')
+                ->execute([json_encode($plan), json_encode($warnings, JSON_UNESCAPED_UNICODE), $pages, json_encode($fp), $id]);
+            $refit[$id] = true;
+        });
+        if ($refit) {
+            try { // the fixed sites' first-screen pictures (thumbnail and visual print)
+                foreach (gen_shoot(array_keys($refit)) as $id => $print) {
+                    $db->prepare('UPDATE sites SET visual = ? WHERE id = ?')->execute([$print, $id]);
+                }
+            } catch (Throwable $e) {
+                fwrite(STDERR, date('c') . ' layout pictures: ' . $e->getMessage() . "\n");
+            }
+        }
+        $read = $db->prepare('SELECT checks FROM sites WHERE id = ?');
+        $write = $db->prepare('UPDATE sites SET checks = ? WHERE id = ?');
+        foreach ($results as $id => $lr) {
+            $read->execute([$id]);
+            $c = json_decode((string)$read->fetchColumn(), true) ?: [];
+            $c['layout'] = $lr;
+            $write->execute([json_encode($c, JSON_UNESCAPED_UNICODE), $id]);
+        }
+    } catch (Throwable $e) { // no Chromium, or it failed: the sites stay as built, without a layout result
+        fwrite(STDERR, date('c') . ' layout check: ' . $e->getMessage() . "\n");
     }
 }
 $failed = (int)$db->query("SELECT COUNT(*) FROM sites WHERE job_id = $jobId AND status = 'failed'")->fetchColumn();

@@ -12,6 +12,7 @@ body {
   font-weight: var(--fw-body);
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word; /* a word wider than its column (big text on a phone) wraps instead of sticking out */
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -55,7 +56,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border: var(--bw) solid transparent; border-radius: var(--r-btn);
   font-family: var(--f-display); font-weight: var(--fw-heading); font-size: var(--fs-1);
   text-transform: var(--tt-heading); letter-spacing: var(--ls-heading); line-height: 1.1;
-  text-decoration: none; cursor: pointer; white-space: nowrap;
+  text-decoration: none; cursor: pointer;
+  white-space: normal; text-wrap: balance; text-align: center; max-width: 100%; /* one line where it fits; a narrow column (a card in a grid) wraps it instead of letting it out */
   transition: transform .15s ease, filter .15s ease, background-color .15s ease;
 }
 .sx-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
@@ -65,10 +67,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sx-btn--wrap { white-space: normal; text-wrap: balance; text-align: center; }
 .sx-btn--small { min-height: 40px; padding: var(--sp-2) var(--sp-4); font-size: var(--fs-0); }
 .sx-btn--block { width: 100%; }
-/* Phones: CTAs never push the page sideways. Full buttons wrap; small header buttons keep one line and clip. */
+/* Phones: CTAs never push the page sideways, and their words are never cut. Small buttons (header,
+   bottom bar) keep their width in a row, where the logo or name beside them gives way, and a long label (wider than
+   58vw) takes a second line. Full buttons wrap at every width (above). */
 @media (max-width: 640px) {
-  .sx-btn { white-space: normal; text-wrap: balance; text-align: center; max-width: 100%; }
-  .sx-btn--small { white-space: nowrap; max-width: 52vw; overflow: hidden; text-overflow: ellipsis; display: inline-block; line-height: 40px; padding-block: 0; }
+  .sx-btn--small { max-width: 58vw; flex-shrink: 0; line-height: 1.1; padding-block: var(--sp-1); }
 }
 .sx-btn .sx-icon { width: 1.1em; height: 1.1em; }
 
