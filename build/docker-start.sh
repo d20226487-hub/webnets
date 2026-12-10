@@ -12,6 +12,7 @@ if [ -n "$SX_GEN_DB" ] && [ ! -f "$SX_GEN_DB" ] && [ -f /src/data/generator.sqli
   echo "Generator database copied to $SX_GEN_DB"
 fi
 [ -f dist/index.html ] || python3 build/gallery.py --local
+sh /src/build/docker-watch.sh & # a `git pull` in the project folder reaches the app without a restart
 echo "Gallery ready: http://localhost:${SX_PORT:-8090}/  (settings: /settings)"
 # opcache for the built-in server: without it every request parses the whole library again (~0.4 s each);
 # timestamps stay validated, so code synced in by docker-sync.sh is picked up within a second

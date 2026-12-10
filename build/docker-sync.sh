@@ -1,5 +1,6 @@
 #!/bin/sh
 # Docker only: copy the project from the host mount (/src) into the container's own disk (/app).
+# Runs at container start and again after every pull (docker-watch.sh).
 # PHP reads thousands of small files per build, and that is ~20x slower over a Windows/macOS bind mount.
 # ai/, markets/, blueprints/ and dist/ stay on the host (symlinks), so settings and market edits and rebuilt pages land in your project folder.
 set -e
