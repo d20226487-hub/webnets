@@ -249,6 +249,7 @@ foreach ($langPages as $code => $pages) {
         // the site's images (img/) are shared by the language versions, one folder up
         $html = preg_replace_callback('/\b(src|srcset)="([^"]*)"/', fn($m) => $m[1] . '="' . preg_replace('#(^|,\s*)img/#', '$1../img/', $m[2]) . '"', $html);
         $html = preg_replace_callback('/<link\b[^>]*\brel="icon"[^>]*>/', fn($m) => preg_replace('/\bhref="(?!https?:|\/)/', 'href="../', $m[0]), $html); // the site's icon too
+        $html = preg_replace(['#("logo":"[^"]*?)/' . preg_quote($code, '#') . '/#', '#("(?:image|logo)":")(?=img/)#'], ['$1/', '$1../'], $html); // schema: the icon at the site's root, images one folder up
         file_put_contents("$dir/$code/{$p['file']}", sx_strip_comments($langLinks($html, $p, $code)));
         echo "dist/review/{$base['id']}/$code/{$p['file']}\n";
     }

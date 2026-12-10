@@ -7,6 +7,8 @@
  * Domain: the pages are built for a placeholder address (https://<site id>.example). With the site's domain (saved on
  * the site, sites.domain) the canonical links, language alternates and schema URLs point to it; without one, canonical
  * and alternate links are left out and schema URLs are written from the site's root ("/page.html").
+ * With a domain, file addresses are absolute too (https://<domain>/img/…, /favicon.svg, /fonts/…, the schema's images),
+ * so the pages work from any address and copies of them still load their pictures; links between pages stay relative.
  * Fonts: the Google Fonts stylesheet and its .woff2 files go into fonts/ (kept in data/fonts/ for the next download),
  * so the site makes no request to Google. When Google cannot be reached the page keeps its Google Fonts link.
  */
@@ -75,7 +77,7 @@ function gen_export_font_pack(string $url): ?array
  * One page made ready for its host. $depth: folders below the site root (language versions: 1), for relative paths.
  * $fonts: Google Fonts URL => local stylesheet path from the site root (filled as fonts are packed).
  */
-function gen_export_page(string $html, string $siteId, string $domain, int $depth, array &$fonts, array &$files, bool $ogImage = true): string
+function gen_export_page(string $html, string $siteId, string $domain, int $depth, array &$fonts, array &$files, bool $ogImage = true, string $dir = ''): string
 {
     // the generator's review tools: everything from the review script to the end of the body
     $cut = strpos($html, '<script>(function(){if(location.hash)return;var top=');
@@ -105,7 +107,7 @@ function gen_export_page(string $html, string $siteId, string $domain, int $dept
     }
 
     // fonts: the Google Fonts stylesheet becomes fonts/<name>.css with its files next to it
-    $up = str_repeat('../', $depth);
+    $up = $domain !== '' ? "https://$domain/" : str_repeat('../', $depth);
     $html = preg_replace_callback('/<link\b[^>]*\bhref="(https:\/\/fonts\.googleapis\.com\/css2?\?[^"]+)"[^>]*>/', function ($m) use (&$fonts, &$files, $up) {
         $url = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5);
         if (!array_key_exists($url, $fonts)) {
@@ -129,7 +131,40 @@ function gen_export_page(string $html, string $siteId, string $domain, int $dept
     if (array_filter($fonts)) { // packed: the page no longer talks to Google, so no early connections to it
         $html = preg_replace('/<link\b[^>]*\bhref="https:\/\/fonts\.(?:googleapis|gstatic)\.com"[^>]*>\s*/', '', $html);
     }
-    return $html;
+    return $domain !== '' ? gen_export_absolute($html, "https://$domain", $dir) : $html;
+}
+
+/** A site file's address on its domain: "img/a.webp" from the page folder "en" => "https://host/img/a.webp"; null for pages and other addresses. */
+function gen_export_file_url(string $u, string $base, string $dir): ?string
+{
+    if ($u === '' || preg_match('~^(?:[a-z][a-z0-9+.-]*:|//|#|/)~i', $u) || !preg_match('~^[^?#]+\.(?:webp|avif|png|jpe?g|gif|svg|ico|css|js|woff2?|mp4|webm|json|webmanifest|xml|txt)(?:[?#]|$)~i', $u)) {
+        return null;
+    }
+    $parts = $dir === '' ? [] : explode('/', $dir);
+    foreach (explode('/', $u) as $seg) {
+        if ($seg === '..') {
+            array_pop($parts);
+        } elseif ($seg !== '.' && $seg !== '') {
+            $parts[] = $seg;
+        }
+    }
+    return "$base/" . implode('/', $parts);
+}
+
+/** Every file address in a page made absolute: src, href (not pages), srcset, poster, inline url() and the schema's "image"/"logo". */
+function gen_export_absolute(string $html, string $base, string $dir): string
+{
+    $one = fn($u) => gen_export_file_url($u, $base, $dir) ?? $u;
+    $html = preg_replace_callback('/(\s(?:src|href|poster|data-src)=")([^"]*)(")/', fn($m) => $m[1] . $one($m[2]) . $m[3], $html);
+    $html = preg_replace_callback('/(\s(?:srcset|imagesrcset|data-srcset)=")([^"]*)(")/', fn($m) => $m[1]
+        . implode(', ', array_map(function ($c) use ($one) {
+            $c = trim($c);
+            $sp = strcspn($c, " \t");
+            return $one(substr($c, 0, $sp)) . substr($c, $sp);
+        }, explode(',', $m[2]))) . $m[3], $html);
+    $html = preg_replace_callback('/url\(([\'"]?)([^)\'"]+)\1\)/', fn($m) => 'url(' . $m[1] . $one($m[2]) . $m[1] . ')', $html);
+    return preg_replace_callback('/("(?:image|logo|contentUrl|thumbnailUrl)":")([^"]*)(")/', fn($m) => $m[1]
+        . (str_contains($m[2], '\/') ? str_replace('/', '\/', $one(str_replace('\/', '/', $m[2]))) : $one($m[2])) . $m[3], $html);
 }
 
 /** A site's files for its zip: [path inside the site => bytes]. */
@@ -158,7 +193,7 @@ function gen_export_files(string $siteId, string $domain): array
     foreach ($list as $rel) {
         $bytes = (string)file_get_contents("$root/$rel");
         if (str_ends_with($rel, '.html')) {
-            $bytes = gen_export_page($bytes, $siteId, $domain, substr_count($rel, '/'), $fonts, $files, $ogImage);
+            $bytes = gen_export_page($bytes, $siteId, $domain, substr_count($rel, '/'), $fonts, $files, $ogImage, str_contains($rel, '/') ? dirname($rel) : '');
             if (preg_match('/<link\b[^>]*\brel="canonical"[^>]*>/', $bytes, $m) && preg_match('/\bhref="([^"]+)"/', $m[0], $h)) {
                 $urls[] = html_entity_decode($h[1], ENT_QUOTES | ENT_HTML5);
             }
