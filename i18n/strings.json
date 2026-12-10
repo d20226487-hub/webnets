@@ -90,6 +90,30 @@
     "kk": "Осы бетте",
     "pt": "Nesta página"
   },
+  "main.more": {
+    "en": "Read the full text",
+    "ru": "Читать полностью",
+    "kk": "Толық оқу",
+    "pt": "Ler o texto completo"
+  },
+  "main.more_card": {
+    "en": "Read more",
+    "ru": "Читать дальше",
+    "kk": "Әрі қарай оқу",
+    "pt": "Ler mais"
+  },
+  "main.less": {
+    "en": "Show less",
+    "ru": "Свернуть",
+    "kk": "Жию",
+    "pt": "Mostrar menos"
+  },
+  "main.digest": {
+    "en": "In brief",
+    "ru": "Коротко о главном",
+    "kk": "Қысқаша",
+    "pt": "Em resumo"
+  },
   "pages.title": {
     "en": "Everything about {brand}",
     "ru": "{brand}: все разделы",
@@ -2477,5 +2501,11 @@
     "ru": "Язык",
     "kk": "Тіл",
     "pt": "Idioma"
+  },
+  "casinos.kf.payouts_range": {
+    "en": "Withdrawals in {t}",
+    "ru": "Вывод за {t}",
+    "kk": "Шығару: {t}",
+    "pt": "Saques em {t}"
   }
 }

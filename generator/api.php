@@ -160,6 +160,78 @@ try {
         gen_send_site_zip($db, $seg[1]);
     } elseif ($seg[0] === 'jobs' && ($seg[2] ?? '') === 'download' && $method === 'GET') { // a job's sites as one zip (?sites=a,b; all built ones by default)
         gen_send_job_zip($db, (int)$seg[1], array_values(array_filter(explode(',', (string)($_GET['sites'] ?? '')))));
+    } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'text' && in_array($method, ['GET', 'PUT'], true)) { // each page's main text (block main-text), per language
+        $q = $db->prepare("SELECT s.id, s.job_id, s.status, s.main_text, j.name, j.status AS jstatus, j.spec FROM sites s JOIN jobs j ON j.id = s.job_id WHERE s.id = ?");
+        $q->execute([$seg[1]]);
+        $row = $q->fetch() ?: throw new RuntimeException('No such site.');
+        $text = gen_mt_parse($row['main_text']);
+        $langs = array_keys(gen_job_langs(json_decode((string)$row['spec'], true) ?: [])); // the main one first; none on one-language jobs
+        if ($method === 'GET') {
+            $out = [];
+            foreach ($text as $l => $pages) {
+                $out[$l === '' ? ($langs[0] ?? '') : $l] = (object)$pages;
+            }
+            gen_json(['site' => $row['id'], 'job' => ['id' => (int)$row['job_id'], 'name' => $row['name']], 'langs' => $langs, 'pages' => gen_site_page_list($row['id']), 'text' => (object)$out]);
+            return;
+        }
+        if ($row['status'] !== 'built' || in_array($row['jstatus'], ['planned', 'queued', 'running', 'checking'], true)) {
+            gen_json(['error' => 'The job is still building. Edit the text when it is done.'], 409);
+            return;
+        }
+        $b = gen_body();
+        $page = (string)($b['page'] ?? '');
+        $html = (string)($b['html'] ?? '');
+        $lang = (string)($b['lang'] ?? '');
+        if ($lang !== '' && !in_array($lang, $langs, true)) {
+            gen_json(['error' => 'This site has no such language.'], 400);
+            return;
+        }
+        $key = $lang === '' || $lang === ($langs[0] ?? '') ? '' : $lang; // the main language's texts are stored at the top
+        if (!in_array($page, array_column(gen_site_page_list($row['id']), 'id'), true)) {
+            gen_json(['error' => 'No such page on this site.'], 400);
+            return;
+        }
+        if (strlen($html) > 300000) {
+            gen_json(['error' => 'The text is too long (300 KB at most).'], 400);
+            return;
+        }
+        $problems = trim($html) === '' ? [] : gen_mt_fetch_images($html); // its pictures, downloaded to be kept with the site
+        if (trim($html) === '') {
+            unset($text[$key][$page]);
+        } else {
+            $text[$key][$page] = $html;
+        }
+        gen_db_write($db->prepare('UPDATE sites SET main_text = ? WHERE id = ?'), [gen_mt_store($text), $row['id']]);
+        gen_refresh_job((int)$row['job_id'], [$row['id']]); // pages written again, design kept
+        gen_json(['ok' => true, 'images' => $problems]);
+    } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'texts' && in_array($method, ['GET', 'PUT'], true)) { // every text of the site, edited by hand (generator/texts.php)
+        $q = $db->prepare('SELECT s.*, j.name AS jname, j.status AS jstatus, j.market AS jmarket, j.spec AS jspec FROM sites s JOIN jobs j ON j.id = s.job_id WHERE s.id = ?');
+        $q->execute([$seg[1]]);
+        $row = $q->fetch(PDO::FETCH_ASSOC) ?: throw new RuntimeException('No such site.');
+        if ($row['status'] !== 'built') {
+            gen_json(['error' => 'The site is not built yet.'], 409);
+            return;
+        }
+        $spec = json_decode((string)$row['jspec'], true) ?: [];
+        $site = array_diff_key($row, array_flip(['jname', 'jstatus', 'jmarket', 'jspec']));
+        $cfg = gen_site_full_config($site + ['_no_text_edits' => true], $row['jmarket'], $spec['brand_ids'] ?? []); // the generator's text, without the user's
+        if ($method === 'GET') {
+            gen_json(['site' => $row['id'], 'job' => ['id' => (int)$row['job_id'], 'name' => $row['jname']], 'langs' => array_keys(gen_job_langs($spec)),
+                'fields' => gen_txt_fields($site, $cfg, gen_txt_edits($row['text_edits']))]);
+            return;
+        }
+        if (in_array($row['jstatus'], ['planned', 'queued', 'running', 'checking'], true)) {
+            gen_json(['error' => 'The job is still building. Edit the texts when it is done.'], 409);
+            return;
+        }
+        [$edits, $err] = gen_txt_save($site, $cfg, (array)(gen_body()['fields'] ?? []));
+        if ($err) {
+            gen_json(['error' => $err], 400);
+            return;
+        }
+        gen_db_write($db->prepare('UPDATE sites SET text_edits = ? WHERE id = ?'), [$edits ? json_encode($edits, JSON_UNESCAPED_UNICODE) : null, $row['id']]);
+        gen_refresh_job((int)$row['job_id'], [$row['id']]); // pages written again, design kept
+        gen_json(['ok' => true, 'edited' => count($edits)]);
     } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'domain' && $method === 'PUT') { // the site's own address (downloads write it into canonical links and schema)
         $b = gen_body();
         $d = gen_domain_clean($b['domain'] ?? '');
@@ -353,6 +425,26 @@ try {
         $db->prepare('UPDATE sites SET plan = ?, content = NULL WHERE id = ?')->execute([json_encode($plan, JSON_UNESCAPED_UNICODE), $seg[1]]);
         gen_refresh_job((int)$row['job_id'], [$seg[1]]);
         gen_json(['ok' => true]);
+    } elseif ($path === 'prompts' && $method === 'GET') { // the prompts that write texts (generator/prompts.php), for Settings → Prompts
+        $edited = gen_prompt_overrides();
+        $out = [];
+        foreach (GEN_PROMPTS as $id => $p) {
+            $out[] = ['id' => $id, 'group' => $p['group'], 'title' => $p['title'], 'about' => $p['about'], 'vars' => (object)$p['vars'], 'required' => $p['required'] ?? [],
+                'answer' => $p['answer'], 'tail_about' => $p['tail_about'] ?? '', 'default' => $p['default'], 'text' => $edited[$id] ?? $p['default'], 'edited' => isset($edited[$id])];
+        }
+        gen_json(['prompts' => $out]);
+    } elseif ($seg[0] === 'prompts' && isset($seg[1]) && in_array($method, ['PUT', 'DELETE'], true)) {
+        if (!isset(GEN_PROMPTS[$seg[1]])) {
+            gen_json(['error' => 'No such prompt.'], 404);
+            return;
+        }
+        $text = $method === 'DELETE' ? null : (string)(gen_body()['text'] ?? '');
+        if ($text !== null && ($err = gen_prompt_check($seg[1], $text))) {
+            gen_json(['error' => $err], 400);
+            return;
+        }
+        gen_prompt_save($seg[1], $text);
+        gen_json(['ok' => true]);
     } elseif ($path === 'settings' && $method === 'GET') {
         gen_json(['settings' => gen_settings(), 'defaults' => GEN_SETTINGS]);
     } elseif ($path === 'settings' && $method === 'PUT') {
@@ -487,6 +579,7 @@ try {
             gen_json(['error' => $err ?: 'No project.'], 422);
             return;
         }
+        $spec['links'] = 'keitaro'; // referral links as #keitaro (jobs made before keep the brand's own address)
         $db->prepare('INSERT INTO jobs (project_id, name, market, spec, status, created) VALUES (?, ?, ?, ?, ?, ?)')
             ->execute([(int)$b['project_id'], $name, $spec['market'], json_encode($spec, JSON_UNESCAPED_UNICODE), 'planned', gen_now()]);
         $jobId = (int)$db->lastInsertId();
@@ -510,6 +603,11 @@ try {
         if ($err) {
             gen_json(['error' => $err], 422);
             return;
+        }
+        $old = $db->prepare('SELECT spec FROM jobs WHERE id = ?');
+        $old->execute([$jobId]);
+        if (($old = json_decode((string)$old->fetchColumn(), true)['links'] ?? null) !== null) { // the job's referral link format stays
+            $spec['links'] = $old;
         }
         $db->prepare('UPDATE jobs SET name = ?, market = ?, spec = ?, status = ? WHERE id = ?')
             ->execute([$name, $spec['market'], json_encode($spec, JSON_UNESCAPED_UNICODE), 'planned', $jobId]);
@@ -615,6 +713,19 @@ try {
         $db->prepare("UPDATE jobs SET status = 'planned' WHERE id = ?")->execute([(int)$seg[1]]);
         gen_spawn((int)$seg[1]);
         gen_json(['ok' => true]);
+    } elseif ($seg[0] === 'jobs' && ($seg[2] ?? '') === 'csv' && $method === 'GET') { // the CSV template: every page of the job's built sites
+        $csv = gen_pcsv_template((int)$seg[1]);
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="job-' . (int)$seg[1] . '-pages.csv"');
+        echo $csv;
+    } elseif ($seg[0] === 'jobs' && ($seg[2] ?? '') === 'csv' && $method === 'POST') { // pages' SEO title, description, H1 and main text from a CSV (generator/pagecsv.php)
+        $text = (string)(gen_body()['csv'] ?? '');
+        if (strlen($text) > 20000000) {
+            gen_json(['error' => 'The file is too large (20 MB at most).'], 400);
+            return;
+        }
+        $r = gen_pcsv_apply((int)$seg[1], $text);
+        gen_json($r, isset($r['errors']) ? 422 : 200);
     } elseif ($seg[0] === 'jobs' && ($seg[2] ?? '') === 'refresh' && $method === 'POST') { // quick refresh of every built site
         gen_json(['ok' => true, 'sites' => gen_refresh_job((int)$seg[1])]);
     } elseif ($seg[0] === 'jobs' && ($seg[2] ?? '') === 'rebuild' && $method === 'POST') { // same plans, current engine
@@ -691,6 +802,7 @@ function gen_job_input(array $b): array
         'copy' => ($b['copy'] ?? 'demo') === 'placeholder' ? 'placeholder' : 'demo',
         'rows' => in_array($b['rows'] ?? '', ['swipe', 'stack', 'both'], true) ? $b['rows'] : 'both',
         'disclosure' => in_array($b['disclosure'] ?? 'off', ['top', 'footer', 'off'], true) ? $b['disclosure'] : 'off',
+        'h1' => ($b['h1'] ?? 'top') === 'text' ? 'text' : 'top', // the page's H1: the top block's, or the main text's
         'sample_brands' => max(0, min(count(GEN_SAMPLE_NAMES), (int)($b['sample_brands'] ?? 7)))];
     require_once __DIR__ . '/samplereviews.php';
     [$spec['reviews'], $revErr] = gen_sreviews_input($b['reviews'] ?? null);

@@ -16,7 +16,7 @@ body {
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
-h1, h2, h3, h4 {
+h1, h2, h3, h4, .sx-h1 {
   margin: 0;
   font-family: var(--f-display);
   font-weight: var(--fw-heading);
@@ -102,7 +102,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border: 2px solid currentColor; font-weight: 700; font-size: var(--fs-0); line-height: 1;
 }
 /* display text: a long word wraps (with a hyphen where the browser knows the language) instead of leaving its box */
-h1, h2, h3, .sx-offerhero__value, .sx-offerhero__big, .sx-hero__value, .sx-opener__big { overflow-wrap: break-word; hyphens: auto; }
+.sx-h1 { font-size: 2em; } /* the top block's H1 shown as a paragraph (the page's H1 is in the main text) */
+h1, h2, h3, .sx-h1, .sx-offerhero__value, .sx-offerhero__big, .sx-hero__value, .sx-opener__big { overflow-wrap: break-word; hyphens: auto; }
 /* swipe rows: cards in one row you scroll sideways. The row runs to the screen edges on phones, the next card peeks
    in, cards snap to the start, and a thin accent track under the row shows it scrolls. [data-rows=stack] turns them off. */
 .sx-swipe { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth;

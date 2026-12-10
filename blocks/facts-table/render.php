@@ -11,7 +11,7 @@ if (is_file($catFile)) {
     }
 }
 $wdm = sx_brand_withdrawals($f);
-$wd = implode(" · ", array_map(fn($m, $min) => sx_payment_name($m) . ' ' . t('casinos.minutes', ['m' => $min >= 1440 ? round($min / 1440) . 'd' : $min]), array_keys($wdm), $wdm));
+$wd = $wdm ? implode(" · ", array_map(fn($m, $min) => sx_payment_name($m) . ' ' . t('casinos.minutes', ['m' => $min >= 1440 ? round($min / 1440) . 'd' : $min]), array_keys($wdm), $wdm)) : sx_payout_range($f);
 $support = trim(t('casinos.chat', ['h' => $f['support']['chat']]) . ($f['support']['email'] ? ' · e-mail' : '') . ($f['support']['phone'] ? ' · ' . t('casinos.phone') : ''));
 $rows = [
     ['casinos.f.licence', t('casinos.kf.licence', ['no' => $b['license_no']])],
@@ -43,7 +43,7 @@ $rows[] = ['casinos.f.checked', sx_date($f['checked_at'])];
   <div class="<?= cx('container', ['ftable', 'inner']) ?>">
     <h2 class="<?= cls('ftable', 'title') ?>"><?= e($props['title'] ?: t('casinos.facts')) ?></h2>
     <table class="<?= cls('ftable', 'table') ?>"><tbody>
-      <?php foreach ($rows as [$k, $v]): ?><tr><th scope="row"><?= e(isset(SX::$ctx['strings'][$k]) ? t($k) : $k) ?></th><td><?= e($v) ?></td></tr><?php endforeach; ?>
+      <?php foreach (array_filter($rows, fn($r) => $r[1] !== '') as [$k, $v]): ?><tr><th scope="row"><?= e(isset(SX::$ctx['strings'][$k]) ? t($k) : $k) ?></th><td><?= e($v) ?></td></tr><?php endforeach; ?>
     </tbody></table>
   </div>
 </section>

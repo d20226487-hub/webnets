@@ -32,15 +32,8 @@ function gen_colors_detect(int $projectId, string $dataUrl, string $lang = 'ru')
         throw new InvalidArgumentException('Upload a screenshot of the site, at least 200 × 150 px.');
     }
     $words = $lang === 'en' ? 'English' : 'Russian';
-    $prompt = "This is a screenshot of a brand's website. Pick the three brand colours a designer would use to theme new sites for this brand:\n"
-        . "- primary: the main brand or action colour (buttons, links, highlights);\n"
-        . "- secondary: a second highlight colour that the site uses next to the primary one;\n"
-        . "- accent: the background colour behind the top (hero) section, often the site's dark or light main background.\n"
-        . "Take colours that are really on the screenshot, as exact as you can read them. Do not pick pure white or black for primary or secondary unless the brand truly uses them. "
-        . "If the site shows no clear second colour, pick the most visible other colour that suits the brand.\n"
-        . "For each colour, say in one short sentence in $words where it appears on the screenshot.\n\n"
-        . 'Answer with JSON only: {"primary": {"hex": "#RRGGBB", "why": "..."}, "secondary": {"hex": "#RRGGBB", "why": "..."}, "accent": {"hex": "#RRGGBB", "why": "..."}}';
-    $r = gen_vertex_many(['one' => ['prompt' => $prompt, 'system' => 'You are a careful brand designer. You read colours from images exactly and answer with JSON only.',
+    $prompt = gen_prompt('colors.prompt', ['language' => $words]); // the wording: Settings → Prompts (generator/prompts.php)
+    $r = gen_vertex_many(['one' => ['prompt' => $prompt, 'system' => gen_prompt('colors.system'),
         'json' => true, 'max' => 2048, 'image' => ['mime' => $size['mime'], 'data' => base64_encode($bytes)],
         'meta' => ['project' => $projectId ?: null, 'kind' => 'colors']]])['one'];
     if ($r instanceof Throwable) {

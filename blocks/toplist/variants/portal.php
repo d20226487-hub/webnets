@@ -18,7 +18,7 @@ $next = array_slice($entries, 1, 2);
             <p class="<?= $c('badge') ?>"><?= $isF ? $flabel($id) : '<span>#' . ($rankOf[$id] + 1) . '</span> ' . e(t('casinos.ranked_by', ['c' => $crit ? t("casinos.crit.$crit") : t('casinos.overall')])) ?></p>
             <div class="<?= $c('lhead') ?>"><?= sx_brand_mark($id, $c('mark')) ?><p class="<?= $c('lname') ?>"><?= e($x['b']['name']) ?></p><p class="<?= $c('lscore') ?>"><strong class="<?= cls('num') ?>"><?= e($x['score']) ?></strong><small>/10</small></p></div>
             <p class="<?= $c('lsum') ?>"><?= e($x['b']['r']['summary'] ?? $x['fact']) ?></p>
-            <p class="<?= $c('fact') ?>"><?= sx_icon('bolt') ?><?= e($x['value'] ?: $x['fact']) ?></p>
+            <?php if (($fv = $x['value'] ?: $x['fact']) !== ''): ?><p class="<?= $c('fact') ?>"><?= sx_icon('bolt') ?><?= e($fv) ?></p><?php endif; ?>
             <div class="<?= $c('actions') ?>"><?= $cta($id, $isF) ?><?php if ($x['review']): ?><a class="<?= $c('review') ?>" href="<?= sx_url($x['review']) ?>"><?= e(t('casinos.read')) ?></a><?php endif; ?></div>
           </article>
         <?php endif; ?>
@@ -28,7 +28,7 @@ $next = array_slice($entries, 1, 2);
               <article class="<?= $c('tile2') ?>" style="--brand: <?= e($x['b']['brand_color']) ?>">
                 <p class="<?= $c('flabel') ?>"><?= $isF ? $flabel($id) : '#' . ($rankOf[$id] + 1) ?></p>
                 <div class="<?= $c('lhead') ?>"><?= sx_brand_mark($id, $c('mark')) ?><p class="<?= $c('name') ?>"><?= e($x['b']['name']) ?></p><p class="<?= $c('score') ?>"><strong class="<?= cls('num') ?>"><?= e($x['score']) ?></strong><small>/10</small></p></div>
-                <p class="<?= $c('fact') ?>"><?= sx_icon('bolt') ?><?= e($x['fact']) ?></p>
+                <?php if ($x['fact'] !== ''): ?><p class="<?= $c('fact') ?>"><?= sx_icon('bolt') ?><?= e($x['fact']) ?></p><?php endif; ?>
                 <?= $cta($id, $isF) ?>
               </article>
             <?php endforeach; ?>

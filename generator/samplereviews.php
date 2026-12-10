@@ -116,31 +116,17 @@ function gen_sreviews_write(PDO $db, int $jobId, string $projectPart): void
             continue;
         }
         $country = is_array($m['name'] ?? null) ? ($m['name']['en'] ?? reset($m['name'])) : ($m['name'] ?? strtoupper($m['id']));
-        $P = [];
-        $P[] = 'Write ' . $set['max'] . " sample player reviews of the online gambling brand $name for a demo of a review website in $country, in " . sx_brief_lang($lang) . " ($lang).";
-        $P[] = 'They are clearly labelled sample content on the demo, standing in for real reviews later; write them as varied, believable players would.';
-        $P[] = '';
-        $P[] = '- Exactly this many reviews per rating: ' . implode(', ', array_map(fn($s, $n) => "$n at $s stars", array_keys($counts), $counts)) . '. Low ratings name real weak points the figures and project information show (for example no phone line, a verification step, a minimum withdrawal) or ordinary frustrations (a slow evening, a lost bonus wager), never invented scandals.';
-        $P[] = '- Each review: a first name and the initial of the last name usual in ' . $country . ', a city in ' . $country . ', a short title (up to 60 characters) and a text of 1–4 sentences (up to 400 characters), in the voice of different players.';
-        $P[] = '- topics: 1–2 of payouts, verification, support, app, odds, deposits, matching what the review is about.';
-        $P[] = '- About ' . max(1, (int)round($set['max'] * .4)) . ' reviews get a short, polite reply from the brand (up to 250 characters): thanks, an explanation, an offer to help through support; no promises or bonuses.';
-        $P[] = '- days_ago: when it was written, 1 to 120 days ago, spread out.';
-        $P[] = "- Write the brand exactly as $name. Use a figure only when it is in the figures or the project information below, exactly as given; otherwise write without a figure. No promises of winnings, no guaranteed claims, nothing about other operators.";
-        $P[] = '';
-        $P[] = "## $name figures";
-        $P[] = $flines ?: '- none given';
-        $P[] = '';
-        $P[] = sx_ai_market_facts($m, $lang, []);
-        $P[] = '';
-        $P[] = $projectPart !== '' ? $projectPart : "## Project information\n\nNone given.";
-        $P[] = '';
-        $P[] = 'Answer with JSON only: [{"name": "…", "city": "…", "rating": 1-5, "topics": ["…"], "title": "…", "text": "…", "reply": "…" or null, "days_ago": n}, …]';
+        $prompt = gen_prompt('reviews.prompt', [ // the wording: Settings → Prompts (generator/prompts.php)
+            'count' => $set['max'], 'brand' => $name, 'country' => $country, 'language' => sx_brief_lang($lang), 'lang' => $lang,
+            'ratings' => implode(', ', array_map(fn($s, $n) => "$n at $s stars", array_keys($counts), $counts)), 'replies' => max(1, (int)round($set['max'] * .4)),
+            'figures' => $flines, 'market_rules' => sx_ai_market_facts($m, $lang, []), 'project' => $projectPart,
+        ]);
         $allowed = gen_content_numbers($flines . "\n" . $projectPart);
         foreach ([24, 7, 365, (int)date('Y')] as $n) {
             $allowed['any'][(string)$n] = true;
         }
         try {
-            $r = gen_vertex_generate(implode("\n", $P), 'You write believable sample player reviews for a clearly labelled demo, from the data given. You never invent facts or figures.', true,
+            $r = gen_vertex_generate($prompt, gen_prompt('reviews.system'), true,
                 gen_vertex_max('tok_reviews'), null, ['project' => (int)$job['project_id'] ?: null, 'job' => $jobId, 'kind' => 'text', 'limit' => 'tok_reviews']);
             $json = trim($r['text']);
             if (preg_match('/```(?:json)?\s*(.*?)```/s', $json, $mm)) {

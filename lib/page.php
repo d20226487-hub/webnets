@@ -169,7 +169,7 @@ function sx_side_menu_items(array $side, string $pos = 'sidenav'): string
 {
     $out = '';
     foreach ($side['items'] as $it) {
-        $ext = $it['cta'] && preg_match('#^https?://#', $it['url']) === 1 ? ' rel="nofollow sponsored noopener" target="_blank"' : '';
+        $ext = $it['cta'] && sx_is_out_link((string)$it['url']) ? ' rel="nofollow sponsored noopener" target="_blank"' : '';
         $out .= '<li><a href="' . sx_url($it['url']) . '"' . ($it['current'] ? ' aria-current="page"' : '') . ($it['cta'] ? ' data-cta="' . e($pos) . '"' : '') . $ext . '><span>' . e($it['label']) . '</span>' . sx_icon('chevron') . '</a></li>';
     }
     return $out;
@@ -194,7 +194,14 @@ function sx_render_page(array $page, array $preset, array $ctx): string
             $roles[] = 'compliance'; // the footer always embeds the compliance panel
         }
         $slot = ['top' => 'top', 'header' => 'header', 'footer' => 'footer', 'age-gate' => 'overlay', 'sticky' => 'overlay'][$role] ?? 'main';
+        $devAt = count(SX::$dev);
         $html = sx_block($b['block'], $props);
+        if (isset($b['sec'], SX::$dev[$devAt]) && !empty(SX::$ctx['devspec'])) { // which content section the block shows (generated sites' text pencils)
+            SX::$dev[$devAt]['s'] = $b['sec'];
+            if ($b['block'] === 'header') {
+                $headerDev = $devAt;
+            }
+        }
         $blockBytes[] = ['block' => $b['block'], 'variant' => $props['variant'] ?? '', 'bytes' => strlen($html)];
         $slots[$slot] .= $html;
     }
@@ -213,7 +220,10 @@ function sx_render_page(array $page, array $preset, array $ctx): string
 
     $aside = '';
     $bodyClass = '';
-    if ($side = sx_side_menu()) { // sidebar layout: a sticky list beside the content (left, or right with nav_side); on phones the header's menu holds it
+    SX::$devTop = $headerDev ?? null; // the sidebar's labels go with the header's text pencil
+    $side = sx_side_menu();
+    SX::$devTop = null;
+    if ($side) { // sidebar layout: a sticky list beside the content (left, or right with nav_side); on phones the header's menu holds it
         SX::$used['_sidenav'] = 1;
         $cta = $side['cta'] ? sx_cta('sidenav', cx('btn', ['btn', null, 'primary'], ['sidenav', 'cta'])) : '';
         $inline = !empty($ctx['menu']['skip']) && !sx_pages(); // no phone menu: the sidebar shows under the content on phones
@@ -226,6 +236,33 @@ function sx_render_page(array $page, array $preset, array $ctx): string
         // Sample (made-up) reviews or articles: a banner on every page, not removable by config (briefs 07, 09).
         SX::$used['_sample'] = 1;
         $slots['top'] = '<p class="' . cls('sample') . '" role="note">' . sx_icon('info') . e(t($ctx['sample_notice'])) . '</p>' . $slots['top'];
+    }
+    if (!empty($page['h1']) && ($ctx['h1_from'] ?? 'top') === 'top') { // the H1 set for this page (the job's CSV): the top block's heading says it
+        foreach (['top', 'header', 'main'] as $k) {
+            $n = 0;
+            $slots[$k] = preg_replace_callback('#(<h1\b[^>]*>)(.*?)(</h1>)#s', fn($m) => $m[1] . e($page['h1']) . $m[3], $slots[$k], 1, $n);
+            if ($n) {
+                break;
+            }
+        }
+    }
+    if (($ctx['h1_from'] ?? 'top') === 'text') { // the page's H1 comes from the main text: every other H1 (the top block's) becomes a paragraph that looks the same
+        $own = cls('mtext', 'title');
+        $hasText = false;
+        foreach ($slots as $h) {
+            $hasText = $hasText || preg_match('#<h1 class="' . preg_quote($own, '#') . '"#', $h);
+        }
+        if ($hasText) { // a page without the main text's H1 keeps the top block's
+            foreach ($slots as $k => $h) {
+                $slots[$k] = preg_replace_callback('#<h1\b([^>]*)>(.*?)</h1>#s', function ($m) use ($own) {
+                    if (str_contains($m[1], 'class="' . $own . '"')) {
+                        return $m[0];
+                    }
+                    $attrs = preg_match('#\bclass="#', $m[1]) ? preg_replace('#\bclass="#', 'class="' . cls('h1') . ' ', $m[1], 1) : $m[1] . ' class="' . cls('h1') . '"';
+                    return '<p' . $attrs . '>' . $m[2] . '</p>';
+                }, $h);
+            }
+        }
     }
     $slots = sx_lang_place($slots); // multi-language sites: the switcher (the header places its own)
     $css = sx_minify_css(':root { color-scheme: ' . ($preset['theme'] === 'dark' ? 'dark' : 'light') . "; }\n"

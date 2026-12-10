@@ -87,7 +87,7 @@ function sx_articles_gate(array $cfg): bool
                 sx_legal_block("PR article $slug promotes '$id', which is not licensed for an allowed vertical in market '{$m['id']}'.");
             }
             $link = SX::$ctx['links']['brands'][$id] ?? throw new RuntimeException("PR article $slug: no tracked link for '$id' (links.brands.$id).");
-            if ($suffix && !str_ends_with((string)parse_url($link, PHP_URL_HOST), $suffix)) {
+            if ($suffix && $link !== SX_TRACKER_HREF && !str_ends_with((string)parse_url($link, PHP_URL_HOST), $suffix)) { // the tracker's links are set up on the host
                 sx_legal_block("Link for brand '$id' must point to a $suffix domain in market '{$m['id']}'.");
             }
         }

@@ -150,7 +150,7 @@ function sx_casinos_gate(array $verticals = []): void
         if (!$b['link']) {
             throw new RuntimeException("No tracked link for brand '$id' (links.brands.$id).");
         }
-        if ($suffix && !str_ends_with((string)parse_url($b['link'], PHP_URL_HOST), $suffix)) {
+        if ($suffix && $b['link'] !== SX_TRACKER_HREF && !str_ends_with((string)parse_url($b['link'], PHP_URL_HOST), $suffix)) { // the tracker's links are set up on the host
             sx_legal_block("Link for brand '$id' must point to a $suffix domain in market '{$m['id']}'.");
         }
         if (!$b['f'] || !$b['r']) {
@@ -227,6 +227,17 @@ function sx_page_item(): ?string
     return sx_pages()[sx_page_id()]['item'] ?? null;
 }
 
+/** A competitor's withdrawal time as reviews report it (facts "withdrawal_range": [fastest, slowest] minutes): «10 min – 1 h», or ''. */
+function sx_payout_range(array $f): string
+{
+    $r = $f['withdrawal_range'] ?? null;
+    if (!is_array($r) || !$r) {
+        return '';
+    }
+    $one = fn($m) => ltrim($m < 60 ? t('dur.min', ['n' => (int)$m]) : ($m < 1440 ? t('dur.h', ['n' => (int)round($m / 60)]) : t('dur.d', ['n' => (int)round($m / 1440)])), '~'); // 60 min reads «1 h»
+    return count($r) > 1 && $r[0] !== $r[1] ? $one($r[0]) . ' – ' . $one($r[1]) : $one($r[0]);
+}
+
 /** Minutes as a rough, readable duration: ~45 min, ~6 h, ~2 days. */
 function sx_duration(int $min): string
 {
@@ -242,8 +253,8 @@ function sx_key_fact(string $id, string $criterion): string
 {
     $f = sx_casino($id)['f'];
     $w = sx_brand_withdrawals($f);
-    $fast = array_keys($w, min($w))[0];
-    $payout = t('casinos.kf.payouts', ['method' => sx_payment_name($fast), 't' => sx_duration(min($w))]);
+    $payout = $w ? t('casinos.kf.payouts', ['method' => sx_payment_name(array_keys($w, min($w))[0]), 't' => sx_duration(min($w))])
+        : (($r = sx_payout_range($f)) !== '' ? t('casinos.kf.payouts_range', ['t' => $r]) : ''); // no time known: nothing shown
     return match ($criterion) {
         'payouts' => $payout,
         'live' => t('casinos.kf.live', ['n' => sx_number($f['live_tables'])]),
@@ -266,7 +277,7 @@ function sx_fact_defs(): array
 {
     $f = fn($id) => sx_casino($id)['f'];
     $all = [
-        'payouts' => [t('casinos.f.withdrawal'), fn($id) => sx_duration(min(sx_brand_withdrawals($f($id))))],
+        'payouts' => [t('casinos.f.withdrawal'), fn($id) => ($w = sx_brand_withdrawals($f($id))) ? sx_duration(min($w)) : sx_payout_range($f($id))],
         'live' => [t('casinos.f.live'), fn($id) => sx_number($f($id)['live_tables'])],
         'games' => [t('casinos.f.games'), fn($id) => sx_number($f($id)['games'])],
         'support' => [t('casinos.f.support'), fn($id) => t('casinos.chat', ['h' => $f($id)['support']['chat']])],

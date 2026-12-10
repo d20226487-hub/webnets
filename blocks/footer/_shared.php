@@ -11,7 +11,9 @@ $pages = sx_pages();
 // Only links to something that exists: the responsible-gambling page when the site has one (without it the panel is
 // right below in this footer, so a link to it would only jump a few lines). Terms, privacy and contact link only to
 // pages the site has (none of the blueprints has them yet).
-$legal = array_merge($props['links'] ?? [], isset($pages['responsible']) ? [
+// The page is in the footer's own page list anyway (below) unless it is a sub-page, so the link is only added then.
+$rgListed = isset($pages['responsible']) && empty($pages['responsible']['paged_of']) && empty($pages['responsible']['item']);
+$legal = array_merge($props['links'] ?? [], isset($pages['responsible']) && !$rgListed ? [
     ['label' => t('footer.rg'), 'url' => sx_page_url('responsible')],
 ] : [], array_values(array_filter(array_map(fn($k) => isset($pages[$k]) ? ['label' => t("footer.$k"), 'url' => sx_page_url($k)] : null, ['terms', 'privacy', 'contact']))));
 
@@ -29,5 +31,6 @@ if ($pages) {
     SX::$used['_sitenav'] = 1; // CSS for nav states ships only on multi-page sites
 }
 foreach (array_filter($pages, fn($p) => empty($p['paged_of']) && empty($p['item'])) as $pid => $p) {
+    sx_nav_used($pid, $p); // the text pencils offer the label
     $siteNav[] = ['label' => $p['nav'], 'url' => sx_page_url($pid), 'current' => $pid === sx_page_id()];
 }

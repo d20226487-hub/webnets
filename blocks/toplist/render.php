@@ -13,7 +13,7 @@ $entry = function (string $id, bool $isFeatured) use ($c, $rankOf, $kf, $variant
         <div class="<?= $c('main') ?>">
           <p class="<?= $c('name') ?>"><?= e($b['name']) ?></p>
           <?php if ($variant !== 'list'): ?><p class="<?= $c('summary') ?>"><?= e($b['r']['summary']) ?></p><?php endif; ?>
-          <p class="<?= $c('fact') ?>"><?= sx_icon('bolt') ?><?= e(sx_key_fact($id, $kf)) ?></p>
+          <?php if (($kfv = sx_key_fact($id, $kf)) !== ''): ?><p class="<?= $c('fact') ?>"><?= sx_icon('bolt') ?><?= e($kfv) ?></p><?php endif; ?>
         </div>
         <p class="<?= $c('score') ?>"><strong class="<?= cls('num') ?>"><?= e(sx_score10(sx_casino_score($id))) ?></strong><small>/10</small></p>
         <div class="<?= $c('actions') ?>">

@@ -31,13 +31,31 @@ function sx_today(): string
 /** Active, allowed promotions for the current brand and market, in feed order. */
 function sx_promos(): array
 {
-    return SX::$once['promos'] ??= sx_brand_promos(SX::$ctx['brand']['id'] ?? '');
+    return sx_promo_record(SX::$once['promos'] ??= sx_brand_promos(SX::$ctx['brand']['id'] ?? ''));
+}
+
+/** Devspec builds: the offers' texts go with the block showing them (the text pencils offer the site's own wording). */
+function sx_promo_record(array $promos): array
+{
+    if (SX::$devTop !== null) {
+        foreach ($promos as $p) {
+            sx_t_used("@promo.{$p['id']}.title", (string)($p['_orig']['title'] ?? tm($p['title'] ?? '')));
+            if (is_array($p['terms']['eligible'] ?? null) || is_string($p['terms']['eligible'] ?? null)) {
+                sx_t_used("@promo.{$p['id']}.eligible", (string)($p['_orig']['eligible'] ?? tm($p['terms']['eligible'])));
+            }
+        }
+    }
+    return $promos;
 }
 
 /** The lead offer of any brand (ranking designs show each casino's offer): its first active, allowed promotion. */
 function sx_brand_lead_offer(string $brandId): ?array
 {
-    return (SX::$once['brand_promos'][$brandId] ??= sx_brand_promos($brandId))[0] ?? null;
+    $p = (SX::$once['brand_promos'][$brandId] ??= sx_brand_promos($brandId))[0] ?? null;
+    if ($p) {
+        sx_promo_record([$p]);
+    }
+    return $p;
 }
 
 /** Active, allowed promotions of one brand in this market, in feed order (policy wins over the feed). */
@@ -68,6 +86,16 @@ function sx_brand_promos(string $brandId): array
         $verified = $p['verified_at'] ?? '0000-01-01';
         if ((strtotime($today) - strtotime($verified)) / 86400 > SX_PROMO_STALE_DAYS) {
             SX::$warnings[] = "Promotion '{$p['id']}' was last verified on $verified (more than " . SX_PROMO_STALE_DAYS . ' days ago). Re-check it.';
+        }
+        $own = SX::$ctx['promo_text'] ?? null; // the site's own wording of the offer (generator: «Texts in blocks»), in its language
+        if (is_array($own) && ($own['locale'] ?? null) === (SX::$ctx['locale'] ?? null) && is_array($w = $own['map'][$p['id']] ?? null)) {
+            $p['_orig'] = ['title' => tm($p['title'] ?? ''), 'eligible' => isset($p['terms']['eligible']) ? tm($p['terms']['eligible']) : null];
+            if (is_string($w['title'] ?? null)) {
+                $p['title'] = $w['title'];
+            }
+            if (is_string($w['eligible'] ?? null) && isset($p['terms']['eligible'])) {
+                $p['terms']['eligible'] = $w['eligible'];
+            }
         }
         $out[] = $p;
     }

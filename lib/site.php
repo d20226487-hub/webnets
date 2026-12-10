@@ -174,7 +174,7 @@ function sx_site_context(array $cfg, string $root): array
 
     $suffix = $market['compliance']['brand_domain_suffix'] ?? null;
     $go = $cfg['links']['go'] ?? null;
-    if ($suffix && $go && empty($brand['publisher']) && !str_ends_with((string)parse_url($go, PHP_URL_HOST), $suffix)) {
+    if ($suffix && $go && $go !== '#keitaro' && empty($brand['publisher']) && !str_ends_with((string)parse_url($go, PHP_URL_HOST), $suffix)) { // the tracker's links are set up on the host
         $warn[] = "Brand link '$go' must point to a {$suffix} domain in market '{$market['id']}'.";
     }
 
@@ -216,6 +216,8 @@ function sx_site_context(array $cfg, string $root): array
         'links' => ($cfg['links'] ?? []) + ['go' => '#go'],
         'cta_label' => $cfg['cta_label'] ?? null,
         'cta_short' => $cfg['cta_short'] ?? null,
+        'site_strings' => $cfg['site_strings'] ?? null,
+        'promo_text' => $cfg['promo_text'] ?? null, // the site's own wording of offers ({locale, map: {promo id: {title, eligible}}}; lib/promo.php) // the site's own wording of UI strings ({locale, map}; lib/render.php sx_context)
         'today' => $cfg['today'] ?? date('Y-m-d'), // pin in demos so offer-expiry checks are reproducible
         'providers' => $providers,
         'provider' => $provider,
@@ -243,6 +245,7 @@ function sx_site_context(array $cfg, string $root): array
         'pins_over_angle' => !empty($cfg['pins_over_angle']), // a pinned layout outside the angle's list is kept (generated sites)
         'avoid_variants' => is_array($cfg['avoid_variants'] ?? null) ? $cfg['avoid_variants'] : [], // "block:variant" the generator's layout check found broken here
         'rows' => ($cfg['rows'] ?? 'swipe') === 'stack' ? 'stack' : 'swipe',
+        'h1_from' => ($cfg['h1_from'] ?? 'top') === 'text' ? 'text' : 'top', // the page's H1: the top block's, or the main text's first h1
         // affiliate disclosure of review, ranking and news sites: a strip at the top of every page, or in the footer
         'disclosure' => in_array($cfg['disclosure'] ?? 'top', ['top', 'footer', 'off'], true) ? ($cfg['disclosure'] ?? 'top') : 'top', // off: the site owner's call, with a warning // rows of cards: a swipe row, or stacked (wrapped) everywhere
         'sidebar_look' => in_array($cfg['sidebar_look'] ?? '', ['panel', 'rail', 'cards'], true) ? $cfg['sidebar_look'] : 'panel', // desktop sidebar

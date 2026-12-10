@@ -11,7 +11,7 @@ hidden. Prints the result as one JSON line: {site id: "{\"d\": base64, \"p\": ba
 import base64, json, os, shutil, struct, subprocess, sys, tempfile, zlib
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HIDE = ('<style>[class*="agegate"],[class*="age-gate"],[role="dialog"][id^="age-"],#sx-devtoggle,#sx-skeltoggle,#sx-devview'
+HIDE = ('<style>[class*="agegate"],[class*="age-gate"],[role="dialog"][id^="age-"],#sx-devtoggle,#sx-skeltoggle,#sx-devview,#sx-textedit'
         '{display:none!important}html,body{overflow:visible!important}</style>')
 SIZES = {'d': (1280, 800), 'p': (375, 667)}
 PARALLEL = max(1, int(os.environ.get('GEN_SHOT_PARALLEL') or 2))  # browsers at once: 2 ~0.6 GB, 6 ~1.3 GB

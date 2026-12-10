@@ -63,11 +63,25 @@ function sx_abs_url(string $pid): ?string
 }
 
 /** Nav items for header/footer: [label, url, current]. */
+/** Devspec builds: the block being rendered shows page $pid's menu label (the text pencils offer it). */
+function sx_nav_used(string $pid, array $p): void
+{
+    if (SX::$devTop === null || !empty($p['item']) || !empty($p['paged_of'])) {
+        return;
+    }
+    if (!empty($p['nav_key'])) {
+        sx_t_used($p['nav_key']);
+    } else {
+        sx_t_used("@nav.$pid", $p['nav_orig'] ?? $p['nav']);
+    }
+}
+
 function sx_page_nav(): array
 {
     $out = [];
     foreach (sx_pages() as $pid => $p) {
         if ($p['in_nav'] && empty($p['paged_of']) && empty($p['item'])) {
+            sx_nav_used($pid, $p);
             $out[] = ['label' => $p['nav'], 'url' => sx_page_url($pid), 'current' => $pid === sx_page_id()];
         }
     }
@@ -156,6 +170,11 @@ function sx_breadcrumbs(string $class): string
     $pid = sx_page_id();
     if (!$pages || $pid === 'home' || !isset($pages[$pid])) {
         return '';
+    }
+    foreach (array_unique(array_filter([$pid, $pages[$pid]['paged_of'] ?? null, $pages[$pid]['parent'] ?? null, 'home'])) as $cp) {
+        if (isset($pages[$cp])) {
+            sx_nav_used($cp, $pages[$cp]);
+        }
     }
     $crumbs = [['name' => $pages['home']['nav'], 'url' => sx_page_url('home'), 'abs' => sx_abs_url('home')]];
     if ($of = $pages[$pid]['paged_of'] ?? null) {

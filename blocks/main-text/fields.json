@@ -1,0 +1,7 @@
+{
+  "fields": [
+    { "name": "variant", "type": "select", "label": "Layout", "choices": ["auto", "article", "more", "accordion", "digest", "cards"], "default": "auto" },
+    { "name": "html", "type": "wysiwyg", "label": "Text", "required": true, "default": "",
+      "instructions": "HTML. Start sections with H2. Internal links: href=\"page:payments\"." }
+  ]
+}

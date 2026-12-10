@@ -129,7 +129,7 @@ function sx_game_link(array $g): string
 function sx_game_cta(array $g, string $pos, string $classes): string
 {
     $href = sx_game_link($g);
-    $ext = preg_match('#^https?://#', $href) === 1;
+    $ext = sx_is_out_link($href);
     return '<a class="' . e($classes) . '" href="' . sx_url($href) . '" data-cta="' . e($pos) . '" data-game="' . e($g['id']) . '"'
         . ($ext ? ' rel="nofollow sponsored noopener" target="_blank"' : '') . '>'
         . e(t('vendor.play')) . '<span class="' . cls('visually-hidden') . '"> ' . e($g['name']) . '</span></a>';

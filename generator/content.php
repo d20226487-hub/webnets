@@ -172,52 +172,24 @@ function gen_content_system(array $cfg, array $info, string $projectPart, array 
     $sports = in_array('sports', $v, true);
     $casino = (bool)array_intersect(['casino', 'live-casino'], $v);
     $offers = $sports && $casino ? 'sports betting and casino' : ($sports ? 'sports betting only (no casino)' : ($casino ? 'casino and live casino only (no sports betting)' : ''));
-    $L = [];
-    $L[] = 'You are an SEO copywriter. You rewrite the text of one website built from a template so that it is about the project described below,'
-        . ' reads naturally and is useful for search. The layout stays exactly as it is: you only replace text.';
-    $L[] = '';
-    $L[] = 'Language: write every text in ' . sx_brief_lang($loc) . " (locale $loc), whatever language the instructions or project information are in.";
     $multi = !empty($cfg['publisher']);
-    $L[] = 'Site: ' . ($cfg['site']['name'] ?? $cfg['id']) . ', site type ' . $cfg['type'] . (!empty($cfg['angle']) ? ", angle {$cfg['angle']}" : '') . ($bname !== '' ? ", " . ($multi ? 'promoted brand' : 'brand') . " $bname" : '') . '.';
-    if ($multi) { // a ranking or news site: run by the publisher, about several operators
-        $names = array_filter(array_map(fn($id) => sx_brand_data($GEN_ROOT, 'operators.json')[$id]['name'] ?? null, (array)($cfg['brands'] ?? [])));
-        $L[] = 'This site is an independent comparison run by ' . ($cfg['site']['name'] ?? 'a publisher') . ' about several operators (' . implode(', ', $names) . '). It is not any operator\'s own site:'
-            . ' headings, intros, table titles and FAQ are about the comparison and the operators in general, never titled as one brand\'s page.'
-            . ($bname !== '' ? " $bname is the brand the site recommends: name it as the top pick where it fits, without writing as if the site belonged to it." : '');
-    }
+    $names = $multi ? array_filter(array_map(fn($id) => sx_brand_data($GEN_ROOT, 'operators.json')[$id]['name'] ?? null, (array)($cfg['brands'] ?? []))) : [];
     $facts = gen_content_brand_facts($brand, $cfg['market'], $m);
-    if ($facts) {
-        $L[] = '';
-        $L[] = "## {$bname} figures (what the site shows; use exactly these)";
-        $L[] = '';
-        foreach ($facts as $k => $v) {
-            $L[] = "- $k: $v";
-        }
-    }
-    if ($offers !== '') {
-        $L[] = "The brand offers $offers. Write only about these products; the site's pictures show them too.";
-    }
-    $L[] = '';
-    $L[] = sx_ai_market_facts($m, $loc, $cfg['licence'] ?? []);
-    $L[] = '';
-    $L[] = $projectPart !== '' ? $projectPart : "## Project information\n\nNone given: keep the template's subject and improve the wording.";
-    $L[] = '';
-    $L[] = '## How to rewrite';
-    $L[] = '';
-    $L[] = '- Rewrite every field you are given. Keep what each field is for: a button label stays a short label, a heading stays a heading, a question stays a question, an answer answers it.';
-    $L[] = '- Keep each text within about 70–150% of its current length, so the layout holds.';
-    $L[] = '- HTML in a field: keep exactly the same tags in the same structure, change only the text between them.';
-    $L[] = '- Keep every {placeholder} in braces (for example {item}) exactly as it is.';
-    $L[] = $bname !== ''
-        ? "- In every visible text (headings, buttons, body text, FAQ) write the brand exactly as {$bname}, without quotation marks around it. Other spellings, transliterations or lower-case forms from the search phrases (for example " . mb_strtolower($bname) . ') may appear only in the page title and meta description, once each at most. Do not add other brands, links or URLs.'
-        : '- Brand and product names stay as written. Do not add brands, links or URLs.';
-    $L[] = '- Disclosures stay as clear as in the current text: when a text says the site earns a commission, is paid, or that something is advertising or a partner offer, the new text says so just as plainly (for example «we earn a commission when you sign up through our links»). Never soften or drop it.';
-    $L[] = '- A text next to a picture (a screenshot caption, a card beside a screen) describes what that picture shows; the request says what each one shows.';
-    $L[] = '- No absolute or guaranteed claims: never call anything absolutely, completely or 100% safe, guaranteed, risk-free or certain, and never promise wins, fixed payout times or bonuses. Say what is true instead (for example: the file comes from the official site; Android asks for permission to install it).';
-    $L[] = '- Figures: the current text is template copy and its figures (amounts, times, percentages, odds, counts, years) are only examples. Use a figure only when it is in the brand figures above, the project information or its documents, and then exactly as given; otherwise write the sentence without a figure. Never state licences or awards that are not given.';
-    $L[] = '- Follow the market rules above: age, products allowed, promotions allowed, payment methods and currency. No promises of winnings.';
-    $L[] = '- Search: work the project\'s topics and search phrases in where they fit naturally, each page around its own subject, at most one search phrase per text; no keyword stuffing, no repeated sentences across fields.';
-    return implode("\n", $L);
+    return gen_prompt('content.system', [ // the wording: Settings → Prompts (generator/prompts.php)
+        'language' => sx_brief_lang($loc), 'locale' => $loc, 'site' => $cfg['site']['name'] ?? $cfg['id'], 'type' => $cfg['type'], 'angle' => $cfg['angle'] ?? '',
+        'brand' => $bname, 'brand_lower' => mb_strtolower($bname), 'multi' => $multi, 'publisher' => $cfg['site']['name'] ?? 'a publisher', 'operators' => implode(', ', $names),
+        'figures' => implode("\n", array_map(fn($k, $v) => "- $k: $v", array_keys($facts), $facts)), 'products' => $offers,
+        'market_rules' => sx_ai_market_facts($m, $loc, $cfg['licence'] ?? []), 'project' => $projectPart,
+    ]);
+}
+
+/** The figures and facts a site's instructions give (brand figures, market facts, project information): the figures its texts may state. */
+function gen_content_given(array $cfg, string $projectPart, array $brand): string
+{
+    global $GEN_ROOT;
+    $m = sx_json("$GEN_ROOT/markets/{$cfg['market']}.json");
+    $facts = gen_content_brand_facts($brand, $cfg['market'], $m);
+    return implode("\n", array_map(fn($k, $v) => "- $k: $v", array_keys($facts), $facts)) . "\n" . sx_ai_market_facts($m, $cfg['locale'] ?? ($m['default_locale'] ?? 'en'), $cfg['licence'] ?? []) . "\n" . $projectPart;
 }
 
 /** The brand's figures for the instructions: the market facts (minimum deposit, payout times, games, live tables) and
@@ -319,37 +291,15 @@ function gen_content_prompt(array $group, string $below, array $pictures = []): 
     [$label, $pid, $secs, $fields] = $group;
     $pics = array_intersect_key($pictures, $fields);
     $afterOk = array_keys(array_filter($secs, fn($b) => !in_array($b, GEN_AI_NO_AFTER, true)));
-    $P = [];
-    $P[] = "Rewrite the text of $label. The fields are given as JSON: path → current text. Sections on this page, in the template's order: "
-        . ($secs ? implode(', ', array_map(fn($id, $b) => "$id ($b)", array_keys($secs), $secs)) : 'shared parts only') . '.';
-    $P[] = '';
-    $P[] = '```json';
-    $P[] = json_encode($fields, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
-    $P[] = '```';
-    $P[] = '';
-    if (array_filter(array_keys($fields), fn($p) => str_starts_with($p, 'brand_text/'))) {
-        $P[] = 'Fields under brand_text/<brand id>/ are the editorial texts of one compared brand (its summary on ranking cards, verdict, pros, cons and score reasons).'
-            . ' Write them in your own words for this site: keep each about that brand and true to what it says, keep the figures it states exactly (they are that brand\'s), keep its brand name, and never mix brands.';
-        $P[] = '';
-    }
-    if ($pics) {
-        $P[] = 'Pictures beside these fields (the text must describe what the picture shows):';
-        foreach ($pics as $path => $what) {
-            $P[] = "- $path: $what";
-        }
-        $P[] = '';
-    }
-    if ($below !== 'none' && $afterOk) {
-        $P[] = 'Text below sections: ' . ($below === 'every'
-            ? 'write a short text for every one of these sections: ' . implode(', ', $afterOk) . '. Each: 1–2 paragraphs, 50–120 words, saying something new.'
-            : 'where a section among ' . implode(', ', $afterOk) . ' would gain from explanation, write a short text for it: 1–3 paragraphs, 60–150 words. Most sections need none; at most three on this page.')
-            . ' Format: HTML with <p>, optionally one <h2> or <h3> first, <ul>/<li>, <strong>. No links, no images.';
-    } else {
-        $P[] = 'Text below sections: none (leave "after" empty).';
-    }
-    $P[] = '';
-    $P[] = 'Answer with JSON only, in this shape: {"fields": {"<path>": "<new text>", …every path above…}, "after": {"<section id>": "<html>"}}';
-    return [implode("\n", $P), $afterOk];
+    $below = $afterOk ? $below : 'none';
+    $prompt = gen_prompt('content.page', [ // the wording: Settings → Prompts (generator/prompts.php)
+        'page' => $label, 'sections' => $secs ? implode(', ', array_map(fn($id, $b) => "$id ($b)", array_keys($secs), $secs)) : 'shared parts only',
+        'fields' => json_encode($fields, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT),
+        'brand_texts' => (bool)array_filter(array_keys($fields), fn($p) => str_starts_with($p, 'brand_text/')),
+        'pictures' => implode("\n", array_map(fn($path, $what) => "- $path: $what", array_keys($pics), $pics)),
+        'below_every' => $below === 'every', 'below_useful' => $below !== 'every' && $below !== 'none', 'below_none' => $below === 'none', 'below_sections' => implode(', ', $afterOk),
+    ]);
+    return [$prompt, $afterOk];
 }
 
 /** A model reply for one group, read: the fields and texts below sections asked for. */
@@ -451,7 +401,7 @@ function gen_content_prepare(array $site, string $below, string $projectPart, ar
         [$prompt, $afterOk] = gen_content_prompt($g, $below, $pictures);
         $req[] = ['group' => $g, 'after' => $afterOk, 'call' => ['prompt' => $prompt, 'system' => $system, 'json' => true, 'max' => $max, 'meta' => $meta]];
     }
-    $allowed = gen_content_numbers(preg_replace('/^- No absolute.*$/m', '', $system)); // the figures given (not the rules' examples)
+    $allowed = gen_content_numbers(gen_content_given($cfg, $projectPart, $brand)); // the figures given (not the instructions' examples)
     foreach ([24, 7, 365, (int)date('Y'), (int)date('Y') + 1] as $n) {
         $allowed['any'][(string)$n] = true;
     }
@@ -576,18 +526,8 @@ function gen_content_retry_call(array $prep, array $bad): array
         $fields[$path] = $b['new'];
         $notes[] = "- $path: " . implode('; ', $b['figs']);
     }
-    $P = [];
-    $P[] = 'These texts state figures that are not in the brand figures, the project information or its documents, so they cannot be published:';
-    $P[] = implode("\n", $notes);
-    $P[] = '';
-    $P[] = 'Rewrite each text so it says the same without those figures. Use a figure only when it is given above in the instructions, exactly as given; otherwise write the sentence without a number. Keep the HTML tags and {placeholders} as they are.';
-    $P[] = '';
-    $P[] = '```json';
-    $P[] = json_encode($fields, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
-    $P[] = '```';
-    $P[] = '';
-    $P[] = 'Answer with JSON only, in this shape: {"fields": {"<path>": "<new text>", …every path above…}}';
-    return ['prompt' => implode("\n", $P), 'system' => $prep['system'], 'json' => true, 'max' => gen_vertex_max('tok_text'), 'meta' => $prep['meta']];
+    $prompt = gen_prompt('content.retry', ['problems' => implode("\n", $notes), 'fields' => json_encode($fields, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)]);
+    return ['prompt' => $prompt, 'system' => $prep['system'], 'json' => true, 'max' => gen_vertex_max('tok_text'), 'meta' => $prep['meta']];
 }
 
 /** The second request's answer put into a site's "ai" entry: a text that now keeps to the data is used; one that still
@@ -686,7 +626,7 @@ function gen_apply_ai(array $cfg, array $ai): array
             }
             $ref = &$ref[$k];
         }
-        if ($ok && is_string($ref)) {
+        if ($ok && (is_string($ref) || is_array($text) && is_array($ref))) { // a list (pros, cons) can be replaced whole
             $ref = $text;
         }
         unset($ref);

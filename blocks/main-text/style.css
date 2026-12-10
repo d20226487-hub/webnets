@@ -1,0 +1,88 @@
+/* Main text: five layouts (sx-mtext--article / more / accordion / digest / cards) and per-site looks:
+   headings h-plain / h-num / h-line / h-bar, background s-plain / s-panel, toggle t-button / t-link, icon i-plus / i-chev */
+.sx-mtext__inner { display: grid; gap: var(--sp-5); padding-block: var(--sp-7); counter-reset: sxmt; }
+.sx-mtext--s-panel .sx-mtext__inner { margin-block: var(--sp-6); padding: var(--sp-6) clamp(16px, 4vw, 48px); background: var(--c-surface-2); border-radius: var(--r); }
+.sx-mtext__inner > *:not(.sx-mtext__cards) { max-width: 72ch; }
+.sx-mtext__body { display: grid; gap: var(--sp-4); min-width: 0; }
+.sx-mtext__body h2 { font-size: var(--fs-3); margin-block-start: var(--sp-4); scroll-margin-top: var(--sp-6); }
+.sx-mtext__body > h2:first-child { margin-block-start: 0; }
+.sx-mtext__body h3 { font-size: var(--fs-2); margin-block-start: var(--sp-2); }
+.sx-mtext__body h4 { font-size: var(--fs-1); margin-block-start: var(--sp-2); }
+:is(h1, :where(.sx-h1)).sx-mtext__title { font-size: var(--fs-5); }
+.sx-mtext__body ul, .sx-mtext__body ol { display: grid; gap: var(--sp-2); padding-inline-start: 1.3em; }
+.sx-mtext__body ul { list-style: disc; }
+.sx-mtext__body ol { list-style: decimal; }
+.sx-mtext__body li > ul, .sx-mtext__body li > ol { margin-block-start: var(--sp-2); }
+.sx-mtext__body a { color: var(--c-accent); text-decoration: underline; text-underline-offset: 3px; }
+.sx-mtext__body strong { font-weight: var(--fw-strong); }
+.sx-mtext__body blockquote { padding: var(--sp-3) var(--sp-4); border-inline-start: 4px solid var(--c-accent); background: var(--c-surface); border-radius: var(--r-sm); }
+.sx-mtext__body table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--fs-0); }
+.sx-mtext__body th, .sx-mtext__body td { padding: var(--sp-2) var(--sp-3); text-align: start; border-block-end: 1px solid var(--c-border); }
+.sx-mtext__body th { color: var(--c-muted); font-weight: var(--fw-strong); }
+.sx-mtext__body figure { margin: 0; display: grid; gap: var(--sp-2); }
+.sx-mtext__body img { display: block; max-width: 100%; height: auto; border-radius: var(--r-sm); }
+.sx-mtext__body figcaption { font-size: var(--fs-0); color: var(--c-muted); }
+
+/* heading looks */
+.sx-mtext--h-num .sx-mtext__h { counter-increment: sxmt; }
+.sx-mtext--h-num .sx-mtext__h::before { content: counter(sxmt, decimal-leading-zero); display: inline-block; min-width: 2.2em; color: var(--c-accent); font-variant-numeric: tabular-nums; }
+.sx-mtext--h-line .sx-mtext__h { padding-block-end: var(--sp-2); border-block-end: 2px solid var(--c-border); }
+.sx-mtext--h-bar .sx-mtext__h { padding-inline-start: var(--sp-3); border-inline-start: 4px solid var(--c-accent); }
+
+/* contents (article) */
+.sx-mtext__toc { padding: var(--sp-4); border-radius: var(--r); background: var(--c-surface-2); }
+.sx-mtext--s-panel .sx-mtext__toc { background: var(--c-surface); }
+.sx-mtext__toc-title { font-weight: var(--fw-strong); margin-block-end: var(--sp-2); }
+.sx-mtext__toc ol { display: grid; gap: 2px; padding-inline-start: 1.3em; list-style: decimal; }
+.sx-mtext__toc a { display: inline-block; padding-block: 6px; color: var(--c-accent); }
+
+/* the toggle: «Read the full text» / «Collapse», a real button-sized target */
+.sx-mtext__toggle { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; cursor: pointer; list-style: none; font-weight: var(--fw-strong); color: var(--c-accent); }
+.sx-mtext__toggle::-webkit-details-marker { display: none; }
+.sx-mtext__toggle:focus-visible, .sx-mtext__head:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; border-radius: var(--r-sm); }
+.sx-mtext--t-button .sx-mtext__toggle { padding: 0 var(--sp-4); border: 1px solid var(--c-accent); border-radius: var(--r-btn); }
+.sx-mtext--t-link .sx-mtext__toggle { text-decoration: underline; text-underline-offset: 4px; }
+.sx-mtext__close, details[open] > .sx-mtext__toggle .sx-mtext__open { display: none; }
+details[open] > .sx-mtext__toggle .sx-mtext__close { display: inline; }
+.sx-mtext__toggle::after, .sx-mtext__head::after { content: ""; flex: none; width: 10px; height: 10px; transition: transform .2s; }
+.sx-mtext--i-chev .sx-mtext__toggle::after, .sx-mtext--i-chev .sx-mtext__head::after { border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.sx-mtext--i-chev details[open] > .sx-mtext__toggle::after, .sx-mtext--i-chev details[open] > .sx-mtext__head::after { transform: translateY(2px) rotate(-135deg); }
+.sx-mtext--i-plus .sx-mtext__toggle::after, .sx-mtext--i-plus .sx-mtext__head::after { background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+.sx-mtext--i-plus details[open] > .sx-mtext__toggle::after, .sx-mtext--i-plus details[open] > .sx-mtext__head::after { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .sx-mtext__toggle::after, .sx-mtext__head::after { transition: none; } }
+
+/* more / digest / cards: the rest of the text under its toggle; a soft fade over the start while it is closed */
+.sx-mtext__more > .sx-mtext__toggle { position: relative; }
+.sx-mtext__more > .sx-mtext__body { margin-block-start: var(--sp-4); }
+.sx-mtext--more .sx-mtext__more:not([open]) > .sx-mtext__toggle::before { content: ""; position: absolute; inset-inline-start: 0; width: min(72ch, calc(100vw - 32px)); bottom: calc(100% + var(--sp-5)); height: 4.5em; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--c-bg)); }
+.sx-mtext--more.sx-mtext--s-panel .sx-mtext__more:not([open]) > .sx-mtext__toggle::before { background: linear-gradient(to bottom, transparent, var(--c-surface-2)); }
+
+/* accordion: each section under its heading; several can be open */
+.sx-mtext__acc { display: grid; border-block-start: 1px solid var(--c-border); }
+.sx-mtext__item { border-block-end: 1px solid var(--c-border); }
+.sx-mtext__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 52px; padding-block: var(--sp-3); cursor: pointer; list-style: none; color: var(--c-text); }
+.sx-mtext__head::-webkit-details-marker { display: none; }
+.sx-mtext__head .sx-mtext__h { margin: 0; font-size: var(--fs-3); }
+.sx-mtext__head::after { color: var(--c-accent); }
+.sx-mtext__item > .sx-mtext__body { padding-block-end: var(--sp-5); }
+.sx-mtext--s-panel .sx-mtext__acc { border-color: transparent; gap: var(--sp-2); }
+.sx-mtext--s-panel .sx-mtext__item { border: 0; padding-inline: var(--sp-4); background: var(--c-surface); border-radius: var(--r-sm); }
+
+/* digest: «In brief» first */
+.sx-mtext__digest { padding: var(--sp-4) var(--sp-5); border-radius: var(--r); border: 1px solid var(--c-border); background: var(--c-surface); }
+.sx-mtext__digest-title { font-weight: var(--fw-strong); font-size: var(--fs-2); margin-block-end: var(--sp-3); }
+.sx-mtext__digest ul { display: grid; gap: var(--sp-3); padding-inline-start: 1.2em; list-style: disc; }
+.sx-mtext__digest li::marker { color: var(--c-accent); }
+
+/* cards: the sections side by side on wide screens */
+.sx-mtext__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-4); align-items: start; }
+.sx-mtext__card--wide { grid-column: 1 / -1; }
+.sx-mtext__card { padding: var(--sp-5); border-radius: var(--r); background: var(--c-surface); border: 1px solid var(--c-border); min-width: 0; }
+.sx-mtext--s-panel .sx-mtext__card { border-color: transparent; }
+.sx-mtext__card .sx-mtext__h { font-size: min(var(--fs-2), var(--fs-3)); }
+.sx-mtext--h-bar .sx-mtext__card .sx-mtext__h { margin-inline-start: calc(-1 * var(--sp-5)); padding-inline-start: calc(var(--sp-5) - 4px); }
+
+/* printed pages: the hidden parts open */
+@media print { .sx-mtext details::details-content { content-visibility: visible; display: block; } .sx-mtext__toggle { display: none; } }
+.sx-mtext__title { font-size: var(--fs-4); scroll-margin-top: var(--sp-6); }

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "sx/main-text",
+  "title": "SX Main text",
+  "category": "sx-conversion",
+  "description": "The page's main text, below all its sections: HTML from the site's editor (later a CSV), cleaned to headings, paragraphs, lists, tables, quotes and pictures. Five layouts: the whole article; the start with the rest behind «Read the full text»; each H2 section as an accordion; a short summary of the sections first; the sections as cards. Hidden parts use the browser's own details element: no script, the text stays in the page for search engines.",
+  "acf": { "mode": "preview", "renderCallback": "sx_acf_render" },
+  "supports": { "align": false, "html": false, "multiple": false },
+  "sx": {
+    "role": "content",
+    "variants": ["article", "more", "accordion", "digest", "cards"],
+    "default_variant": "article",
+    "guardrails": [
+      "Kept: h2, h3, p, ul, ol, li, strong, em, a, br, blockquote, table, figure, img, figcaption; h1 becomes h2, h4-h6 h3, b strong, i em; other tags are unwrapped, scripts and embeds removed with their content.",
+      "Attributes: a[href] (page:<id>, https://, #anchor), img[src, alt], th/td colspan and rowspan; styles, classes and ids are removed.",
+      "Short texts (under 250 words) are always shown whole; a layout that needs H2 sections falls back when the text has too few."
+    ]
+  }
+}

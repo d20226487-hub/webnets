@@ -231,7 +231,7 @@ foreach ($sets as [$c, $pages, $pal]) {
     $brief = count($pages) > 1 ? $briefFile : null;
     foreach ($pages as $page => $p) {
         $rowsScope = $out ? null : sx_review_rows_scope($p['html']); // Rows of cards: only on pages with card rows it changes
-        $html = str_replace('</body>', sx_review_nav_script() . sx_review_device_toggle($p['file'], $locale) . sx_review_devspec($p, $pages, $locale, $p['prefix'], $brief) . '</body>', $p['html']);
+        $html = str_replace('</body>', sx_review_nav_script() . sx_review_device_toggle($p['file'], $locale) . sx_review_devspec($p, $pages, $locale, $p['prefix'], $brief) . ($out ? '<script>' . file_get_contents("$root/lib/textedit.js") . '</script>' : '') . '</body>', $p['html']);
         if (!$out) { // the variations panel is the gallery's; generated sites are built as they are
             $html = preg_replace('#<body([^>]*)>#', '<body$1>' . $bar($c, $page, sx_review_live_switches($pal[$page] ?? [], $locale, $rowsScope)), $html, 1);
         }

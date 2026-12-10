@@ -71,7 +71,7 @@ form .field{display:grid;gap:6px;margin-bottom:16px}form label.lbl{font-weight:6
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .types td{padding:10px}.wn{display:block;margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--warnbg);color:var(--warn);font-size:12px;max-width:300px}
 .axis label.blk{color:var(--warn)}.axis label.off{opacity:.45;text-decoration:line-through;cursor:not-allowed}.axis label.blk::after{content:"⚠";font-size:12px}
-.brows{display:grid;gap:8px}tr.tset>td{padding:4px 10px 14px 34px;border-top:0}.tset .tset-box{margin:0;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--accent,#6d5dfc);border-radius:10px;background:var(--panel)}.tset .tset-box+.tset-box{margin-top:10px}.tset-for{font-weight:400;font-size:13px}@media (max-width:720px){tr.tset>td{padding:4px 0 12px}}.shots{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 8px}.shot{display:grid;gap:8px;width:196px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.shot.main{border-color:var(--accent,#6d5dfc)}.shot-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}.shot-rm{min-width:30px;padding:2px 8px}.shot-frames{display:flex;gap:8px;align-items:flex-end;justify-content:center}.shot-f{overflow:hidden;border:4px solid #15171c;border-radius:16px;background:#000}.shot-f img{display:block;width:100%;height:100%;object-fit:cover}.shot-f.n{width:76px;aspect-ratio:9/19.5}.shot-f.w{width:86px;aspect-ratio:9/16}.shot-l{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}.shot-l select{padding:4px 6px}.shot .shot-alt{width:100%;font-size:13px;padding:6px 8px}.shot-add{min-height:120px;width:196px;border-style:dashed}.shot-add.main{min-height:160px}.jrrow{gap:8px 14px;align-items:center;flex-wrap:wrap;margin:2px 0 6px}.jrrow input{width:84px}.jkrow{display:grid;gap:8px;align-items:center;grid-template-columns:minmax(140px,1.3fr) minmax(120px,1fr) auto auto}.jkrow .jkmin,.jkrow .jkmax{width:64px}@media (max-width:720px){.jkrow{grid-template-columns:1fr auto}.jkrow .jkdom{grid-column:1/-1}}.jlrows{display:grid;gap:8px;margin:6px 0 8px}.jlrow{flex-wrap:nowrap}.jlrow .jlq{flex:1;min-width:0;appearance:none}.jlq::-webkit-search-cancel-button{display:none}.jlq::-webkit-calendar-picker-indicator{opacity:.55}.jlq.bad{border-color:#e5484d}.brow{display:grid;grid-template-columns:minmax(140px,1.4fr) minmax(140px,1.4fr) auto minmax(120px,1fr) auto;gap:8px;align-items:center}
+.brows{display:grid;gap:8px}tr.tset>td{padding:4px 10px 14px 34px;border-top:0}.tset .tset-box{margin:0;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--accent,#6d5dfc);border-radius:10px;background:var(--panel)}.tset .tset-box+.tset-box{margin-top:10px}.tset-for{font-weight:400;font-size:13px}@media (max-width:720px){tr.tset>td{padding:4px 0 12px}}.shots{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 8px}.shot{display:grid;gap:8px;width:196px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.shot.main{border-color:var(--accent,#6d5dfc)}.shot-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}.shot-rm{min-width:30px;padding:2px 8px}.shot-frames{display:flex;gap:8px;align-items:flex-end;justify-content:center}.shot-f{overflow:hidden;border:4px solid #15171c;border-radius:16px;background:#000}.shot-f img{display:block;width:100%;height:100%;object-fit:cover}.shot-f.n{width:76px;aspect-ratio:9/19.5}.shot-f.w{width:86px;aspect-ratio:9/16}.shot-l{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}.shot-l select{padding:4px 6px}.shot .shot-alt{width:100%;font-size:13px;padding:6px 8px}.shot-add{min-height:120px;width:196px;border-style:dashed}.shot-add.main{min-height:160px}.jrrow{gap:8px 14px;align-items:center;flex-wrap:wrap;margin:2px 0 6px}.jrrow input{width:84px}.jkrow{display:grid;gap:8px;align-items:center;grid-template-columns:minmax(140px,1.3fr) minmax(120px,1fr) minmax(150px,1fr) auto auto}.jkrow .jkp0,.jkrow .jkp1{width:60px}@media (max-width:720px){.jkrow{grid-template-columns:1fr auto}.jkrow .jkdom,.jkrow .jkpay{grid-column:1/-1}}.jlrows{display:grid;gap:8px;margin:6px 0 8px}.jlrow{flex-wrap:nowrap}.jlrow .jlq{flex:1;min-width:0;appearance:none}.jlq::-webkit-search-cancel-button{display:none}.jlq::-webkit-calendar-picker-indicator{opacity:.55}.jlq.bad{border-color:#e5484d}.brow{display:grid;grid-template-columns:minmax(140px,1.4fr) minmax(140px,1.4fr) auto minmax(120px,1fr) auto;gap:8px;align-items:center}
 .brow .cl{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
 @media (max-width:720px){.types table,.types tbody,.types tr,.types td{display:block;width:auto}.types thead{display:none}.types tr{border-top:1px solid var(--line);padding:6px 0}.types td{padding:6px 4px}.wn{max-width:none}}
 @media (max-width:720px){.brow{grid-template-columns:1fr 1fr;padding:10px;border:1px solid var(--line);border-radius:10px}.brow input[type=text]{grid-column:1/-1}}.axis{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 6px}.axis b{font-size:12px;color:var(--muted);font-weight:600;width:100%}
@@ -181,10 +181,14 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Valid until': 'Действует до', 'Conditions (who can claim, main terms)': 'Условия (кто может получить, главные условия)', 'Type': 'Тип', 'Value': 'Размер',
     'The project has no information or documents to read the offers from. Fill in «Project information» or upload a document first.': 'В проекте нет информации или документов, из которых можно взять акции. Сначала заполните «Информацию о проекте» или загрузите документ.', 'Minimum deposit (in the market currency)': 'Минимальный депозит (в валюте рынка)', 'Fastest withdrawal, minutes': 'Самый быстрый вывод, минут', 'Payment methods (comma separated)': 'Способы оплаты (через запятую)',
     'Tagline': 'Слоган', 'Its position: from 1 to {0} (the number of brands in the ranking), the first number not above the second.': 'Место: от 1 до {0} (число брендов в рейтинге), первое число не больше второго.', 'Rankings': 'Рейтинги', 'for every casino review site of this job': 'для всех сайтов-обзоров казино в этом задании', 'Your brand’s score: from': 'Оценка вашего бренда: от', 'Its position: from': 'Его место: от',
-    'Competitors': 'Конкуренты', '+ Add competitor': '+ Добавить конкурента', 'Competitor name': 'Название конкурента', 'Domain (optional)': 'Домен (необязательно)', 'score': 'оценка', 'Lowest score': 'Наименьшая оценка', 'Highest score': 'Наибольшая оценка',
+    'places': 'места', 'Highest place': 'Самое высокое место', 'Lowest place': 'Самое низкое место',
+    '«{0}»: its places from 1 to {1} (the number of brands in the ranking), the first number not above the second.': '«{0}»: места от 1 до {1} (число брендов в рейтинге), первое число не больше второго.',
+    'These places do not fit together: two competitors would need the same place, or a competitor would need your brand’s place. Widen a range of places.': 'Эти места не сочетаются: двум конкурентам понадобилось бы одно место или конкуренту — место вашего бренда. Расширьте диапазон мест.',
+    '«{0}»: its places, the first number not above the second.': '«{0}»: места — первое число не больше второго.',
+    'Competitors': 'Конкуренты', '+ Add competitor': '+ Добавить конкурента', 'Competitor name': 'Название конкурента', 'Withdrawal time per reviews, e.g. 10 min – 1 h (optional)': 'Срок вывода по отзывам, напр. 10 min – 1 h (необязательно)', 'Shown as reported by reviews. Leave empty when unknown: no time is shown then.': 'Показывается как «по отзывам». Если неизвестно — оставьте пустым, срок не покажется.', 'Domain (optional)': 'Домен (необязательно)', 'score': 'оценка', 'Lowest score': 'Наименьшая оценка', 'Highest score': 'Наибольшая оценка',
     'Without competitors: made-up operators': 'Без конкурентов: вымышленных операторов', '{0} brands in each ranking.': 'Брендов в каждом рейтинге: {0}.', '{0} brands in each ranking; your brand can be at position {1}.': 'Брендов в каждом рейтинге: {0}; ваш бренд может быть на месте {1}.',
     'With these score ranges your brand cannot take these positions: competitors that must score higher (or lower) leave no room, or a range is closer than 0.2 to your brand’s score. Widen a range or the positions.': 'С такими диапазонами оценок ваш бренд не может занять эти места: конкуренты, которые обязаны быть выше (или ниже), не оставляют места, или диапазон ближе 0,2 к оценке вашего бренда. Расширьте диапазон или места.',
-    'Each site draws its own ranking: your brand’s position and score within these ranges, and each competitor’s score within its range, so the rankings differ from site to site. The order always follows the scores: whoever is above your brand scores higher, overall and on every criterion, whoever is below scores lower. Empty score fields: your brand keeps its master review data, competitors without a range get 6.5–9.4. Competitors you name replace the made-up operators; their data (bonuses, payouts, texts) is example data until you replace it, so check it before a site goes live.': 'Каждый сайт получает свой рейтинг: место и оценку вашего бренда в этих диапазонах и оценку каждого конкурента в его диапазоне — рейтинги на сайтах разные. Порядок всегда следует оценкам: кто выше вашего бренда, у того оценка выше — и общая, и по каждому критерию; кто ниже — ниже. Пустые поля оценки: у вашего бренда остаются данные «Мастер обзора», конкуренты без диапазона получают 6,5–9,4. Названные конкуренты заменяют вымышленных операторов; их данные (бонусы, выплаты, тексты) — примерные, пока вы их не замените, поэтому проверьте их до запуска сайта.',
+    'Each site draws its own ranking: your brand’s position and score within these ranges, and the competitors’ scores (from 6.5 to 9.4, set so that your brand gets its position), so the rankings differ from site to site. The order always follows the scores: whoever is above your brand scores higher, overall and on every criterion, whoever is below scores lower. Empty score fields: your brand keeps its master review data. Above 9.2 your brand can only be first, below 6.7 only last. A competitor’s places (optional) keep it within those places on every site; empty: any place. Competitors you name replace the made-up operators; their data (bonuses, payouts, texts) is example data until you replace it, so check it before a site goes live.': 'Каждый сайт получает свой рейтинг: место и оценку вашего бренда в этих диапазонах и оценки конкурентов (от 6,5 до 9,4, так, чтобы ваш бренд встал на своё место) — рейтинги на сайтах разные. Порядок всегда следует оценкам: кто выше вашего бренда, у того оценка выше — и общая, и по каждому критерию; кто ниже — ниже. Пустые поля оценки: у вашего бренда остаются данные «Мастер обзора». С оценкой выше 9,2 ваш бренд может быть только первым, ниже 6,7 — только последним. Места конкурента (необязательно) держат его в этих местах на каждом сайте; пусто — любое место. Названные конкуренты заменяют вымышленных операторов; их данные (бонусы, выплаты, тексты) — примерные, пока вы их не замените, поэтому проверьте их до запуска сайта.',
     '«{0}»: a score range from 1 to 10, the first number not above the second.': '«{0}»: диапазон оценки от 1 до 10, первое число не больше второго.', 'Your brand’s score: from 1 to 10, the first number not above the second.': 'Оценка вашего бренда: от 1 до 10, первое число не больше второго.', 'App screenshots': 'Скриншоты приложения', 'for every app site of this job': 'для всех сайтов приложения в этом задании', 'Sample user reviews': 'Примеры отзывов',
     'for every site of this job that shows user reviews (brand reviews, app pages)': 'для всех сайтов задания с отзывами пользователей (отзывы о бренде, страницы приложения)', 'App screenshots (app sites)': 'Скриншоты приложения (сайты приложения)', 'Main screenshot': 'Главный скриншот', 'Screenshot {0}': 'Скриншот {0}', 'Remove screenshot': 'Убрать скриншот',
     'Narrow phone': 'Узкий телефон', 'Wider phone': 'Телефон шире', 'Keep in view': 'Оставить в кадре', 'Top': 'Верх', 'Middle': 'Середину', 'Bottom': 'Низ', 'What it shows, e.g. live betting': 'Что на нём, напр. лайв-ставки', 'What the screenshot shows': 'Что показывает скриншот',
@@ -408,10 +412,99 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Site by site: {0} types, {1} sites': 'По сайтам: типов {0}, сайтов {1}',
     '{0}–{1} of {2}': '{0}–{1} из {2}',
     'Edit mode': 'Режим правки', 'Done editing': 'Готово', 'Shows the links to edit a whole type or a single site': 'Показывает ссылки для правки целого типа или одного сайта',
-    'Edit mode: change a whole type with “Edit all” next to its name, or one site with “Edit” on its card. Your settings stay when the job is rebuilt.': 'Режим правки: меняйте целый тип кнопкой «Изменить все» рядом с его названием или один сайт кнопкой «Изменить» на карточке. Ваши настройки сохраняются при пересборке задания.',
+    'Edit mode: change a whole type with “Edit all” next to its name, or one site with “Edit blocks” on its card. Your settings stay when the job is rebuilt.': 'Режим правки: меняйте целый тип кнопкой «Изменить все» рядом с его названием или один сайт кнопкой «Изменить блоки» на карточке. Ваши настройки сохраняются при пересборке задания.',
     'AI briefs': 'ИИ-брифы', 'Download AI briefs': 'Скачать ИИ-брифы', 'All': 'Все', 'None': 'Ни одного', 'Download .zip': 'Скачать .zip',
     'Download the AI brief for the whole site (.txt)': 'Скачать ИИ-бриф всего сайта (.txt)', '{0} sites in {1} folders': 'Сайтов: {0}, папок: {1}', '{0} sites': 'Сайтов: {0}',
     'Choose at least one site type.': 'Выберите хотя бы один тип сайтов.',
+    'Text': 'Текст', 'The main text of each page: HTML below all the sections': 'Основной текст каждой страницы: HTML под всеми секциями', 'Main text: {0}': 'Основной текст: {0}',
+    'Shown below all the sections of the page, before the footer, in this site’s own layout of the text (whole, «Read the full text», accordion, summary first or cards). Saving updates the site’s pages; the design stays.':
+      'Показывается под всеми секциями страницы, перед подвалом, в своём для этого сайта оформлении текста (целиком, «Читать полностью», аккордеон, сначала краткое содержание или карточки). Сохранение обновляет страницы сайта; дизайн остаётся.',
+    'Page': 'Страница', 'Open page': 'Открыть страницу', 'Text (HTML)': 'Текст (HTML)', 'Save and update the site': 'Сохранить и обновить сайт', '{0} words': 'Слов: {0}',
+    'under 250 words: always shown whole': 'меньше 250 слов: всегда показывается целиком', 'No text: the page has no main text.': 'Текста нет: у страницы нет основного текста.', 'The site is not built yet.': 'Сайт ещё не собран.',
+    'Kept: headings H2–H4 (H1 becomes H2 unless the job takes the page’s H1 from the main text; H5 becomes H3, H6 H4), paragraphs, lists, bold, italic, links (https://, or page:<id> for this site’s pages), tables, quotes, pictures with captions. Styles, classes, scripts and embeds are removed. Start sections with H2; a heading before the first paragraph is the text’s title.':
+      'Сохраняются: заголовки H2–H4 (H1 становится H2, если в задании H1 страницы не берётся из главного текста; H5 становится H3, H6 — H4), абзацы, списки, жирный, курсив, ссылки (https:// или page:<id> на страницы этого сайта), таблицы, цитаты, картинки с подписями. Стили, классы, скрипты и встраивания удаляются. Начинайте разделы с H2; заголовок перед первым абзацем — заголовок всего текста.',
+    'The job is still building. Edit the text when it is done.': 'Задание ещё собирается. Измените текст, когда оно закончится.', 'No such page on this site.': 'На сайте нет такой страницы.', 'The text is too long (300 KB at most).': 'Текст слишком длинный (не больше 300 КБ).',
+    'Language': 'Язык', 'main': 'основной', 'This site has no such language.': 'У сайта нет такого языка.',
+    'Saved. These pictures could not be downloaded, so they still load from their own server:': 'Сохранено. Эти картинки не удалось скачать, поэтому они по-прежнему грузятся со своего сервера:',
+    'Prompts': 'Промпты', 'none': 'нет', 'Back to the original': 'Вернуть исходный', 'The original is back.': 'Исходный промпт возвращён.',
+    'Put back the original prompt? Your wording is removed.': 'Вернуть исходный промпт? Ваш вариант будет удалён.', 'Always added at the end:': 'Всегда добавляется в конце:', 'Fields ({0})': 'Поля ({0})', '(required)': '(обязательно)',
+    'Every prompt the generator sends to the AI to write texts. Edit the wording and save: the next texts written use it.': 'Все промпты, которые генератор отправляет ИИ, чтобы написать тексты. Измените формулировки и сохраните: следующие тексты пишутся уже по ним.',
+    '{{name}} is filled in by the generator (the list under each prompt says with what); {{#name}}…{{/name}} is kept only when name has a value, {{^name}}…{{/name}} only when it has none. The line that says how to answer is always added as it is: the generator reads the answer in that shape.':
+      '{{name}} генератор заполняет сам (что именно — в списке под каждым промптом); {{#name}}…{{/name}} остаётся, только когда у name есть значение, {{^name}}…{{/name}} — только когда его нет. Строка о формате ответа всегда добавляется как есть: генератор читает ответ именно в таком виде.',
+    'Texts already written stay as they are: write them again on the job page. Translations are kept per text, so an edited translation prompt applies to new or changed texts.':
+      'Уже написанные тексты не меняются: напишите их заново на странице задания. Переводы хранятся для каждого текста, поэтому изменённый промпт перевода действует на новые и изменённые тексты.',
+    'Unknown field {0}. This prompt’s fields: {1}.': 'Неизвестное поле {0}. Поля этого промпта: {1}.', '{0} closes a section that is not open.': '{0} закрывает блок, который не открыт.',
+    '{0} is not closed with {1}.': '{0} не закрыт тегом {1}.', 'The prompt needs {0}: without it the model does not get the texts.': 'В промпте нужно {0}: без него модель не получит тексты.',
+    'The prompt is empty.': 'Промпт пустой.', 'No such prompt.': 'Нет такого промпта.',
+    'Site texts': 'Тексты сайтов', 'Brand texts': 'Тексты брендов', 'Sample player reviews': 'Примеры отзывов игроков', 'Translation': 'Перевод',
+    'Instructions': 'Инструкции', 'Request for one page': 'Запрос для одной страницы', 'Second request: figures not in the data': 'Второй запрос: цифры, которых нет в данных', 'Role': 'Роль', 'Request': 'Запрос', 'Note for the second try': 'Пометка для второй попытки',
+    'Sent with every page of a site when its texts are written: who the model is, the brand, the market rules, the project information and how to rewrite.': 'Отправляется с каждой страницей сайта, когда пишутся его тексты: кто такая модель, бренд, правила рынка, информация о проекте и как переписывать.',
+    'One request per page (or shared part) of a site, with its current texts.': 'Один запрос на каждую страницу (или общую часть) сайта, с её текущими текстами.',
+    'Sent when written texts state figures that are not in the brand figures or the project information.': 'Отправляется, когда в написанных текстах есть цифры, которых нет в цифрах бренда или в информации о проекте.',
+    'The model’s role when it writes a brand’s rating texts (summary, verdict, pros, cons).': 'Роль модели, когда она пишет тексты рейтинга бренда (кратко, вердикт, плюсы, минусы).',
+    'Writes a project brand’s summary, verdict, pros and cons, in each language of the market.': 'Пишет для бренда проекта краткое описание, вердикт, плюсы и минусы на каждом языке рынка.',
+    'The model’s role when it writes a brand’s sample player reviews for demo sites.': 'Роль модели, когда она пишет примеры отзывов игроков о бренде для демо-сайтов.',
+    'Writes a brand’s set of sample player reviews (as many as the most a site of the job shows).': 'Пишет набор примеров отзывов о бренде (столько, сколько показывает сайт задания с наибольшим числом отзывов).',
+    'Sent with every translation request: the language versions of sites, and the project’s offers.': 'Отправляется с каждым запросом перевода: языковые версии сайтов и предложения проекта.',
+    'One request per batch of texts.': 'Один запрос на каждую пачку текстов.', 'Added to the request when some translations changed or dropped a figure and are asked again.': 'Добавляется к запросу, когда в части переводов цифра изменилась или пропала и их просят перевести ещё раз.',
+    'The site’s language, in English (for example Russian)': 'Язык сайта, по-английски (например Russian)', 'Its code (for example ru)': 'Его код (например ru)', 'The site’s name': 'Название сайта', 'The site type': 'Тип сайта',
+    'The site’s angle, if it has one': 'Ракурс сайта, если есть', 'The brand (on a ranking or news site: the brand it promotes), if any': 'Бренд (на рейтинге или новостном сайте — продвигаемый бренд), если есть', 'The brand in lower case': 'Бренд строчными буквами',
+    'Set on ranking and news sites (several brands)': 'Есть у рейтингов и новостных сайтов (несколько брендов)', 'Who runs a ranking or news site': 'Кто ведёт рейтинг или новостной сайт', 'The brands a ranking or news site compares': 'Бренды, которые сравнивает рейтинг или новостной сайт',
+    'The brand’s figures, one “- name: value” line each': 'Цифры бренда, по строке «- название: значение»', 'What the brand offers (for example sports betting and casino)': 'Что предлагает бренд (например sports betting and casino)',
+    'The market’s rules and facts (a section of its own)': 'Правила и факты рынка (отдельный раздел)', 'The project information (a section of its own), if any': 'Информация о проекте (отдельный раздел), если есть',
+    'Which page (for example “the home page”)': 'Какая страница (например «the home page»)', 'The page’s sections in order': 'Секции страницы по порядку', 'The page’s texts as JSON: path → current text (required)': 'Тексты страницы в JSON: путь → текущий текст (обязательно)',
+    'Set when the page has compared brands’ own texts': 'Есть, когда на странице есть собственные тексты сравниваемых брендов', 'The pictures beside texts, one “- path: what it shows” line each': 'Картинки рядом с текстами, по строке «- путь: что на ней»',
+    'Set when the job asks for a text below every section': 'Есть, когда задание просит текст под каждой секцией', 'Set when the job asks for texts below sections where useful': 'Есть, когда задание просит тексты под секциями там, где это полезно',
+    'Set when no texts below sections are asked for': 'Есть, когда тексты под секциями не нужны', 'The sections that may get a text below them': 'Секции, под которыми может быть текст',
+    'Each text and its figures, one “- path: figures” line each (required)': 'Каждый текст и его цифры, по строке «- путь: цифры» (обязательно)', 'Those texts as JSON (required)': 'Эти тексты в JSON (обязательно)',
+    'The brand': 'Бренд', 'What it offers': 'Что он предлагает', 'The texts asked for (for example summary, verdict, pros, cons)': 'Какие тексты нужны (например summary, verdict, pros, cons)', 'The market’s rules and facts': 'Правила и факты рынка',
+    'The project information, if any': 'Информация о проекте, если есть', 'Example texts of another brand, as JSON, for length and tone': 'Примеры текстов другого бренда в JSON — для длины и тона',
+    'The languages to write (for example Russian (ru), Kazakh (kk))': 'На каких языках писать (например Russian (ru), Kazakh (kk))', 'How many reviews': 'Сколько отзывов', 'The market’s country': 'Страна рынка',
+    'The language, in English': 'Язык, по-английски', 'Its code': 'Его код', 'How many reviews per star rating (for example 6 at 5 stars, 3 at 4 stars)': 'Сколько отзывов на каждую оценку (например 6 at 5 stars, 3 at 4 stars)',
+    'How many reviews get a reply from the brand': 'Сколько отзывов получают ответ бренда', 'The language to translate into, in English': 'Язык перевода, по-английски', 'The language translated from (“its language” for the project’s own texts)': 'Язык оригинала («its language» для собственных текстов проекта)',
+    'The market’s minimum age': 'Минимальный возраст на рынке', 'The note for a second try (below), when there is one': 'Пометка для второй попытки (ниже), когда она есть', 'The texts as JSON: key → text (required)': 'Тексты в JSON: ключ → текст (обязательно)',
+    'Reading project documents': 'Чтение документов проекта', 'Brand colours': 'Цвета бренда', 'Brand facts (project form)': 'Факты бренда (форма проекта)', 'Brand facts (job)': 'Факты бренда (задание)', 'Offers': 'Предложения',
+    'The model’s role when it reads facts and offers from the project information and documents.': 'Роль модели, когда она читает факты и предложения из информации о проекте и документов.',
+    '«Fill from documents» in the project form: the brand’s facts (licence, payments, payout times…) read from the project information and documents.': '«Заполнить из документов» в форме проекта: факты бренда (лицензия, платежи, сроки выплат…) из информации о проекте и документов.',
+    'Fills the missing facts of one of a job’s brands from the project information and documents.': 'Заполняет недостающие факты одного из брендов задания из информации о проекте и документов.',
+    '«Fill from documents» for the project’s offers: bonuses and promotions read from the project information and documents.': '«Заполнить из документов» для предложений проекта: бонусы и акции из информации о проекте и документов.',
+    'The model’s role when it reads a brand’s colours from a screenshot of its site.': 'Роль модели, когда она определяет цвета бренда по скриншоту его сайта.',
+    'Sent with the uploaded screenshot: picks the brand’s primary, secondary and accent colours.': 'Отправляется вместе с загруженным скриншотом: выбирает основной, второй и акцентный цвета бренда.',
+    'The facts to find, as JSON: key → what it is (required)': 'Какие факты найти, в JSON: ключ → что это (обязательно)', 'The offer types the generator knows': 'Типы предложений, которые знает генератор', 'The offer kinds the generator knows': 'Виды предложений, которые знает генератор',
+    'The language of the explanations (the interface’s: English or Russian)': 'Язык пояснений (язык интерфейса: English или Russian)', 'then a line «---» and the project information and documents': 'затем строка «---» и информация о проекте с документами',
+    'Every prompt the generator sends to the AI: writing texts, translating, and reading facts, offers and colours. Edit the wording and save: the next requests use it.': 'Все промпты, которые генератор отправляет ИИ: тексты, перевод, а также чтение фактов, предложений и цветов. Измените формулировки и сохраните: следующие запросы пойдут уже по ним.',
+    'Pages from a CSV file': 'Страницы из CSV-файла', 'Upload CSV': 'Загрузить CSV', 'Checking {0}…': 'Проверяем {0}…', 'Line {0}': 'Строка {0}', '…and {0} more.': '…и ещё {0}.',
+    'One row per page. Columns: site name, domain, language, slug, SEO title, SEO description, H1, content (HTML). Site name (e.g. {0}), domain and slug («home» or «/» for the home page) are required; language only on multi-language jobs (empty: the main language). An empty cell leaves that value as it is. A header row is optional.': 'Одна строка — одна страница. Столбцы: название сайта, домен, язык, slug, SEO title, SEO description, H1, контент (HTML). Название сайта (например, {0}), домен и slug («home» или «/» для главной) обязательны; язык — только в многоязычных заданиях (пусто — основной язык). Пустая ячейка оставляет значение как есть. Строка заголовков необязательна.',
+    'This job takes the page’s H1 from the main text: leave the H1 column empty and write the H1 in the content as <h1>.': 'В этом задании H1 страницы берётся из главного текста: оставьте столбец H1 пустым и напишите H1 в контенте как <h1>.',
+    'The file is checked whole first: if a row has a mistake, nothing is saved. The sites it changes are then rebuilt (design and other texts stay).': 'Сначала проверяется весь файл: если в строке ошибка, ничего не сохраняется. Затем сайты, которые он меняет, пересобираются (дизайн и другие тексты остаются).',
+    'Nothing was saved: fix these rows and upload the file again.': 'Ничего не сохранено: исправьте эти строки и загрузите файл снова.',
+    'The file has nothing new: no site changed.': 'В файле нет ничего нового: ни один сайт не изменился.', 'Download template': 'Скачать шаблон',
+    'The template lists every page of the job’s sites with their site, domain and slug filled in (and what a CSV or the text editor set before): fill in what you want to change.': 'В шаблоне есть все страницы сайтов задания, с уже заполненными сайтом, доменом и slug (и тем, что задали раньше через CSV или редактор текста): заполните то, что хотите изменить.',
+    'Saved {0} rows for {1} sites. The sites are being rebuilt.': 'Сохранено строк: {0}, сайтов: {1}. Сайты пересобираются.',
+    'Some pictures could not be downloaded; they are left out:': 'Некоторые картинки не удалось скачать, они пропущены:',
+    'The file is empty.': 'Файл пустой.', 'The file has no rows.': 'В файле нет строк.', 'Site name, domain and slug are required.': 'Название сайта, домен и slug обязательны.',
+    'This job has no site «{0}».': 'В этом задании нет сайта «{0}».', '«{0}» is not built yet.': '«{0}» ещё не собран.', '«{0}» is not a domain: write it like example.com.': '«{0}» — не домен: напишите как example.com.',
+    '«{0}» has two domains in the file: {1} and {2}.': 'У «{0}» в файле два домена: {1} и {2}.', 'This job’s languages are {0}; «{1}» is not one of them.': 'Языки этого задания: {0}; «{1}» среди них нет.',
+    'This job has one language ({0}); leave the language empty.': 'В этом задании один язык ({0}); оставьте язык пустым.', '«{0}» has no page «{1}». Its pages: {2}.': 'У «{0}» нет страницы «{1}». Его страницы: {2}.',
+    'The same page as on line {0} («{1}», {2}).': 'Та же страница, что в строке {0} («{1}», {2}).',
+    'H1 can be set only when the job’s «Page H1» is «The top block’s heading»: this job takes the H1 from the main text (write it there as <h1>).': 'H1 можно задать, только если в задании «H1 страницы» — «Заголовок верхнего блока»: это задание берёт H1 из главного текста (напишите его там как <h1>).',
+    '{0} is too long: {1} characters at most.': '{0} слишком длинный: не больше {1} символов.', 'The content is too long (300 KB at most).': 'Контент слишком длинный (не больше 300 КБ).',
+    'The job is still building. Upload the file when it is done.': 'Задание ещё собирается. Загрузите файл, когда сборка закончится.', 'The file is too large (20 MB at most).': 'Файл слишком большой (не больше 20 МБ).',
+    'Loading…': 'Загрузка…', 'Description': 'Описание', 'Name': 'Название',
+    'Site labels: menu, captions and buttons of the blocks': 'Надписи сайта: меню, подписи и кнопки блоков', 'Offer': 'Бонус', 'title': 'название', 'who can claim': 'кто может получить', 'Menu item': 'Пункт меню',
+    'Site name': 'Название сайта',
+    'Saving…': 'Сохраняем…', 'Texts in blocks': 'Тексты в блоках', 'Main text': 'Главный текст', 'Download': 'Скачать', 'Edit blocks': 'Изменить блоки', 'Every text of the site: headings, intros, FAQ, buttons, brand texts, page titles': 'Все тексты сайта: заголовки, вступления, FAQ, кнопки, тексты брендов, заголовки страниц',
+    'Texts in blocks: {0}': 'Тексты в блоках: {0}', 'Find a text…': 'Найти текст…', 'Only edited': 'Только изменённые', 'edited': 'изменён', 'Reset': 'Вернуть',
+    'Save {0} changes and update the site': 'Сохранить изменения ({0}) и обновить сайт', 'On every page (header, footer, buttons)': 'На всех страницах (шапка, подвал, кнопки)',
+    'Brand text: {0}': 'Текст бренда: {0}', 'Page: {0}': 'Страница: {0}', '{0} texts': 'текстов: {0}', '{0} edited': 'изменено: {0}',
+    'Template page «{0}»: one text for each of its pages ({item} is the brand or article)': 'Шаблон страниц «{0}»: один текст для всех таких страниц ({item} — бренд или статья)',
+    'Page title and description (SEO)': 'Заголовок и описание страницы (SEO)',
+    'Every text of the site as the generator, the template and the AI wrote it. Change what you want and save: your wording stays, also when the AI writes the text again; «Reset» gives a text back to the generator. Page titles and descriptions set by a CSV file win over the ones here.': 'Все тексты сайта — как их сделали генератор, шаблон и ИИ. Измените нужное и сохраните: ваши формулировки остаются, даже когда ИИ пишет тексты заново; «Вернуть» отдаёт текст обратно генератору. Заголовки и описания страниц из CSV-файла важнее заданных здесь.',
+    'These are the main language’s texts. After saving, press «Translate» on the site’s card: the language versions get the changed texts translated.': 'Это тексты основного языка. После сохранения нажмите «Перевести» на карточке сайта: языковые версии получат перевод изменённых текстов.',
+    'Heading': 'Заголовок', 'Subheading': 'Подзаголовок', 'Small heading': 'Надзаголовок', 'Intro': 'Вступление', 'Note': 'Примечание', 'Question': 'Вопрос', 'Answer': 'Ответ',
+    'Label': 'Надпись', 'Button': 'Кнопка', 'Second button': 'Вторая кнопка', 'Summary': 'Кратко', 'Verdict': 'Вывод', 'Pros': 'Плюс', 'Cons': 'Минус', 'Score reasons': 'Причина оценки',
+    'Item': 'Пункт', 'Row': 'Строка', 'Tab': 'Вкладка', 'Tile': 'Плитка', 'Caption': 'Подпись', 'Picture description': 'Описание картинки',
+    'This site has no such text: ': 'На этом сайте нет такого текста: ', 'The job is still building. Edit the texts when it is done.': 'Задание ещё собирается. Измените тексты, когда сборка закончится.',
     'Download sites': 'Скачать сайты', 'Domain of {0}': 'Домен {0}', 'Choose at least one site.': 'Выберите хотя бы один сайт.', 'Site': 'Сайт',
     'Every page, language version, image, logo and font of each site, ready to upload to a host. The domain goes into the canonical links and schema addresses; a site without one gets no canonical links. With several site types, each type gets its own folder.':
       'Все страницы, языковые версии, картинки, логотипы и шрифты каждого сайта — готово к загрузке на хостинг. Домен попадает в canonical-ссылки и адреса в схемах; у сайта без домена canonical-ссылок нет. Если типов сайтов несколько, у каждого своя папка.',
@@ -441,6 +534,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Stacked: cards wrap into a grid': 'Сеткой: карточки переносятся в сетку', 'Wide tables keep their sideways scroll either way.': 'Широкие таблицы в любом случае прокручиваются вбок.',
     'Swipe': 'Листаются', 'Stacked': 'Сеткой',
     'Affiliate disclosure (casino reviews, brand reviews, news)': 'Раскрытие партнёрских ссылок (обзоры казино, отзывы, новости)', 'A strip at the top of every page': 'Полоса вверху каждой страницы',
+    'Page H1': 'H1 страницы', 'The top block’s heading': 'Заголовок верхнего блока', 'From the main text (its H1)': 'Из главного текста (его H1)',
+    'From the main text: the H1 you write in a page’s main text is the page’s H1, and the top block’s heading stays as it looks, but not as a heading. A page whose main text has no H1 keeps the top block’s.': 'Из главного текста: H1, написанный в главном тексте страницы, становится H1 страницы, а заголовок верхнего блока выглядит как прежде, но уже не является заголовком. Страница, в главном тексте которой нет H1, оставляет H1 верхнего блока.',
     'In the footer': 'В подвале', 'Affiliate disclosure': 'Раскрытие партнёрских ссылок', 'Strip at the top': 'Полоса вверху',
     'The line saying the site earns a commission through its links. Most gambling advertising rules require it: with Off, checking the market’s rules is up to you, and each site carries a build note. Off also labels a ranking’s partner slot «Our pick» and leaves out the template’s texts about paid places and commissions.': 'Строка о том, что сайт получает комиссию по своим ссылкам. Её требуют большинство правил рекламы азартных игр: при «Выкл» проверка правил рынка — на вас, а у каждого сайта будет заметка сборки. При «Выкл» место партнёра в рейтингах подписано «Наш выбор», а тексты шаблона о платных местах и комиссиях не выводятся.',
     'Off (no disclosure)': 'Выкл (без раскрытия)',
@@ -573,7 +668,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   }
   var AVAIL = {};
   function catalog() { return CAT ? Promise.resolve(CAT) : api('catalog').then(function (c) { CAT = c; return c; }); }
-  function langName(c) { return L((CAT && CAT.languages && CAT.languages[c]) || { en: 'English', ru: 'Russian', kk: 'Kazakh', pt: 'Portuguese' }[c] || c); }
+  function langName(c) { return L((CAT && CAT.languages && CAT.languages[c]) || { en: 'English', ru: 'Russian', kk: 'Kazakh', pt: 'Portuguese'}[c] || c); }
   function jobLangs(j) { return j && j.spec && j.spec.langs && j.spec.langs.list && j.spec.langs.list.length > 1 ? j.spec.langs.list : null; }
   var JLANGS = null; // the shown job's languages (multi-language jobs), for the site cards
   function fail(e) { main.innerHTML = '<p class="err">' + esc(L(e.message || String(e))) + '</p>'; }
@@ -583,7 +678,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   /* Settings: one page, a tab per area */
   function settingsTabs(on) {
     return '<h2>' + L('Settings') + '</h2><nav class="stabs" aria-label="' + L('Settings') + '">'
-      + [['thresholds', '#/settings', L('Thresholds')], ['vertex', '#/settings/vertex', 'Vertex AI']].map(function (t) {
+      + [['thresholds', '#/settings', L('Thresholds')], ['vertex', '#/settings/vertex', 'Vertex AI'], ['prompts', '#/settings/prompts', L('Prompts')]].map(function (t) {
         return '<a href="' + t[1] + '"' + (t[0] === on ? ' aria-current="page"' : '') + '>' + t[2] + '</a>';
       }).join('') + '</nav>';
   }
@@ -607,6 +702,58 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           scope: document.getElementById('sscope').value, rebuilds: +document.getElementById('satt').value }, 'PUT')
           .then(function () { document.getElementById('smsg').textContent = L('Saved.'); }).catch(function (x) { document.getElementById('smsg').textContent = L(x.message); });
       };
+    }).catch(fail);
+  }
+
+  /* ---------- settings: the prompts that write texts (generator/prompts.php) */
+  function promptErr(m) { // the server's check, in the interface's language
+    var x;
+    if ((x = /^Unknown field \{\{(\w+)\}\}\. This prompt’s fields: (.*)\.$/.exec(m))) return L('Unknown field {0}. This prompt’s fields: {1}.', '{{' + x[1] + '}}', x[2] === 'none' ? L('none') : x[2]);
+    if ((x = /^\{\{\/(\w+)\}\} closes a section that is not open\.$/.exec(m))) return L('{0} closes a section that is not open.', '{{/' + x[1] + '}}');
+    if ((x = /^\{\{#(\w+)\}\} is not closed with/.exec(m))) return L('{0} is not closed with {1}.', '{{#' + x[1] + '}}', '{{/' + x[1] + '}}');
+    if ((x = /^The prompt needs \{\{(\w+)\}\}/.exec(m))) return L('The prompt needs {0}: without it the model does not get the texts.', '{{' + x[1] + '}}');
+    return L(m);
+  }
+  function promptsPage() {
+    api('prompts').then(function (d) {
+      var groups = [];
+      d.prompts.forEach(function (p) { if (groups.indexOf(p.group) < 0) groups.push(p.group); });
+      main.innerHTML = settingsTabs('prompts') + '<h3>' + L('Prompts') + '</h3>'
+        + '<p class="muted" style="max-width:820px">' + L('Every prompt the generator sends to the AI to write texts. Edit the wording and save: the next texts written use it.') + ' '
+        + L('{{name}} is filled in by the generator (the list under each prompt says with what); {{#name}}…{{/name}} is kept only when name has a value, {{^name}}…{{/name}} only when it has none. The line that says how to answer is always added as it is: the generator reads the answer in that shape.') + '</p>'
+        + '<p class="muted" style="max-width:820px">' + L('Texts already written stay as they are: write them again on the job page. Translations are kept per text, so an edited translation prompt applies to new or changed texts.') + '</p>'
+        + groups.map(function (g) {
+          return '<h3 style="margin-top:28px">' + esc(L(g)) + '</h3>' + d.prompts.filter(function (p) { return p.group === g; }).map(function (p) {
+            var vars = Object.keys(p.vars);
+            return '<form class="card pform" data-id="' + esc(p.id) + '" style="display:grid;gap:10px;margin-bottom:16px;max-width:1000px">'
+              + '<div class="row" style="justify-content:space-between;align-items:baseline"><b>' + esc(L(p.title)) + '</b><span class="chip pedit"' + (p.edited ? '' : ' hidden') + '>' + L('edited') + '</span></div>'
+              + '<span class="muted" style="font-size:13px">' + esc(L(p.about)) + '</span>'
+              + '<textarea class="ptext" aria-label="' + esc(L(g) + ' — ' + L(p.title)) + '" spellcheck="false" rows="' + Math.min(30, Math.max(3, p.text.split('\n').length + 1)) + '" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace">' + esc(p.text) + '</textarea>'
+              + (p.answer ? '<div class="muted" style="font-size:13px">' + L('Always added at the end:') + ' <code>' + esc(p.answer) + '</code>' + (p.tail_about ? ', ' + esc(L(p.tail_about)) : '') + '</div>' : '')
+              + (vars.length ? '<details><summary class="muted" style="font-size:13px;cursor:pointer">' + L('Fields ({0})', vars.length) + '</summary><ul style="margin:6px 0 0;padding-left:18px;list-style:disc;font-size:13px">'
+                + vars.map(function (v) { return '<li><code>{{' + esc(v) + '}}</code> — ' + esc(L(p.vars[v])) + (p.required.indexOf(v) >= 0 ? ' <b>' + L('(required)') + '</b>' : '') + '</li>'; }).join('') + '</ul></details>' : '')
+              + '<div class="row"><button class="primary psave">' + L('Save') + '</button><button type="button" class="btn preset"' + (p.edited ? '' : ' hidden') + '>' + L('Back to the original') + '</button><span class="muted pmsg" role="status"></span></div>'
+              + '</form>';
+          }).join('');
+        }).join('');
+      var fit = function (t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 4, 640) + 'px'; }; // the whole prompt in view (long ones scroll)
+      [].forEach.call(document.querySelectorAll('.ptext'), function (t) { fit(t); t.addEventListener('input', function () { fit(t); }); });
+      [].forEach.call(document.querySelectorAll('.pform'), function (f) {
+        var id = f.dataset.id, msg = f.querySelector('.pmsg'), def = d.prompts.filter(function (p) { return p.id === id; })[0].default;
+        var mark = function (edited) { f.querySelector('.pedit').hidden = !edited; f.querySelector('.preset').hidden = !edited; };
+        var send = function (method, body) {
+          msg.textContent = ''; msg.classList.remove('err');
+          api('prompts/' + encodeURIComponent(id), body, method).then(function () {
+            var t = f.querySelector('.ptext');
+            if (method === 'DELETE') { t.value = def; fit(t); }
+            var edited = method !== 'DELETE' && t.value.replace(/\s+$/, '') !== def;
+            mark(edited);
+            msg.textContent = method === 'DELETE' ? L('The original is back.') : L('Saved.');
+          }).catch(function (x) { msg.textContent = promptErr(x.message || String(x)); msg.classList.add('err'); });
+        };
+        f.onsubmit = function (e) { e.preventDefault(); send('PUT', { text: f.querySelector('.ptext').value }); };
+        f.querySelector('.preset').onclick = function () { if (confirm(L('Put back the original prompt? Your wording is removed.'))) send('DELETE'); };
+      });
     }).catch(fail);
   }
 
@@ -1045,13 +1192,15 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         + '<span class="muted" style="font-size:13px">' + L('Wide tables keep their sideways scroll either way.') + '</span></div>'
         + '<div class="field"><label class="lbl" for="jdisc">' + L('Affiliate disclosure (casino reviews, brand reviews, news)') + '</label><select id="jdisc"><option value="off" selected>' + L('Off (no disclosure)') + '</option><option value="top">' + L('A strip at the top of every page') + '</option><option value="footer">' + L('In the footer') + '</option></select>'
         + '<span class="muted" style="font-size:13px">' + L('The line saying the site earns a commission through its links. Most gambling advertising rules require it: with Off, checking the market’s rules is up to you, and each site carries a build note. Off also labels a ranking’s partner slot «Our pick» and leaves out the template’s texts about paid places and commissions.') + '</span></div>'
+        + '<div class="field"><label class="lbl" for="jh1">' + L('Page H1') + '</label><select id="jh1"><option value="top" selected>' + L('The top block’s heading') + '</option><option value="text">' + L('From the main text (its H1)') + '</option></select>'
+        + '<span class="muted" style="font-size:13px">' + L('From the main text: the H1 you write in a page’s main text is the page’s H1, and the top block’s heading stays as it looks, but not as a heading. A page whose main text has no H1 keeps the top block’s.') + '</span></div>'
         + '<div id="jf-park" hidden><div class="field tset-box" id="jf-rank"><span class="lbl">' + L('Rankings') + ' <span class="muted tset-for">' + L('for every casino review site of this job') + '</span></span>'
         + '<div class="row jrrow">' + L('Your brand’s score: from') + ' <input type="text" inputmode="decimal" id="jkown0" placeholder="8.5"> ' + L('to') + ' <input type="text" inputmode="decimal" id="jkown1" placeholder="9.2"></div>'
         + '<div class="row jrrow">' + L('Its position: from') + ' <input type="number" id="jkpos0" min="1" max="17" placeholder="1"> ' + L('to') + ' <input type="number" id="jkpos1" min="1" max="17" placeholder="3"></div>'
         + '<span class="lbl" style="margin-top:6px">' + L('Competitors') + '</span><div id="jkriv" class="brows"></div><div class="row"><button type="button" id="jkadd">' + L('+ Add competitor') + '</button></div>'
         + '<div class="row jrrow" id="jksample">' + L('Without competitors: made-up operators') + ' <input type="number" id="jsample" min="0" max="16" value="7"></div>'
         + '<p class="muted" id="jkmsg" style="margin:4px 0 0;font-size:13px"></p>'
-        + '<span class="muted" style="font-size:13px">' + L('Each site draws its own ranking: your brand’s position and score within these ranges, and each competitor’s score within its range, so the rankings differ from site to site. The order always follows the scores: whoever is above your brand scores higher, overall and on every criterion, whoever is below scores lower. Empty score fields: your brand keeps its master review data, competitors without a range get 6.5–9.4. Competitors you name replace the made-up operators; their data (bonuses, payouts, texts) is example data until you replace it, so check it before a site goes live.') + '</span></div><div class="field tset-box" id="jf-shots"><span class="lbl">' + L('App screenshots') + ' <span class="muted tset-for">' + L('for every app site of this job') + '</span></span><div id="jshots" class="shots"></div>'
+        + '<span class="muted" style="font-size:13px">' + L('Each site draws its own ranking: your brand’s position and score within these ranges, and the competitors’ scores (from 6.5 to 9.4, set so that your brand gets its position), so the rankings differ from site to site. The order always follows the scores: whoever is above your brand scores higher, overall and on every criterion, whoever is below scores lower. Empty score fields: your brand keeps its master review data. Above 9.2 your brand can only be first, below 6.7 only last. A competitor’s places (optional) keep it within those places on every site; empty: any place. Competitors you name replace the made-up operators; their data (bonuses, payouts, texts) is example data until you replace it, so check it before a site goes live.') + '</span></div><div class="field tset-box" id="jf-shots"><span class="lbl">' + L('App screenshots') + ' <span class="muted tset-for">' + L('for every app site of this job') + '</span></span><div id="jshots" class="shots"></div>'
         + '<input type="file" id="jshotfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="jshotmore" accept="image/png,image/jpeg,image/webp" multiple hidden>'
         + '<p class="err" id="jshoterr" hidden></p>'
         + '<span class="muted" style="font-size:13px">' + L('Real screenshots of your app, portrait, at least 600 px wide. The main one takes the most prominent phone in every section; the others fill the rest, never twice in one section, in a different order on each site. A section shows no more phones than you upload. A screenshot always fills its phone and is trimmed, never stretched: «Keep in view» picks the part that stays visible, the two previews show a narrow and a wider phone. «What it shows» is used for the image description and the captions.') + '</span></div>'
@@ -1308,18 +1457,25 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         r = r || {};
         var row = document.createElement('div');
         row.className = 'jkrow';
+        row.dataset.min = r.min == null ? '' : r.min; // a score range saved on an older job stays as it was (new competitors: 6.5–9.4)
+        row.dataset.max = r.max == null ? '' : r.max;
         row.innerHTML = '<input type="text" class="jkname" maxlength="60" placeholder="' + L('Competitor name') + '" value="' + esc(r.name || '') + '">'
           + '<input type="text" class="jkdom" maxlength="120" placeholder="' + L('Domain (optional)') + '" value="' + esc(r.domain || '') + '">'
-          + '<span class="row" style="gap:6px;flex-wrap:nowrap">' + L('score') + ' <input type="text" inputmode="decimal" class="jkmin" placeholder="6.5" value="' + esc(r.min == null ? '' : r.min) + '" aria-label="' + L('Lowest score') + '"> – <input type="text" inputmode="decimal" class="jkmax" placeholder="9.4" value="' + esc(r.max == null ? '' : r.max) + '" aria-label="' + L('Highest score') + '"></span>'
+          + '<input type="text" class="jkpay" maxlength="40" placeholder="' + L('Withdrawal time per reviews, e.g. 10 min – 1 h (optional)') + '" title="' + L('Shown as reported by reviews. Leave empty when unknown: no time is shown then.') + '" value="' + esc(r.payout ? payText(r.payout) : '') + '">'
+          + '<span class="row" style="gap:6px;flex-wrap:nowrap">' + L('places') + ' <input type="number" class="jkp0" min="1" max="17" placeholder="–" value="' + esc(r.pos ? r.pos[0] : '') + '" aria-label="' + L('Highest place') + '"> – <input type="number" class="jkp1" min="1" max="17" placeholder="–" value="' + esc(r.pos ? r.pos[1] : '') + '" aria-label="' + L('Lowest place') + '"></span>'
           + '<button type="button" class="jkrm" aria-label="' + L('Remove') + '">×</button>';
         row.querySelector('.jkrm').onclick = function () { row.remove(); rankCheck(); };
         [].forEach.call(row.querySelectorAll('input'), function (i) { i.oninput = rankCheck; });
         document.getElementById('jkriv').appendChild(row);
       }
+      function payText(p) { // [fastest, slowest] minutes as the form shows it: «10 min – 1 h»
+        var one = function (m) { return m % 1440 === 0 ? m / 1440 + ' d' : m % 60 === 0 && m >= 60 ? m / 60 + ' h' : m + ' min'; };
+        return p[0] === p[1] ? one(p[0]) : one(p[0]) + ' – ' + one(p[1]);
+      }
       function rankNum(v) { v = String(v == null ? '' : v).trim().replace(',', '.'); return v === '' || isNaN(+v) ? null : Math.round(+v * 10) / 10; }
       function rankValue() {
         var rivals = [].map.call(document.querySelectorAll('.jkrow'), function (r) {
-          return { name: r.querySelector('.jkname').value.trim(), domain: r.querySelector('.jkdom').value.trim(), min: r.querySelector('.jkmin').value, max: r.querySelector('.jkmax').value };
+          return { name: r.querySelector('.jkname').value.trim(), domain: r.querySelector('.jkdom').value.trim(), payout: r.querySelector('.jkpay').value.trim(), min: r.dataset.min, max: r.dataset.max, pos: [+r.querySelector('.jkp0').value || 0, +r.querySelector('.jkp1').value || 0] };
         }).filter(function (r) { return r.name; });
         return { own: [document.getElementById('jkown0').value, document.getElementById('jkown1').value], pos: [+document.getElementById('jkpos0').value || 0, +document.getElementById('jkpos1').value || 0], rivals: rivals };
       }
@@ -1332,13 +1488,47 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         if (a == null) a = b; if (b == null) b = a;
         var p0 = v.pos[0] || v.pos[1] || 1, p1 = v.pos[1] || v.pos[0] || n;
         if (p1 > n || p0 > p1) { msg.className = 'err'; msg.textContent = L('Its position: from 1 to {0} (the number of brands in the ranking), the first number not above the second.', n); return false; }
-        if (a == null) { msg.className = 'muted'; msg.textContent = L('{0} brands in each ranking.', n); return true; }
+        var places = v.rivals.map(function (r) { var x = r.pos[0] || r.pos[1], y = r.pos[1] || r.pos[0]; return x ? [x, y] : null; }), anyPlace = places.some(Boolean);
+        for (var i = 0; i < places.length; i++) {
+          if (places[i] && (places[i][0] > places[i][1] || places[i][1] > n)) { msg.className = 'err'; msg.textContent = L('«{0}»: its places from 1 to {1} (the number of brands in the ranking), the first number not above the second.', v.rivals[i].name, n); return false; }
+        }
+        var match = function (free, iv) { // the same as the server (generator/ranking.php gen_rank_match)
+          iv = iv.slice();
+          for (var j = 0; j < free.length; j++) {
+            var q = free[j], best = -1;
+            iv.forEach(function (x, k) { if (x && x[0] <= q && q <= x[1] && (best < 0 || x[1] < iv[best][1])) best = k; });
+            if (best < 0) return false;
+            iv[best] = null;
+          }
+          return true;
+        };
+        var fits = function (s, p) { // can every competitor take a place, with the brand at p and score s?
+          var iv = [];
+          for (var k = 0; k < ranges.length; k++) {
+            var r = ranges[k], up = r[1] >= s + GAP - 1e-9, down = r[0] <= s - GAP + 1e-9, pl = places[k] || [1, n];
+            if (!up && !down) return false;
+            iv.push([up ? pl[0] : Math.max(pl[0], p + 1), down ? pl[1] : Math.min(pl[1], p - 1)]);
+          }
+          var free = []; for (var q = 1; q <= n; q++) if (q !== p) free.push(q);
+          return match(free, iv);
+        };
         var ok = [];
+        var noScore = a == null;
+        if (noScore && !anyPlace) { msg.className = 'muted'; msg.textContent = L('{0} brands in each ranking.', n); return true; }
+        if (noScore) { a = b = 5; ranges = ranges.map(function () { return [1, 10]; }); }
         for (var s = a; s <= b + 1e-9; s = Math.round((s + 0.1) * 10) / 10) {
+          if (anyPlace) {
+            for (var pp = p0; pp <= p1; pp++) if (ok.indexOf(pp) < 0 && fits(s, pp)) ok.push(pp);
+            continue;
+          }
           var above = 0, flex = 0, bad = false;
           ranges.forEach(function (r) { var up = r[1] >= s + GAP - 1e-9, down = r[0] <= s - GAP + 1e-9; if (!up && !down) bad = true; else if (up && !down) above++; else if (up) flex++; });
           if (bad) continue;
           for (var p = Math.max(p0, above + 1); p <= Math.min(p1, above + flex + 1); p++) if (ok.indexOf(p) < 0) ok.push(p);
+        }
+        if (!ok.length && anyPlace) {
+          var any = false; for (var pq = p0; pq <= p1 && !any; pq++) { var keep = ranges; ranges = ranges.map(function () { return [1, 10]; }); any = fits(5, pq); ranges = keep; }
+          if (!any) { msg.className = 'err'; msg.textContent = L('These places do not fit together: two competitors would need the same place, or a competitor would need your brand’s place. Widen a range of places.'); return false; }
         }
         ok.sort(function (x, y) { return x - y; });
         msg.className = ok.length ? 'muted' : 'err';
@@ -1448,6 +1638,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         document.getElementById('jcopy').value = ed.spec.copy || 'demo';
         document.getElementById('jrows').value = ed.spec.rows || 'swipe';
         document.getElementById('jdisc').value = ed.spec.disclosure || 'off';
+        document.getElementById('jh1').value = ed.spec.h1 || 'top';
         document.getElementById('jsample').value = ed.spec.sample_brands == null ? 0 : ed.spec.sample_brands;
         if (ed.spec.shots && ed.spec.shots.main) {
           var withUrl = function (s) { return { id: s.id, focus: s.focus || 'top', alt: s.alt || '', url: '/generator/api/shots/' + s.id + '?s=1' }; };
@@ -1509,7 +1700,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         try { localStorage.setItem(bkey, JSON.stringify(brands)); } catch (e) {}
         document.getElementById('go').disabled = true;
         api(ed ? 'jobs/' + ed.id : 'jobs', { project_id: +pid, name: document.getElementById('jname').value, market: mk.value, types: types, colors: colors,
-          brands: brands, copy: document.getElementById('jcopy').value, rows: document.getElementById('jrows').value, sample_brands: +document.getElementById('jsample').value || 0, disclosure: document.getElementById('jdisc').value, langs: langs, reviews: rv, shots: shotsValue(), rank: rankValue(), slots: SLOTS.value() }, ed ? 'PUT' : 'POST')
+          brands: brands, copy: document.getElementById('jcopy').value, rows: document.getElementById('jrows').value, sample_brands: +document.getElementById('jsample').value || 0, disclosure: document.getElementById('jdisc').value, h1: document.getElementById('jh1').value, langs: langs, reviews: rv, shots: shotsValue(), rank: rankValue(), slots: SLOTS.value() }, ed ? 'PUT' : 'POST')
           .then(function (r) { location.hash = '#/j/' + r.id; })
           .catch(function (x) { err.hidden = false; err.textContent = L(x.message); document.getElementById('go').disabled = false; });
       };
@@ -1580,7 +1771,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         fr.onload = function () {
           try {
             var st = fr.contentDocument.createElement('style');
-            st.textContent = '[role=dialog][id^="age-"],#sx-devtoggle,#sx-skeltoggle{display:none!important}html{overflow:auto!important}';
+            st.textContent = '[role=dialog][id^="age-"],#sx-devtoggle,#sx-skeltoggle,#sx-textedit{display:none!important}html{overflow:auto!important}';
             fr.contentDocument.head.appendChild(st);
           } catch (e) {}
         };
@@ -1598,7 +1789,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       + (s.warnings.length ? '<details class="warn"><summary>' + (s.warnings.length > 1 ? L('{0} build notes', s.warnings.length) : L('1 build note')) + '</summary><ul>' + s.warnings.slice(0, 12).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></details>' : '')
       + (s.status === 'built' ? seoCard(s) : '')
       + (s.status === 'built' ? '<div class="acts"><a class="btn primary" href="' + s.url + '" target="_blank" rel="noopener">' + L('Open site') + '</a>'
-        + (JLANGS && s.langs ? s.langs.map(function (c) { return '<a class="btn" href="/generated/' + s.id + '/' + c + '/index.html" target="_blank" rel="noopener" title="' + esc(L('Open the {0} version', langName(c))) + '">' + esc(c.toUpperCase()) + '</a>'; }).join('') : '') + '<a class="btn" href="/generator/api/sites/' + s.id + '/download" download title="' + L('Download the site, ready to upload (.zip). Set its domain in «Download sites» at the top.') + '">' + L('Site') + ' ↓</a>' + (s.brief ? '<a class="btn" href="' + s.brief + '" download title="' + L('Download the AI brief for the whole site (.txt)') + '">' + L('AI brief') + ' ↓</a>' : '') + (EDIT ? '<a class="btn" href="#/s/' + s.id + '">' + L('Edit') + '</a>' : '') + (JOB_RUNNING ? '' : rebuildBtn(s)) + '</div>'
+        + (JLANGS && s.langs ? s.langs.map(function (c) { return '<a class="btn" href="/generated/' + s.id + '/' + c + '/index.html" target="_blank" rel="noopener" title="' + esc(L('Open the {0} version', langName(c))) + '">' + esc(c.toUpperCase()) + '</a>'; }).join('') : '') + '<a class="btn" href="/generator/api/sites/' + s.id + '/download" download title="' + L('Download the site, ready to upload (.zip). Set its domain in «Download sites» at the top.') + '">' + L('Download') + ' ↓</a>' + (s.brief ? '<a class="btn" href="' + s.brief + '" download title="' + L('Download the AI brief for the whole site (.txt)') + '">' + L('AI brief') + ' ↓</a>' : '') + '<a class="btn" href="#/x/' + s.id + '" title="' + esc(L('Every text of the site: headings, intros, FAQ, buttons, brand texts, page titles')) + '">' + L('Texts in blocks') + '</a><a class="btn" href="#/t/' + s.id + '" title="' + esc(L('The main text of each page: HTML below all the sections')) + '">' + L('Main text') + '</a>' + (EDIT ? '<a class="btn" href="#/s/' + s.id + '">' + L('Edit blocks') + '</a>' : '') + (JOB_RUNNING ? '' : rebuildBtn(s)) + '</div>'
       : s.status === 'failed' && !JOB_RUNNING ? '<div class="acts">' + rebuildBtn(s) + '</div>' : '');
   }
   function rebuildBtn(s) { // one site again (api.php sites/<id>/rebuild); hidden while the job builds
@@ -1712,6 +1903,48 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         };
       });
     }).catch(fail);
+  }
+
+  // pages' SEO title, description, H1 and main text from a CSV file (generator/pagecsv.php)
+  function csvPanel(j, d) {
+    var h1Text = j.spec && j.spec.h1 === 'text';
+    return '<section class="card" aria-labelledby="csvh"><div class="row"><h3 id="csvh" style="margin:0">' + L('Pages from a CSV file') + '</h3><span class="sp"></span>'
+      + '<a class="btn" href="/generator/api/jobs/' + j.id + '/csv" download>' + L('Download template') + '</a> '
+      + '<label class="btn" for="csvfile" style="cursor:pointer">' + L('Upload CSV') + '</label><input type="file" id="csvfile" accept=".csv,text/csv,text/plain" hidden></div>'
+      + '<p class="muted" style="margin:8px 0 0;font-size:14px">' + L('One row per page. Columns: site name, domain, language, slug, SEO title, SEO description, H1, content (HTML). Site name (e.g. {0}), domain and slug («home» or «/» for the home page) are required; language only on multi-language jobs (empty: the main language). An empty cell leaves that value as it is. A header row is optional.', esc((d.sites[0] || {}).id || '')) + '</p>'
+      + (h1Text ? '<p class="muted" style="margin:6px 0 0;font-size:14px">' + L('This job takes the page’s H1 from the main text: leave the H1 column empty and write the H1 in the content as <h1>.') + '</p>' : '')
+      + '<p class="muted" style="margin:6px 0 0;font-size:14px">' + L('The template lists every page of the job’s sites with their site, domain and slug filled in (and what a CSV or the text editor set before): fill in what you want to change.') + '</p>'
+      + '<p class="muted" style="margin:6px 0 0;font-size:14px">' + L('The file is checked whole first: if a row has a mistake, nothing is saved. The sites it changes are then rebuilt (design and other texts stay).') + '</p>'
+      + '<div id="csvout" style="margin-top:8px"></div></section>';
+  }
+  function csvWire(id) {
+    var f = document.getElementById('csvfile'), out = document.getElementById('csvout');
+    if (!f) return;
+    f.onchange = function () {
+      var file = f.files[0];
+      f.value = '';
+      if (!file) return;
+      out.innerHTML = '<p class="notice" role="status"><span class="spin" aria-hidden="true"></span><span>' + L('Checking {0}…', esc(file.name)) + '</span></p>';
+      file.arrayBuffer().then(function (buf) {
+        var text;
+        try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { text = new TextDecoder('windows-1251').decode(buf); } // Excel on Russian Windows
+        return fetch('/generator/api/jobs/' + id + '/csv', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ csv: text }) })
+          .then(function (r) { return r.text().then(function (t) { try { return JSON.parse(t); } catch (e) { throw new Error(L('Server error ({0}): {1}', r.status, t.replace(/<[^>]+>/g, ' ').trim().slice(0, 300))); } }); });
+      }).then(function (r) {
+        var msg = function (e) { return L.apply(null, [e[1]].concat(e[2] || [])); };
+        if (r.errors) {
+          out.innerHTML = '<div class="err" role="alert"><b>' + L('Nothing was saved: fix these rows and upload the file again.') + '</b><ul style="margin:6px 0 0;padding-left:20px">'
+            + r.errors.slice(0, 50).map(function (e) { return '<li>' + (e[0] ? L('Line {0}', e[0]) + ': ' : '') + esc(msg(e)) + '</li>'; }).join('')
+            + (r.errors.length > 50 ? '<li>' + L('…and {0} more.', r.errors.length - 50) + '</li>' : '') + '</ul></div>';
+          return;
+        }
+        if (r.error) throw new Error(r.error);
+        out.innerHTML = '<p class="ok" role="status">' + (r.sites.length ? L('Saved {0} rows for {1} sites. The sites are being rebuilt.', r.rows, r.sites.length) : L('The file has nothing new: no site changed.')) + '</p>'
+          + (r.images && r.images.length ? '<div class="warn"><b>' + L('Some pictures could not be downloaded; they are left out:') + '</b><ul style="margin:6px 0 0;padding-left:20px">'
+            + r.images.map(function (e) { return '<li>' + L('Line {0}', e[0]) + ': ' + esc(L(e[1])) + '</li>'; }).join('') + '</ul></div>' : '');
+        if (r.sites.length) setTimeout(function () { job(id); }, 1500);
+      }).catch(function (x) { out.innerHTML = '<p class="err" role="alert">' + esc(L(x.message || String(x))) + '</p>'; });
+    };
   }
 
   function seoWire(id, d, jerr) {
@@ -2007,6 +2240,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           + ' ' + L('The comparison table updates when the job is done. You can leave this page; the build carries on.') + '</span></div>' : '')
         + usageLine(j.usage, true)
         + (!running && built ? seoPanel(j, d) : '')
+        + (!running && built ? csvPanel(j, d) : '')
         + '<p class="err" id="jerr" hidden></p>';
       var dEl = document.getElementById('diff');
       dEl.classList.toggle('stale', running);
@@ -2048,6 +2282,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       dlWire(j, d);
       briefWire(j, d);
       seoWire(id, d, jerr);
+      csvWire(id);
       var cmp = document.getElementById('jcmp');
       cmp.onchange = function () { cmp.disabled = true; api('jobs/' + id + '/compare', { compare: cmp.checked }, 'PUT').then(function () { cmp.disabled = false; diff(id, d); }).catch(function (x) { cmp.disabled = false; cmp.checked = !cmp.checked; jerr(x); }); };
       var rs = document.getElementById('restyle');
@@ -2175,6 +2410,139 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     document.body.appendChild(f);
   }
 
+  /* ---------- main text: each page's HTML, shown last before the footer in the site's own layout (block main-text) */
+  function textEditor(id, pageId, langId) {
+    api('sites/' + id + '/text').then(function (d) {
+      var lang = d.langs.indexOf(langId) >= 0 ? langId : (d.langs[0] || '');
+      var texts = d.text[lang] || {};
+      if (!d.pages.length) { main.innerHTML = '<p><a href="#/j/' + d.job.id + '">← ' + esc(d.job.name) + '</a></p><p class="err">' + L('The site is not built yet.') + '</p>'; return; }
+      var page = d.pages.some(function (p) { return p.id === pageId; }) ? pageId : d.pages[0].id;
+      var cur = d.pages.filter(function (p) { return p.id === page; })[0];
+      var has = function (p) { return texts[p.id] ? ' ✓' : ''; };
+      var go = function (l, p) { location.hash = '#/t/' + id + '/' + encodeURIComponent(p) + (l && l !== d.langs[0] ? '/' + encodeURIComponent(l) : ''); };
+      var langSel = d.langs.length > 1 ? '<div class="field"><label class="lbl" for="t-lang">' + L('Language') + '</label><select id="t-lang">'
+        + d.langs.map(function (l, i) { return '<option value="' + esc(l) + '"' + (l === lang ? ' selected' : '') + '>' + esc(langName(l)) + (i ? '' : ' (' + L('main') + ')') + '</option>'; }).join('') + '</select></div>' : '';
+      var pageFile = (lang && lang !== d.langs[0] ? lang + '/' : '') + cur.file;
+      main.innerHTML = '<p><a href="#/j/' + d.job.id + '">← ' + esc(d.job.name) + '</a></p><h2>' + L('Main text: {0}', esc(d.site)) + '</h2>'
+        + '<p class="muted">' + L('Shown below all the sections of the page, before the footer, in this site’s own layout of the text (whole, «Read the full text», accordion, summary first or cards). Saving updates the site’s pages; the design stays.') + '</p>'
+        + '<form id="tf" class="card" style="display:grid;gap:14px;margin-top:14px">'
+        + '<div class="row" style="align-items:flex-end;gap:14px">' + langSel + '<div class="field"><label class="lbl" for="t-page">' + L('Page') + '</label><select id="t-page">'
+        + d.pages.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === page ? ' selected' : '') + '>' + esc((p.title || p.file) + has(p)) + '</option>'; }).join('') + '</select></div>'
+        + '<a class="btn" href="/generated/' + esc(d.site) + '/' + esc(pageFile) + '" target="_blank" rel="noopener">' + L('Open page') + '</a></div>'
+        + '<div class="field"><label class="lbl" for="t-html">' + L('Text (HTML)') + '</label><textarea id="t-html" rows="18" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace">' + esc(texts[page] || '') + '</textarea>'
+        + '<span class="muted" style="font-size:13px">' + L('Kept: headings H2–H4 (H1 becomes H2 unless the job takes the page’s H1 from the main text; H5 becomes H3, H6 H4), paragraphs, lists, bold, italic, links (https://, or page:<id> for this site’s pages), tables, quotes, pictures with captions. Styles, classes, scripts and embeds are removed. Start sections with H2; a heading before the first paragraph is the text’s title.') + '</span></div>'
+        + '<div class="row"><button class="primary" id="t-save">' + L('Save and update the site') + '</button><span class="muted" id="t-words"></span></div><p class="err" id="t-err" hidden></p></form>';
+      var ta = document.getElementById('t-html');
+      var words = function () { var n = ta.value.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; document.getElementById('t-words').textContent = n ? L('{0} words', n) + (n < 250 ? ' · ' + L('under 250 words: always shown whole') : '') : L('No text: the page has no main text.'); };
+      ta.oninput = words; words();
+      document.getElementById('t-page').onchange = function () { go(lang, this.value); };
+      if (langSel) document.getElementById('t-lang').onchange = function () { go(this.value, page); };
+      document.getElementById('tf').onsubmit = function (e) {
+        e.preventDefault();
+        var b = document.getElementById('t-save'), er = document.getElementById('t-err');
+        b.disabled = true; er.hidden = true;
+        api('sites/' + id + '/text', { page: page, lang: lang, html: ta.value }, 'PUT').then(function (r) {
+          if (!r.images || !r.images.length) { location.hash = '#/j/' + d.job.id; return; }
+          b.disabled = false; // saved; some pictures stay linked to their own server
+          er.innerHTML = esc(L('Saved. These pictures could not be downloaded, so they still load from their own server:')) + '<br>' + r.images.map(esc).join('<br>'); er.hidden = false;
+        })
+          .catch(function (x) { b.disabled = false; er.textContent = L(x.message || String(x)); er.hidden = false; });
+      };
+    }).catch(fail);
+  }
+
+  /* ---------- every text of one site, edited by hand (generator/texts.php) */
+  var TXT_KEYS = { title: 'Heading', subtitle: 'Subheading', eyebrow: 'Small heading', text: 'Text', intro: 'Intro', note: 'Note', q: 'Question', a: 'Answer',
+    label: 'Label', cta: 'Button', button: 'Button', secondary: 'Second button', description: 'Description', summary: 'Summary', verdict: 'Verdict', pros: 'Pros',
+    cons: 'Cons', site_name: 'Site name', scores: 'Score reasons', items: 'Item', rows: 'Row', tabs: 'Tab', tiles: 'Tile', name: 'Name', body: 'Text', caption: 'Caption', alt: 'Picture description' };
+  function txtLabel(f) {
+    if (/^@promo\./.test(f.key || '')) return L('Offer') + ' · ' + L(/\.title$/.test(f.key) ? 'title' : 'who can claim');
+    if (/^@nav\./.test(f.key || '')) return L('Menu item') + ' · ' + (f.sections || []).join(', ');
+    if (f.group === 'strings') return L('Label') + ' · ' + (f.sections || []).join(', ');
+    var out = [];
+    f.field.forEach(function (k) {
+      if (/^\d+$/.test(String(k))) { if (out.length) out[out.length - 1] += ' ' + (+k + 1); else out.push('#' + (+k + 1)); }
+      else out.push(TXT_KEYS[k] ? L(TXT_KEYS[k]) : String(k));
+    });
+    return out.join(' · ') || L('Text');
+  }
+  function textsEditor(id) {
+    main.innerHTML = '<p class="muted">' + L('Loading…') + '</p>';
+    api('sites/' + id + '/texts').then(function (d) {
+      var F = d.fields, CH = {}; // CH: path → new text (null: back to the generator's)
+      var groups = [];
+      F.forEach(function (f, i) { f.i = i; var g = groups[groups.length - 1]; if (!g || g.id !== f.group) groups.push(g = { id: f.group, label: f.group_label, template: f.template, fields: [] }); g.fields.push(f); });
+      var gTitle = function (g) {
+        if (g.id === 'shared') return L('On every page (header, footer, buttons)');
+        if (g.id === 'strings') return L('Site labels: menu, captions and buttons of the blocks');
+        if (g.id.indexOf('brand:') === 0) return L('Brand text: {0}', esc(g.label));
+        return g.template ? L('Template page «{0}»: one text for each of its pages ({item} is the brand or article)', esc(g.id.slice(5))) : L('Page: {0}', esc(g.label));
+      };
+      var field = function (f) {
+        var rows = Math.min(12, Math.max(1, Math.ceil(f.text.length / 90) + (f.text.match(/\n/g) || []).length));
+        return '<div class="field txf" data-i="' + f.i + '"><div class="row" style="gap:8px"><label class="lbl" for="tx' + f.i + '">' + esc(txtLabel(f)) + '</label>'
+          + '<span class="chip warn txed"' + (f.edited ? '' : ' hidden') + '>' + L('edited') + '</span><span class="sp"></span>'
+          + '<button type="button" class="txreset" style="padding:2px 8px;font-size:12px"' + (f.edited ? '' : ' hidden') + '>' + L('Reset') + '</button></div>'
+          + '<textarea id="tx' + f.i + '" rows="' + rows + '" style="width:100%;font:14px/1.45 system-ui,sans-serif">' + esc(f.text) + '</textarea></div>';
+      };
+      main.innerHTML = '<p><a href="#/j/' + d.job.id + '">← ' + esc(d.job.name) + '</a></p><h2>' + L('Texts in blocks: {0}', esc(d.site)) + '</h2>'
+        + '<p class="muted">' + L('Every text of the site as the generator, the template and the AI wrote it. Change what you want and save: your wording stays, also when the AI writes the text again; «Reset» gives a text back to the generator. Page titles and descriptions set by a CSV file win over the ones here.') + '</p>'
+        + (d.langs.length > 1 ? '<p class="muted">' + L('These are the main language’s texts. After saving, press «Translate» on the site’s card: the language versions get the changed texts translated.') + '</p>' : '')
+        + '<div class="row" style="gap:12px;margin:12px 0;position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0">'
+        + '<input type="search" id="txq" placeholder="' + esc(L('Find a text…')) + '" style="flex:1;min-width:200px">'
+        + '<label class="inl"><input type="checkbox" id="txonly"> ' + L('Only edited') + '</label>'
+        + '<a class="btn" href="/generated/' + esc(d.site) + '/index.html" target="_blank" rel="noopener">' + L('Open site') + '</a>'
+        + '<button class="primary" id="txsave" disabled>' + L('Save and update the site') + '</button></div>'
+        + '<p id="txmsg" hidden></p>'
+        + groups.map(function (g, gi) {
+          var secs = [];
+          g.fields.forEach(function (f) { var s = secs[secs.length - 1]; if (!s || s.id !== f.section) secs.push(s = { id: f.section, block: f.block, fields: [] }); s.fields.push(f); });
+          var n = g.fields.filter(function (f) { return f.edited; }).length;
+          return '<details class="card txg"' + (gi === 0 ? ' open' : '') + ' style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">' + gTitle(g)
+            + ' <span class="muted" style="font-weight:400">· ' + L('{0} texts', g.fields.length) + (n ? ', ' + L('{0} edited', n) : '') + '</span></summary>'
+            + secs.map(function (sc) {
+              return '<div class="txs" style="margin-top:12px">' + (sc.id ? '<h4 style="margin:0 0 6px">' + esc(sc.id === 'SEO' ? L('Page title and description (SEO)') : sc.id) + (sc.block && sc.block !== 'seo' && sc.block !== sc.id ? ' <span class="muted" style="font-weight:400">' + esc(sc.block) + '</span>' : '') + '</h4>' : '')
+                + '<div style="display:grid;gap:10px">' + sc.fields.map(field).join('') + '</div></div>';
+            }).join('') + '</details>';
+        }).join('');
+      var save = document.getElementById('txsave'), msg = document.getElementById('txmsg');
+      var count = function () { var n = Object.keys(CH).length; save.disabled = !n; save.textContent = n ? L('Save {0} changes and update the site', n) : L('Save and update the site'); };
+      var mark = function (box, f) {
+        var v = CH.hasOwnProperty(f.path) ? CH[f.path] : f.text, edited = v !== null && v !== f.original && (CH.hasOwnProperty(f.path) || f.edited);
+        box.querySelector('.txed').hidden = !edited;
+        box.querySelector('.txreset').hidden = !edited;
+      };
+      [].forEach.call(document.querySelectorAll('.txf'), function (box) {
+        var f = F[+box.dataset.i], ta = box.querySelector('textarea');
+        ta.oninput = function () {
+          var v = ta.value;
+          if (v === f.text) delete CH[f.path]; else CH[f.path] = v.trim() === '' || v === f.original ? null : v;
+          if (CH[f.path] === null && !f.edited) delete CH[f.path];
+          mark(box, f); count();
+        };
+        box.querySelector('.txreset').onclick = function () { ta.value = f.original; ta.oninput(); };
+      });
+      var filter = function () {
+        var q = document.getElementById('txq').value.trim().toLowerCase(), only = document.getElementById('txonly').checked;
+        [].forEach.call(document.querySelectorAll('.txf'), function (box) {
+          var f = F[+box.dataset.i], ta = box.querySelector('textarea');
+          box.hidden = (q && ta.value.toLowerCase().indexOf(q) < 0 && txtLabel(f).toLowerCase().indexOf(q) < 0) || (only && box.querySelector('.txed').hidden);
+        });
+        [].forEach.call(document.querySelectorAll('.txs'), function (s) { s.hidden = !s.querySelector('.txf:not([hidden])'); });
+        [].forEach.call(document.querySelectorAll('.txg'), function (g) { var any = g.querySelector('.txf:not([hidden])'); g.hidden = !any; if (q || only) g.open = !!any; });
+      };
+      document.getElementById('txq').oninput = filter;
+      document.getElementById('txonly').onchange = filter;
+      save.onclick = function () {
+        save.disabled = true; msg.hidden = true; save.textContent = L('Saving…');
+        api('sites/' + id + '/texts', { fields: CH }, 'PUT').then(function () {
+          CH = {}; location.hash = '#/j/' + d.job.id;
+        }).catch(function (x) { count(); msg.className = 'err'; msg.textContent = L(x.message || String(x)); msg.hidden = false; });
+      };
+      window.onbeforeunload = function () { return Object.keys(CH).length && location.hash.indexOf('#/x/') === 0 ? true : undefined; };
+    }).catch(fail);
+  }
+
   /* ---------- editor: a type in a job (bulk) or one site; what is left on Automatic stays with the generator */
   function editor(kind, id, type) {
     var url = kind === 'type' ? 'jobs/' + id + '/editor/' + type : 'sites/' + id + '/editor';
@@ -2294,6 +2662,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     clearTimeout(poll);
     var h = location.hash.replace(/^#\/?/, '').split('/');
     if (h[0] === 'vertex' || (h[0] === 'settings' && h[1] === 'vertex')) return vertexPage();
+    if (h[0] === 'settings' && h[1] === 'prompts') return promptsPage();
     if (h[0] === 'settings') return settings();
     if (h[0] === 'markets') return GEN.markets(h);
     if (h[0] === 'slots') return GEN.slots(h);
@@ -2307,6 +2676,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     }
     if (h[0] === 'j' && h[2] === 'type' && h[3]) return editor('type', h[1], h[3]);
     if (h[0] === 's' && h[1]) return editor('site', h[1]);
+    if (h[0] === 't' && h[1]) return textEditor(h[1], h[2], h[3]);
+    if (h[0] === 'x' && h[1]) return textsEditor(h[1]);
     if (h[0] === 'j') return job(h[1]);
     projects();
   }

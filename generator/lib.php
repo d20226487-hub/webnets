@@ -18,6 +18,10 @@ require_once __DIR__ . '/edits.php';
 require_once __DIR__ . '/markets.php';
 require_once __DIR__ . '/types.php';
 require_once __DIR__ . '/translate.php';
+require_once __DIR__ . '/maintext.php';
+require_once __DIR__ . '/prompts.php';
+require_once __DIR__ . '/pagecsv.php';
+require_once __DIR__ . '/texts.php';
 require_once __DIR__ . '/shots.php';
 require_once __DIR__ . '/ranking.php';
 
@@ -251,6 +255,15 @@ function gen_db(): PDO
     }
     if (!in_array('domain', array_column($db->query('PRAGMA table_info(sites)')->fetchAll(), 'name'), true)) { // the site's own address, for downloads (generator/export.php)
         gen_db_add_column($db, 'ALTER TABLE sites ADD COLUMN domain TEXT');
+    }
+    if (!in_array('main_text', array_column($db->query('PRAGMA table_info(sites)')->fetchAll(), 'name'), true)) { // each page's main text, {page id: html} (block main-text)
+        gen_db_add_column($db, 'ALTER TABLE sites ADD COLUMN main_text TEXT');
+    }
+    if (!in_array('text_edits', array_column($db->query('PRAGMA table_info(sites)')->fetchAll(), 'name'), true)) { // the user's own wording of the site's texts, {path: text} (generator/texts.php)
+        gen_db_add_column($db, 'ALTER TABLE sites ADD COLUMN text_edits TEXT');
+    }
+    if (!in_array('page_seo', array_column($db->query('PRAGMA table_info(sites)')->fetchAll(), 'name'), true)) { // each page's SEO title, description and H1 from a CSV (generator/pagecsv.php)
+        gen_db_add_column($db, 'ALTER TABLE sites ADD COLUMN page_seo TEXT');
     }
     $cols = array_column($db->query('PRAGMA table_info(sites)')->fetchAll(), 'name');
     if (!in_array('checks', $cols, true) || array_search('fingerprint', $cols, true) < array_search('checks', $cols, true)) {
@@ -576,6 +589,9 @@ function gen_try_build(string $type, string $market, ?string $brand, array $choi
 {
     global $GEN_ROOT;
     set_error_handler(function ($no, $msg, $file, $line) {
+        if (!(error_reporting() & $no)) { // silenced with @ on purpose (sx_json retries a brand file being replaced): not a failure
+            return false;
+        }
         throw new ErrorException($msg . ' (' . basename($file) . ":$line)", 0, $no, $file, $line);
     });
     ob_start();
@@ -1212,6 +1228,27 @@ function gen_site_id(int $jobId, string $type, int $n): string
 }
 
 /** Build and export one site. Returns [ok, warnings, error, pages]. */
+/** A site's saved main texts as stored (JSON {page id: html}), or null. */
+function gen_site_main_text_raw(string $id): ?string
+{
+    $q = gen_db()->prepare('SELECT main_text FROM sites WHERE id = ?');
+    $q->execute([$id]);
+    $v = $q->fetchColumn();
+    return is_string($v) ? $v : null;
+}
+
+/** The pages of a built site, for the main text editor: [['id' => page id ('home' on one-page sites), 'title', 'file'], …]. */
+function gen_site_page_list(string $id): array
+{
+    global $GEN_ROOT;
+    $html = @file_get_contents("$GEN_ROOT/dist/generated/$id/index.html");
+    if ($html === false || !preg_match('#<script type="application/json" id="sx-devdata">(.*?)</script>#s', $html, $m)) {
+        return [];
+    }
+    $dev = json_decode($m[1], true) ?: [];
+    return array_map(fn($p) => ['id' => $p['i'] ?? 'home', 'title' => (string)($p['t'] ?? ''), 'file' => (string)($p['f'] ?? '')], $dev['pages'] ?? []);
+}
+
 function gen_build_site(array $site, string $market, array $brands = []): array
 {
     global $GEN_ROOT;
@@ -1236,6 +1273,8 @@ function gen_build_site(array $site, string $market, array $brands = []): array
         }
     }
     gen_shots_copy($site['id'], $cfg['shots_used'] ?? []); // the screenshots it shows, in its img/ folder
+    gen_mt_copy($site['id'], $cfg['media_used'] ?? []); // the pictures of its main texts, in its img/ folder
+    unset($cfg['media_used'], $cfg['main_text_langs'], $cfg['page_seo_langs']);
     require_once __DIR__ . '/slots.php';
     gen_slots_copy($site['id'], $cfg['slots_used'] ?? []); // the slot thumbnails of its game strip, in its img/ folder
     require_once __DIR__ . '/logos.php';
@@ -1271,6 +1310,36 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
     if ($langs) { // where its language switcher goes and how it looks
         $cfg['lang_ui'] = gen_lang_ui($plan, $site['id']);
     }
+    // each page's main text, last before the footer, per language; downloaded pictures point to the site's img/ folder
+    $mt = gen_mt_parse(array_key_exists('main_text', $site) ? $site['main_text'] : gen_site_main_text_raw($site['id']));
+    $cfg['media_used'] = [];
+    foreach ($mt as $lang => $pages) {
+        [$pages, $used] = gen_mt_localize($pages);
+        $cfg['media_used'] += $used;
+        if ($lang === '') {
+            $cfg['main_text'] = $pages;
+        } elseif ($pages) {
+            $cfg['main_text_langs'][$lang] = $pages;
+        }
+    }
+    // each page's SEO title, description and H1 from a CSV, per language (generator/pagecsv.php)
+    if (!array_key_exists('page_seo', $site)) {
+        $ps = gen_db()->prepare('SELECT page_seo FROM sites WHERE id = ?');
+        $ps->execute([$site['id']]);
+        $site['page_seo'] = $ps->fetchColumn() ?: null;
+    }
+    foreach (gen_pseo_parse($site['page_seo']) as $lang => $pages) {
+        if ($lang === '') {
+            $cfg['page_seo'] = $pages;
+        } elseif ($pages) {
+            $cfg['page_seo_langs'][$lang] = $pages;
+        }
+    }
+    if (($spec['links'] ?? '') === 'keitaro' && is_array($cfg['links'] ?? null)) { // referral links (sign-up, app stores, APK, games, every compared brand) as #keitaro, for the tracker
+        array_walk_recursive($cfg['links'], function (&$v) {
+            $v = is_string($v) ? '#keitaro' : $v;
+        });
+    }
     if (!empty($plan['avoid'])) { // block layouts the layout check found broken on this site (generator/layout.php)
         $cfg['avoid_variants'] = array_values(array_filter((array)$plan['avoid'], 'is_string'));
     }
@@ -1280,6 +1349,7 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
         $cfg['sections']['home']['offers'] = (bool)($plan['offers'] ?? crc32($site['id'] . '|offers') % 3 === 0);
     }
     $cfg['rows'] = ($plan['rows'] ?? 'swipe') === 'stack' ? 'stack' : 'swipe';
+    $cfg['h1_from'] = ($spec['h1'] ?? 'top') === 'text' ? 'text' : 'top'; // the page's H1: the top block's, or the main text's first h1
     $cfg['disclosure'] = in_array($spec['disclosure'] ?? 'top', ['top', 'footer', 'off'], true) ? $spec['disclosure'] : 'top'; // affiliate disclosure: top strip, footer or none
     if ($cfg['disclosure'] === 'off' && isset($cfg['content'])) { // the job turned the disclosure off: the template's texts about paid places and commissions go too
         $cfg['content'] = gen_strip_paid_mentions($cfg['content']);
@@ -1321,6 +1391,35 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
         $cfg = gen_apply_ai($cfg, $plan['ai']);
         if ($cfg['disclosure'] === 'off' && isset($cfg['content'])) { // AI text written while the disclosure was on keeps none of it either
             $cfg['content'] = gen_strip_paid_mentions($cfg['content']);
+        }
+    }
+    if (empty($site['_no_text_edits'])) { // the user's own wording (the site's «All texts» page, generator/texts.php), on top of everything
+        $edits = array_key_exists('text_edits', $site) ? gen_txt_edits($site['text_edits']) : gen_txt_edits_of($site['id']);
+        $strings = [];
+        foreach ($edits as $k => $v) { // strings/<key>: the site's wording of a UI string (menu labels, «Read also», block captions)
+            if (str_starts_with($k, 'strings/')) {
+                $strings[substr($k, 8)] = $v;
+                unset($edits[$k]);
+            } elseif (preg_match('#^promo/([^/]+)/(title|eligible)$#', $k, $pm)) { // an offer in the site's own words (lib/promo.php)
+                $cfg['promo_text']['map'][$pm[1]][$pm[2]] = $v;
+                $cfg['promo_text']['locale'] = $cfg['locale'] ?? null;
+                unset($edits[$k]);
+            } elseif ($k === 'site/name') { // a publisher site's own name (branded sites carry the brand's)
+                if (empty($cfg['brand'])) {
+                    $cfg['site']['name'] = $v;
+                }
+                unset($edits[$k]);
+            } elseif (str_starts_with($k, 'nav/')) { // a menu label in the site's own words (lib/blueprint.php reads cfg nav first)
+                $cfg['nav'][substr($k, 4)] = $v;
+                unset($edits[$k]);
+            }
+        }
+        if ($strings) {
+            $cfg['site_strings'] = ['locale' => $cfg['locale'] ?? null, 'map' => $strings]; // that language only (lib/render.php sx_context)
+        }
+        if ($edits) {
+            require_once __DIR__ . '/content.php';
+            $cfg = gen_apply_ai($cfg, ['fields' => $edits]);
         }
     }
     require_once __DIR__ . '/slots.php';

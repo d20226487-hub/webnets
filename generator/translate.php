@@ -168,7 +168,9 @@ function gen_site_lang_configs(array $site, array $cfg, array $langs): array
         if (!empty($cfg['site']['url'])) { // canonical links and the sitemap: the version's own folder
             $a['site']['url'] = rtrim($cfg['site']['url'], '/') . "/$c";
         }
-        unset($a['slugs']);
+        unset($a['slugs'], $a['media_used'], $a['main_text_langs'], $a['page_seo_langs']);
+        $a['main_text'] = $cfg['main_text_langs'][$c] ?? []; // its own main texts (the main language's are not shown in it)
+        $a['page_seo'] = $cfg['page_seo_langs'][$c] ?? []; // its own SEO titles, descriptions and H1s from the CSV
         if ($miss) {
             $warn[] = "$c: $miss texts are not translated yet (new or changed since the last translation): they show in the main language. Press «Translate» on this site’s card.";
         }
@@ -229,24 +231,7 @@ function gen_tr_system(string $from, string $to, string $mk): string
     $src = $from === '' ? 'its language' : (GEN_LANG_NAMES[$from] ?? $from); // '': the project's own text, in whatever language it was written
     $dst = GEN_LANG_NAMES[$to] ?? $to;
     $age = (int)($m['min_age'] ?? 18);
-    return implode("\n", [
-        "You are a native $dst copywriter and professional translator of gambling affiliate websites for $name.",
-        "Translate website copy from $src into $dst, the way a good $dst website for players in $name says it.",
-        '',
-        'Rules:',
-        "- Translate the meaning naturally and idiomatically, not word for word. Keep each text about as long as the source: it fills the same place in the layout. Headings and button labels stay short.",
-        '- Keep HTML tags and their attributes exactly; translate only the text between them.',
-        '- Keep placeholders in curly braces ({item}, {brand}, {n} …) exactly as they are.',
-        '- Keep brand names, product and game titles, promo codes, URLs and e-mail addresses unchanged. Names of people and place names are written the way this language writes them (in its alphabet).',
-        '- Keep every number, amount, percentage and currency exactly as in the source. Do not convert currencies, round or change figures.',
-        "- A text already written in $dst comes back as it is.",
-        '- Add nothing the source does not say (no claims, promises, offers or figures) and leave nothing out.',
-        "- Gambling in $name is for players aged $age and over: any age in the copy is $age.",
-        "- Use the words players in $name search for, and the form of address usual for gambling websites in $dst.",
-        '- The site adds its own licence and responsible-gambling notices in this language: do not add them.',
-        '',
-        'Answer with JSON only: {"<key>": "<translation>", …} with every key given.',
-    ]);
+    return gen_prompt('translate.system', ['target' => $dst, 'source' => $src, 'market' => $name, 'age' => $age]); // the wording: Settings → Prompts (generator/prompts.php)
 }
 
 /** The minimum ages of two markets (a translation may put the second's for the first's). */
@@ -293,8 +278,7 @@ function gen_tr_calls(array $texts, string $from, string $to, string $mk, array 
     $system = gen_tr_system($from, $to, $mk);
     $calls = [];
     foreach (array_chunk($texts, GEN_AI_BATCH, true) as $i => $chunk) {
-        $calls[$i] = ['keys' => array_keys($chunk), 'call' => ['prompt' => ($note !== '' ? "$note\n\n" : '') . "Translate these texts. JSON: key → text.\n\n```json\n"
-            . json_encode($chunk, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . "\n```", 'system' => $system, 'json' => true,
+        $calls[$i] = ['keys' => array_keys($chunk), 'call' => ['prompt' => gen_prompt('translate.prompt', ['note' => $note, 'texts' => json_encode($chunk, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)]), 'system' => $system, 'json' => true,
             'max' => gen_vertex_max('tok_translate'), 'meta' => $meta]];
     }
     return $calls;
@@ -360,7 +344,7 @@ function gen_tr_texts(array $texts, string $from, string $to, string $mk, array 
     [$out, $bad] = $round($texts, '');
     $left = array_diff_key($texts, $out);
     if ($left) {
-        [$o2] = $round($left, 'Some earlier translations changed or dropped a figure. Keep every number exactly as in the source this time.');
+        [$o2] = $round($left, gen_prompt('translate.retry'));
         $out += $o2;
     }
     return [$out, $tokens, $model, count($texts) - count($out)];

@@ -278,13 +278,8 @@ function gen_bfacts_fill(PDO $db, int $jobId, string $brandId): array
     foreach ($b['fields'] as $f) {
         $keys[$f['key']] = str_replace('{0}', $f['param'], $f['label']) . ' (' . $f['kind'] . ')';
     }
-    $prompt = "Read the project information and documents below and find these facts about the brand «{$b['name']}»:\n\n"
-        . json_encode($keys, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n\n"
-        . "Rules: take a value only when the text states it for this brand; never guess, estimate or take example values. A fact the text does not state is null."
-        . " Years as 4 digits, minutes and megabytes as whole numbers, dates as YYYY-MM-DD, lists as comma-separated text, taglines in the language named in the key."
-        . " For each value found, quote the words it comes from.\n\nAnswer with JSON only: {\"facts\": {\"<key>\": <value or null>}, \"quotes\": {\"<key>\": \"<quoted words>\"}}\n\n"
-        . "---\n\n$source";
-    $r = gen_vertex_generate($prompt, 'You extract facts from documents exactly as stated. You never invent or infer values.', true, gen_vertex_max('tok_facts'), null,
+    $prompt = gen_prompt('facts.job', ['brand' => $b['name'], 'facts' => json_encode($keys, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), 'source' => $source]); // the wording: Settings → Prompts
+    $r = gen_vertex_generate($prompt, gen_prompt('facts.system'), true, gen_vertex_max('tok_facts'), null,
         ['project' => (int)$p['id'] ?: null, 'job' => $jobId, 'kind' => 'facts', 'limit' => 'tok_facts']);
     $json = trim($r['text']);
     if (preg_match('/```(?:json)?\s*(.*?)```/s', $json, $mm)) {
@@ -578,14 +573,8 @@ function gen_pfacts_fill(PDO $db, int $projectId, array $fields): array
     if (!$keys) {
         return [];
     }
-    $prompt = "Read the project information and documents below and find these facts about the project's brand:\n\n"
-        . json_encode($keys, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n\n"
-        . "Rules: take a value only when the text states it; never guess, estimate or take example values. A fact the text does not state is null."
-        . " Years as 4 digits, minutes, amounts and megabytes as whole numbers, dates as YYYY-MM-DD, lists as comma-separated text."
-        . " The short description (one sentence, up to 140 characters), verdict (2–3 sentences), pros and cons (short items, one per line) are written in the documents' language from what the text says about the brand, with no claim or figure the text does not support; null when the text says nothing to base them on."
-        . " For each value found, quote the words it comes from.\n\nAnswer with JSON only: {\"facts\": {\"<key>\": <value or null>}, \"quotes\": {\"<key>\": \"<quoted words>\"}}\n\n"
-        . "---\n\n$source";
-    $r = gen_vertex_generate($prompt, 'You extract facts from documents exactly as stated. You never invent or infer values.', true, gen_vertex_max('tok_facts'), null,
+    $prompt = gen_prompt('facts.project', ['facts' => json_encode($keys, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), 'source' => $source]); // the wording: Settings → Prompts
+    $r = gen_vertex_generate($prompt, gen_prompt('facts.system'), true, gen_vertex_max('tok_facts'), null,
         ['project' => $projectId, 'kind' => 'facts', 'limit' => 'tok_facts']);
     $json = trim($r['text']);
     if (preg_match('/```(?:json)?\s*(.*?)```/s', $json, $mm)) {
@@ -735,38 +724,18 @@ function gen_btexts_write(PDO $db, int $jobId, string $projectPart): void
         $facts = gen_content_brand_facts(['_id' => $id] + $ops[$id], $job['market'], $m);
         $flines = implode("\n", array_map(fn($k, $x) => "- $k: $x", array_keys($facts), $facts));
         $offers = $slot === null ? 'casino and live casino' : ($slot === 'sports' ? 'sports betting' : 'sports betting and casino');
-        $P = [];
-        $P[] = "Write the editorial rating texts of the brand $name (it offers $offers) for a review and comparison site: " . implode(', ', $want) . '.';
-        $P[] = '';
-        $P[] = "- summary: one sentence, up to 140 characters, shown on ranking cards: the brand's main strength and one weakness.";
-        $P[] = "- verdict: 2–3 sentences, up to 350 characters, the review's conclusion: who the brand suits, what is good and what is weaker.";
-        $P[] = '- pros: 3 short items, up to 60 characters each.';
-        $P[] = '- Write amounts and counts as the market writes them (thousands separated by a space: 15 700, 2 000 ₸).';
-        $P[] = '- cons: 2–3 short items, up to 60 characters each: real limits the facts or project information show (for example no phone line, few live tables). Never invent problems, and always give at least one. The payment methods in the figures are only the ones the site lists; the project information may name more, so never call the payment choice limited unless it says so.';
-        $P[] = '';
-        $P[] = "Rules: write the brand exactly as $name. Use a figure only when it is in the brand figures or the project information below, exactly as given; otherwise write without a figure."
-            . ' No absolute or guaranteed claims, no promises of winnings, and no comparisons with other operators («fastest», «best in the list») unless the project information states them. Follow the market rules.';
-        $P[] = '';
-        $P[] = "## $name figures";
-        $P[] = $flines ?: '- none given';
-        $P[] = '';
-        $P[] = sx_ai_market_facts($m, $m['default_locale'] ?? 'en', []);
-        $P[] = '';
-        $P[] = $projectPart !== '' ? $projectPart : "## Project information\n\nNone given.";
-        $P[] = '';
-        $P[] = "The current texts are example copy from another brand (their claims and figures are not this brand's), given only for the length and tone:";
-        $P[] = '```json';
-        $P[] = json_encode($cur, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-        $P[] = '```';
-        $P[] = '';
-        $P[] = 'Write each language given above, in that language: ' . implode(', ', array_map(fn($l) => sx_brief_lang($l) . " ($l)", array_keys($cur))) . '.';
-        $P[] = 'Answer with JSON only, in this shape: {"<lang>": {"summary": "…", "verdict": "…", "pros": ["…"], "cons": ["…"]}} (only the texts asked for).';
+        $prompt = gen_prompt('brand.prompt', [ // the wording: Settings → Prompts (generator/prompts.php)
+            'brand' => $name, 'products' => $offers, 'wanted' => implode(', ', $want), 'figures' => $flines,
+            'market_rules' => sx_ai_market_facts($m, $m['default_locale'] ?? 'en', []), 'project' => $projectPart,
+            'current' => json_encode($cur, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT),
+            'languages' => implode(', ', array_map(fn($l) => sx_brief_lang($l) . " ($l)", array_keys($cur))),
+        ]);
         $allowed = gen_content_numbers($flines . "\n" . $projectPart);
         foreach ([24, 7, 365, (int)date('Y')] as $n) {
             $allowed['any'][(string)$n] = true;
         }
         try {
-            $r = gen_vertex_generate(implode("\n", $P), 'You write short, honest editorial texts about gambling operators from the data given. You never invent facts or figures.', true, gen_vertex_max('tok_brand'), null,
+            $r = gen_vertex_generate($prompt, gen_prompt('brand.system'), true, gen_vertex_max('tok_brand'), null,
                 ['project' => (int)$job['project_id'] ?: null, 'job' => $jobId, 'kind' => 'text', 'limit' => 'tok_brand']);
             $json = trim($r['text']);
             if (preg_match('/```(?:json)?\s*(.*?)```/s', $json, $mm)) {
@@ -1064,12 +1033,8 @@ function gen_poffers_fill(PDO $db, int $projectId): array
     if ($source === '') {
         throw new InvalidArgumentException('The project has no information or documents to read the offers from. Fill in «Project information» or upload a document first.');
     }
-    $prompt = "Read the project information and documents below and list the brand's offers (bonuses, promotions).\n\n"
-        . "For each offer give: type (one of " . implode(', ', GEN_POFFER_TYPES) . "), kind (one of " . implode(', ', array_keys(GEN_POFFER_KINDS)) . "), title (short, as the documents name it, in their language),"
-        . " percent, max (largest bonus amount), amount, count (free spins), code, wagering (multiple), min_deposit, max_bet, min_odds, expiry_days, conditions (one sentence in the language of the documents: who can claim, main terms), and quote (up to 12 words of the document, copied exactly, that name the offer)."
-        . " Amounts as whole numbers in the market currency. Take a value only when the text states it; a value the text does not state is null. Never invent offers or figures. At most 20 offers.\n\n"
-        . "Answer with JSON only: {\"offers\": [{…}]}\n\n---\n\n$source";
-    $r = gen_vertex_generate($prompt, 'You extract facts from documents exactly as stated. You never invent or infer values.', true, gen_vertex_max('tok_offers'), null, ['project' => $projectId, 'kind' => 'offers', 'limit' => 'tok_offers']);
+    $prompt = gen_prompt('offers.prompt', ['types' => implode(', ', GEN_POFFER_TYPES), 'kinds' => implode(', ', array_keys(GEN_POFFER_KINDS)), 'source' => $source]); // the wording: Settings → Prompts
+    $r = gen_vertex_generate($prompt, gen_prompt('facts.system'), true, gen_vertex_max('tok_offers'), null, ['project' => $projectId, 'kind' => 'offers', 'limit' => 'tok_offers']);
     $json = trim($r['text']);
     if (preg_match('/```(?:json)?\s*(.*?)```/s', $json, $mm)) {
         $json = $mm[1];

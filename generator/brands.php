@@ -304,6 +304,13 @@ function gen_materialise_brands(array $brands, string $market, int $jobId, strin
             $facts['min_deposit'] = gen_fit_promo_money(['markets' => ['xx'], 'terms' => ['min_deposit' => $facts['min_deposit']]], $market)['terms']['min_deposit'];
         }
         $facts['domain'] = $host;
+        if (!empty($b['rival'])) { // a real competitor named in the job: no invented withdrawal times, only the range the job gives
+            $facts['withdrawal_minutes'] = [];
+            unset($facts['withdrawal_range']);
+            if (!empty($b['payout'])) {
+                $facts['withdrawal_range'] = array_values($b['payout']);
+            }
+        }
         foreach (['games', 'live_tables', 'min_deposit'] as $k) {
             if (is_numeric($facts[$k] ?? null)) {
                 $v = $vary($k, $facts[$k], .4);

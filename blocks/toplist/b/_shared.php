@@ -17,7 +17,7 @@ $row = function (string $id, bool $isFeatured) use ($rankOf, $kf, $variant, $hn)
         . sx_brand_mark($id, cls('rank', 'logo'))
         . '<div class="' . cls('rank', 'who') . '"><' . $hn . ' class="' . cls('rank', 'name') . '">' . e($b['name']) . '</' . $hn . '>'
         . ($variant !== 'list' ? '<p class="' . cls('rank', 'sum') . '">' . e($b['r']['summary']) . '</p>' : '')
-        . '<p class="' . cls('rank', 'key') . '">' . sx_icon('bolt') . e(sx_key_fact($id, $kf)) . '</p></div>'
+        . (($kfv = sx_key_fact($id, $kf)) !== '' ? '<p class="' . cls('rank', 'key') . '">' . sx_icon('bolt') . e($kfv) . '</p>' : '') . '</div>'
         . '<p class="' . cls('rank', 'score') . '"><data class="' . cls('num') . '" value="' . e(str_replace(',', '.', $score)) . '">' . e($score) . '</data><small>/10</small></p>'
         . '<div class="' . cls('rank', 'go') . '">' . sx_brand_cta($id, $isFeatured ? 'featured' : 'list', cx('btn', ['btn', null, 'primary'], ['rank', 'cta']))
         . ($review ? '<a class="' . cls('rank', 'more') . '" href="' . sx_url($review) . '">' . e(t('casinos.read')) . '</a>' : '') . '</div>'

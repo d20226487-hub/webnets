@@ -1,7 +1,7 @@
 /* logo grid: heading with tabs beside it, then a dense grid of logo tiles with a play button each */
 .sx-toplist--logo-grid { background: var(--c-surface-2); }
 .sx-toplist__bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-5); min-width: 0; }
-.sx-toplist--logo-grid h1.sx-toplist__title { font-size: var(--fs-4); }
+.sx-toplist--logo-grid :is(h1, :where(.sx-h1)).sx-toplist__title { font-size: var(--fs-4); }
 .sx-toplist__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--sp-3); }
 .sx-toplist__ltile { display: grid; align-content: start; gap: var(--sp-2); padding: var(--sp-2) var(--sp-2) var(--sp-3); border-radius: var(--r); background: var(--c-surface); border: var(--bw) solid var(--c-border); text-align: center; }
 .sx-toplist__face { position: relative; display: grid; place-items: center; align-content: center; gap: 6px; aspect-ratio: 16 / 10; border-radius: var(--r-sm); color: #FFFFFF;

@@ -72,7 +72,7 @@ function sx_install(string $platform, string $pos, string $extra = ''): string
         'android' => ['play', t('app.play.small'), t('app.play.big')],
         'apk' => ['download', t('app.apk.small', ['size' => sx_app_size('apk')]), t('app.apk.big')],
     ][$platform];
-    $ext = preg_match('#^https?://#', $href) === 1;
+    $ext = sx_is_out_link($href);
     return '<a class="' . e(trim(cx('install', ['install', null, $platform]) . ' ' . $extra)) . '" href="' . sx_url($href) . '"'
         . ' data-cta="' . e($pos) . '" data-platform="' . e($platform) . '"' . ($ext ? ' rel="nofollow sponsored noopener" target="_blank"' : '') . '>'
         . sx_icon($icon) . '<span class="' . cls('install', 'text') . '"><small>' . e($small) . '</small><strong>' . e($big) . '</strong></span></a>';

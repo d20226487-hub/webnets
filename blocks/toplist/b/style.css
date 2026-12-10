@@ -4,7 +4,7 @@
 .sx-rank__crumbs li + li::before { content: "/"; margin-inline-end: var(--sp-2); opacity: .6; }
 .sx-rank__crumbs a { color: inherit; }
 .sx-rank__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
-h1.sx-rank__title { font-size: var(--fs-5); max-width: 24ch; }
+:is(h1, :where(.sx-h1)).sx-rank__title { font-size: var(--fs-5); max-width: 24ch; }
 h2.sx-rank__title { font-size: var(--fs-4); }
 .sx-rank__intro { margin: 0; color: var(--c-muted); max-width: 60ch; }
 .sx-rank__how { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 32px; font-size: var(--fs-0); color: var(--c-muted); }
@@ -28,7 +28,7 @@ h2.sx-rank__title { font-size: var(--fs-4); }
 .sx-rank__paidnote { margin: 0 0 6px; font-size: .75rem; font-weight: var(--fw-strong); text-transform: uppercase; letter-spacing: .05em; color: var(--c-muted); }
 @media (max-width: 760px) {
   .sx-rank__wrap { padding-block: var(--sp-4) var(--sp-6); gap: var(--sp-4); }
-  h1.sx-rank__title { font-size: var(--fs-4); }
+  :is(h1, :where(.sx-h1)).sx-rank__title { font-size: var(--fs-4); }
   .sx-rank__intro { display: none; }
   /* name and score, then the button, then the key fact and the summary: the first button stays on the first screen */
   .sx-rank__entry { grid-template-areas: "pos logo who score" "go go go go" "key key key key" "sum sum sum sum"; grid-template-columns: auto auto minmax(0, 1fr) auto; padding: var(--sp-3); gap: var(--sp-2) var(--sp-3); }

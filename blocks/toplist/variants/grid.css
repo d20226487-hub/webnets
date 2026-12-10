@@ -1,7 +1,7 @@
 /* grid: a centred heading on a tinted band, the brands as tiles with a large score */
 .sx-toplist--grid { background: var(--c-surface-2); }
 .sx-toplist--grid .sx-toplist__head { justify-items: center; text-align: center; }
-.sx-toplist--grid h1.sx-toplist__title { max-width: 22ch; }
+.sx-toplist--grid :is(h1, :where(.sx-h1)).sx-toplist__title { max-width: 22ch; }
 .sx-toplist--grid .sx-toplist__intro { margin-inline: auto; }
 .sx-toplist--grid .sx-toplist__list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-4); align-items: stretch; }
 .sx-toplist--grid .sx-toplist__list > li { display: grid; }

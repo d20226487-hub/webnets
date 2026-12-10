@@ -354,12 +354,12 @@ function sx_expand_blueprint(array $cfg, string $root, ?array $bp = null, string
             $props = ['variant' => $tv] + $props;
             $summary['sections'][] = "{$f['block']}:$tv";
         }
-        $blocks[] = ['block' => $f['block'], 'props' => $props];
+        $blocks[] = ['block' => $f['block'], 'props' => $props, 'sec' => $f['block']];
     }
     $h = $bp['frame']['header'];
     $hv = sx_choose_variant('header', $h['block'], $h['variants'] ?? null, $pins['header'] ?? null);
     SX::$trace[$pageId]['frame']['header'] = ['block' => $h['block'], 'variant' => $hv, 'allowed' => sx_allowed_variants($h['block'], $h['variants'] ?? null), 'picked' => ($pins['header'] ?? null) === $hv ? 'pinned' : 'seed'];
-    $blocks[] = ['block' => $h['block'], 'props' => ['variant' => $hv] + ($content['header'] ?? []) + ($h['props'] ?? [])];
+    $blocks[] = ['block' => $h['block'], 'props' => ['variant' => $hv] + ($content['header'] ?? []) + ($h['props'] ?? []), 'sec' => 'header'];
     $summary['sections'][] = "header:$hv";
 
     foreach ($ids as $id) {
@@ -369,7 +369,7 @@ function sx_expand_blueprint(array $cfg, string $root, ?array $bp = null, string
         SX::$trace[$pageId]['sections'][$id] += ['variant' => $v, 'allowed' => sx_allowed_variants($s['block'], $angle['variants'][$id] ?? null),
             'picked' => !empty($pins[$id]) && $pins[$id] === $v ? 'pinned' : 'seed'];
         // Props: content first, then the angle's section props (e.g. a lead topic), then the blueprint's defaults.
-        $blocks[] = ['block' => $s['block'], 'props' => ['variant' => $v] + ($content[$id] ?? []) + ($angle['props'][$id] ?? []) + ($s['props'] ?? [])];
+        $blocks[] = ['block' => $s['block'], 'props' => ['variant' => $v] + ($content[$id] ?? []) + ($angle['props'][$id] ?? []) + ($s['props'] ?? []), 'sec' => $id]; // sec: the section's id in content (the preview's text pencils)
         $summary['sections'][] = "$id:$v";
         $after = $cfg['after'][$id] ?? ''; // text below the section ("after": {section: html}, per page on multi-page types), written by the content step
         if (is_string($after) && trim(strip_tags($after)) !== '') {
@@ -377,16 +377,25 @@ function sx_expand_blueprint(array $cfg, string $root, ?array $bp = null, string
         }
     }
 
+    // the page's main text, last before the footer ("main_text": html; per page on multi-page types), layout by the site's seed
+    $mainText = is_string($cfg['main_text'] ?? null) ? $cfg['main_text'] : ($cfg['main_text']['home'] ?? '');
+    if (is_string($mainText) && trim(strip_tags($mainText, '<img>')) !== '') {
+        $mv = sx_choose_variant('main-text', 'main-text', null, $pins['main-text'] ?? null);
+        SX::$trace[$pageId]['sections']['main-text'] = ['block' => 'main-text', 'variant' => $mv, 'allowed' => sx_allowed_variants('main-text', null), 'picked' => ($pins['main-text'] ?? null) === $mv ? 'pinned' : 'seed'];
+        $blocks[] = ['block' => 'main-text', 'props' => ['variant' => $mv, 'html' => $mainText], 'sec' => 'main-text'];
+        $summary['sections'][] = "main-text:$mv";
+    }
+
     $f = $bp['frame']['footer'];
     $fv = sx_choose_variant('footer', $f['block'], $f['variants'] ?? null, $pins['footer'] ?? null);
     SX::$trace[$pageId]['frame']['footer'] = ['block' => $f['block'], 'variant' => $fv, 'allowed' => sx_allowed_variants($f['block'], $f['variants'] ?? null), 'picked' => ($pins['footer'] ?? null) === $fv ? 'pinned' : 'seed'];
-    $blocks[] = ['block' => $f['block'], 'props' => ['variant' => $fv] + ($footerDisclosure !== null ? ['disclosure' => $footerDisclosure] : []) + ($content['footer'] ?? [])];
+    $blocks[] = ['block' => $f['block'], 'props' => ['variant' => $fv] + ($footerDisclosure !== null ? ['disclosure' => $footerDisclosure] : []) + ($content['footer'] ?? []), 'sec' => 'footer'];
     $summary['sections'][] = "footer:$fv";
 
     foreach ($bp['frame']['overlay'] ?? [] as $o) {
         $ov = sx_choose_variant($o['block'], $o['block'], $o['variants'] ?? null, $pins[$o['block']] ?? null);
         SX::$trace[$pageId]['frame'][$o['block']] = ['block' => $o['block'], 'variant' => $ov, 'allowed' => sx_allowed_variants($o['block'], $o['variants'] ?? null), 'picked' => ($pins[$o['block']] ?? null) === $ov ? 'pinned' : 'seed'];
-        $blocks[] = ['block' => $o['block'], 'props' => ['variant' => $ov] + ($o['props'] ?? []) + ($content[$o['block']] ?? [])];
+        $blocks[] = ['block' => $o['block'], 'props' => ['variant' => $ov] + ($o['props'] ?? []) + ($content[$o['block']] ?? []), 'sec' => $o['block']];
         $summary['sections'][] = "{$o['block']}:$ov";
     }
 
@@ -580,6 +589,7 @@ function sx_expand_site(array $cfg, string $root): array
     foreach ($set as $pid => $p) {
         $base = $p['paged_of'] ?? $pid;
         $label = $cfg['nav'][$base] ?? $p['nav'] ?? $base;
+        $navKey = !isset($p['item_name']) && isset(SX::$ctx['strings'][$label]) ? $label : null;
         $label = $p['item_name'] ?? (isset(SX::$ctx['strings'][$label]) ? t($label) : $label);
         $map[$pid] = [
             'id' => $pid,
@@ -591,6 +601,9 @@ function sx_expand_site(array $cfg, string $root): array
             'source' => $p['source'] ?? null,
             'parent' => $p['parent'] ?? null,
             'blurb' => isset($p['blurb']) ? t($p['blurb']) : '',
+            'blurb_key' => isset($p['blurb'], SX::$ctx['strings'][$p['blurb']]) ? $p['blurb'] : null, // UI string keys: the text pencils offer them
+            'nav_key' => $navKey,
+            'nav_orig' => (string)($p['item_name'] ?? (isset(SX::$ctx['strings'][$p['nav'] ?? $base]) ? t($p['nav'] ?? $base) : ($p['nav'] ?? $base))), // without the site's own label (cfg nav)
             'in_nav' => $p['in_nav'] ?? ($pid !== 'home'),
             'topic' => $p['topic'] ?? null,
         ];
@@ -617,11 +630,12 @@ function sx_expand_site(array $cfg, string $root): array
             'angle' => $angleId,
             'content' => ($cfg['content'][$base] ?? []) + $sharedContent,
             'after' => $cfg['after'][$base] ?? [],
+            'main_text' => is_string($cfg['main_text'][$pid] ?? null) ? $cfg['main_text'][$pid] : '', // each page its own text (generated pages too)
             'variants' => ($cfg['variants'][$base] ?? []) + $shared,
             'sections' => $cfg['sections'][$base] ?? [],
             'removable' => $cfg['removable'][$base] ?? [],
             'order' => $cfg['order'][$base] ?? null,
-            'page' => $cfg['meta'][$base] ?? [],
+            'page' => array_merge($cfg['meta'][$base] ?? [], array_filter(array_intersect_key((array)($cfg['page_seo'][$pid] ?? []), ['title' => 1, 'description' => 1]), fn($v) => is_string($v) && $v !== '')), // the CSV's title and description, when it has them
             'look' => $cfg['look'] ?? null,
             'layout' => $cfg['layout'] ?? null,
         ];
@@ -650,6 +664,7 @@ function sx_expand_site(array $cfg, string $root): array
         $page['cta_brand'] = $p['cta_brand'] ?? null;
         $page['ctx'] = $p['ctx'] ?? []; // context for this page only, e.g. the iPhone page shows App Store buttons only
         $page['slug'] = $map[$pid]['slug'];
+        $page['h1'] = is_string($cfg['page_seo'][$pid]['h1'] ?? null) ? $cfg['page_seo'][$pid]['h1'] : null; // the CSV's H1: the top block's heading text
         if (empty($page['title']) && $base === $pid) {
             SX::$warnings[] = "meta.$pid.title is required (each page needs its own title).";
         }

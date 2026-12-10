@@ -20,7 +20,7 @@ if (!empty($props['library'])) {
     $layout = in_array($props['layout'] ?? '', ['stack', 'swipe'], true) ? $props['layout'] : ''; // a grid or a slider of its own, whatever the site's rows of cards do
     // a slot's picture links to the product: the site's brand link (the address of its main button)
     $go = !empty(SX::$ctx['cta_brand']) ? (sx_casino(SX::$ctx['cta_brand'])['link'] ?? '#go') : (SX::$ctx['links']['go'] ?? '#go');
-    $goAttr = preg_match('#^https?://#', (string)$go) === 1 ? ' rel="noopener" target="_blank"' : ''; // another site: a new tab
+    $goAttr = sx_is_out_link((string)$go) ? ' rel="noopener" target="_blank"' : ''; // another site: a new tab
     ?>
     <ul class="<?= cls('showcase', 'strip') ?> <?= cls('swipe') ?>"<?= $layout ? ' data-layout="' . $layout . '"' : '' ?><?= $cols ? ' data-cols style="--cols: ' . $cols . '; --cols-t: ' . ($cols === 6 ? 3 : $cols) . '"' : '' ?>>
       <?php foreach ($props['tiles'] as $i => $g): $c = $g['colors'] ?? ['#444', '#111']; ?>

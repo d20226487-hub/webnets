@@ -37,6 +37,8 @@ final class SX
     /** Review links only (ctx devspec): every block rendered on the page, in order, for the developer skeleton view. */
     public static array $dev = [];
     public static int $devDepth = 0;
+    /** The page-level block being rendered (devspec builds): the UI strings it uses are recorded on it (the text pencils). */
+    public static ?int $devTop = null;
     /** Builder X-ray: bytes per rendered block and per CSS part of the current page. */
     public static array $weights = [];
 }
@@ -49,6 +51,20 @@ function sx_context(array $ctx): void
     SX::$ctx['site'] += ['name' => SX::$ctx['brand']['name'] ?? 'Site', 'year' => date('Y')];
     if (!isset(SX::$ctx['strings'])) {
         SX::$ctx['strings'] = json_decode(file_get_contents("$root/i18n/strings.json"), true);
+    }
+    // the site's own wording of UI strings (generator: «Texts in blocks»), in the language it was written in
+    $own = SX::$ctx['site_strings'] ?? null;
+    if (is_array($own) && ($own['locale'] ?? null) === (SX::$ctx['locale'] ?? null)) {
+        foreach ((array)($own['map'] ?? []) as $k => $v) {
+            if (is_string($v) && isset(SX::$ctx['strings'][$k])) {
+                SX::$ctx['strings'][$k][SX::$ctx['locale']] = $v;
+                foreach (array_keys(SX::$ctx['strings']) as $pk) { // product wording ("key@sports") would win over it
+                    if (str_starts_with((string)$pk, "$k@")) {
+                        unset(SX::$ctx['strings'][$pk]);
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -107,6 +123,9 @@ function sx_fill(string $s, array $vars = []): string
 /** UI string from i18n/strings.json in the current locale (falls back to English). */
 function t(string $key, array $vars = []): string
 {
+    if (SX::$devTop !== null) {
+        sx_t_used($key);
+    }
     // Product-specific wording ("key@sports", "key@both") wins on sites with a "product" (casino reviews).
     $row = (!empty(SX::$ctx['product']) ? SX::$ctx['strings']["$key@" . SX::$ctx['product']] ?? null : null)
         ?? SX::$ctx['strings'][$key] ?? null;
@@ -115,6 +134,14 @@ function t(string $key, array $vars = []): string
         return $key;
     }
     return sx_fill($row[SX::$ctx['locale']] ?? $row['en'] ?? $key, $vars);
+}
+
+/** Records that the block being rendered shows UI string $key (devspec builds: the text pencils offer it). */
+function sx_t_used(string $key, $value = 1): void
+{
+    if (SX::$devTop !== null && isset(SX::$dev[SX::$devTop])) {
+        SX::$dev[SX::$devTop]['t'][$key] = $value; // "@nav.<page>" => label: a menu label in the site's own words (cfg nav)
+    }
 }
 
 /** Pick the current locale from a {locale: value} map (market compliance copy, brand taglines). */
@@ -296,6 +323,9 @@ function sx_block(string $name, array $props = []): string
     SX::$implUsed[$name][$impl][$variant] = true;
     $dev = !empty(SX::$ctx['devspec']) ? count(SX::$dev) : null;
     if ($dev !== null) {
+        if (SX::$devDepth === 0) {
+            SX::$devTop = $dev;
+        }
         SX::$dev[] = ['b' => $name, 'v' => $variant, 'i' => $impl, 'n' => SX::$devDepth++, 'p' => ['variant' => $variant] + sx_dev_props($m['fields'], $props)];
     }
     ob_start();
@@ -307,8 +337,16 @@ function sx_block(string $name, array $props = []): string
         return $html;
     }
     SX::$devDepth--;
+    if (SX::$devDepth === 0) {
+        SX::$devTop = null;
+    }
     // the skeleton view finds the block by this attribute on its first element (no comment markers in shipped code)
-    return trim($html) === '' ? $html : preg_replace('/<([a-zA-Z][\w-]*)/', '<$1 data-sxdev="' . $dev . '"', $html, 1);
+    if (trim($html) === '') {
+        return $html;
+    }
+    // on the block's first visible element: past leading <script>/<style>/<link>/<meta> and comments (e.g. a block's JSON-LD)
+    $skip = preg_match('/^(?:\s+|<!--.*?-->|<(script|style|noscript|template)\b[^>]*>.*?<\/\1>|<(?:link|meta)\b[^>]*>)*/s', $html, $m) ? strlen($m[0]) : 0;
+    return substr($html, 0, $skip) . preg_replace('/<([a-zA-Z][\w-]*)/', '<$1 data-sxdev="' . $dev . '"', substr($html, $skip), 1);
 }
 
 /**
@@ -406,6 +444,7 @@ function sx_reset_used(): void
     SX::$once = [];
     SX::$dev = [];
     SX::$devDepth = 0;
+    SX::$devTop = null;
 }
 
 /** Brand mark (inline SVG) + wordmark. Variant "mono" uses currentColor instead of brand colour. */
@@ -504,7 +543,7 @@ function sx_cta(string $pos, string $classes, bool $arrow = false): string
         return sx_brand_cta(SX::$ctx['cta_brand'], $pos, $classes, $arrow);
     }
     $href = SX::$ctx['links']['go'] ?? '#go';
-    $ext = preg_match('#^https?://#', $href) === 1;
+    $ext = sx_is_out_link($href);
     $label = sx_cta_label(in_array($pos, ['header', 'sticky'], true));
     if (mb_strlen($label) > 22) {
         $classes .= ' ' . cls('btn', null, 'wrap');
@@ -519,7 +558,7 @@ function sx_payment_name(string $id): string
     return [
         'kaspi' => 'Kaspi', 'halyk' => 'Halyk', 'visa' => 'Visa', 'mastercard' => 'Mastercard',
         'payid' => 'PayID', 'bpay' => 'BPAY', 'visa-debit' => 'Visa Debit', 'mastercard-debit' => 'Mastercard Debit',
-        'apple-pay' => 'Apple Pay', 'pix' => 'PIX', 'ted' => 'TED', 'debit' => 'Débito', 'bank' => t('pay.bank'),
+        'apple-pay' => 'Apple Pay', 'google-pay' => 'Google Pay', 'astropay' => 'AstroPay', 'crypto' => 'Crypto', 'pix' => 'PIX', 'ted' => 'TED', 'debit' => 'Débito', 'bank' => t('pay.bank'),
     ][$id] ?? $id;
 }
 
@@ -677,6 +716,15 @@ function sx_icon(string $name): string
 function sx_drop_gone_links(string $html): string
 {
     return preg_replace('#<a\b[^>]*href="\#sx-gone"[^>]*>.*?</a>#s', '', $html);
+}
+
+/** The placeholder href of referral links on sites whose links go through the Keitaro tracker (set up on the host). */
+const SX_TRACKER_HREF = '#keitaro';
+
+/** A link that leaves the site: a full address, or the tracker placeholder (a referral link, not a jump within the page). */
+function sx_is_out_link(string $href): bool
+{
+    return $href === SX_TRACKER_HREF || preg_match('#^https?://#', $href) === 1;
 }
 
 function sx_url($url): string

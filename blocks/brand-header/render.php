@@ -16,7 +16,7 @@ $rank = array_search($id, sx_casino_rank(), true) + 1;
       <p class="<?= $c('score') ?>"><strong class="<?= cls('num') ?>"><?= e(sx_score10(sx_casino_score($id))) ?></strong><span>/10</span><small><?= e(t('casinos.rank_of', ['n' => $rank, 'total' => count(sx_casino_ids())])) ?></small></p>
       <p class="<?= $c('verdict') ?>"><?= e($b['r']['verdict']) ?></p>
       <ul class="<?= $c('chips') ?>">
-        <li><?= sx_icon('bolt') ?><?= e(sx_key_fact($id, 'payouts')) ?></li>
+        <?php if (($kfp = sx_key_fact($id, 'payouts')) !== ''): ?><li><?= sx_icon('bolt') ?><?= e($kfp) ?></li><?php endif; ?>
         <li><?= sx_icon('wallet') ?><?= e(t('casinos.kf.min', ['v' => money($b['f']['min_deposit'])])) ?></li>
         <li><?= sx_icon('shield') ?><?= e(t('casinos.kf.licence', ['no' => $b['license_no']])) ?></li>
       </ul>
