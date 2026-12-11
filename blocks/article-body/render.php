@@ -7,11 +7,30 @@ SX::$used['_news'] = 1;
 SX::$used['prose'] ??= 1; // body typography comes from the prose block's styles
 $toc = [];
 $body = sx_safe_html($a['body'], $toc);
+$mt = trim((string)($props['main_html'] ?? '')) !== '' ? (function () use ($props) { // the page's main text (generator «Главный текст»): the article itself
+    require_once SX::$ctx['root'] . '/lib/maintext.php';
+    return sx_mt_clean((string)$props['main_html']);
+})() : '';
+if ($mt !== '') {
+    SX::$used['main-text'] ??= 1; // its pictures, tables and figures
+    $p = sx_mt_split($mt);
+    if ($p['h1'] !== null) { // sites that take the H1 from the text: the article's title
+        $a['title'] = trim(html_entity_decode(strip_tags($p['h1']), ENT_QUOTES | ENT_HTML5));
+    }
+    $toc = array_column($p['sections'], 'text', 'id');
+    $body = ($p['title'] ? '<h2 id="' . e($p['title']['id']) . '">' . $p['title']['title'] . '</h2>' : '') . $p['intro']
+        . implode('', array_map(fn($s) => '<h2 id="' . e($s['id']) . '">' . $s['title'] . '</h2>' . $s['body'], $p['sections']));
+    $a['body'] = $body; // reading time
+    $a['dek'] = ''; // the generated article's lead does not describe this text
+}
 if (!$isPr) {
     // Editorial articles only: paid content must not be marked up as news.
     SX::$jsonld[] = ['@context' => 'https://schema.org', '@type' => $a['kind'] === 'news' ? 'NewsArticle' : 'Article', 'headline' => $a['title'],
         'description' => $a['dek'], 'datePublished' => $a['date'], 'dateModified' => $a['updated'] ?? $a['date'],
         'author' => array_filter(['@type' => 'Person', 'name' => $author['name'], 'jobTitle' => $author['role'] ?? null, 'description' => $author['bio'] ?? null]), 'publisher' => ['@type' => 'Organization', 'name' => sx_ctx('site')['name']]];
+    if ($a['dek'] === '') {
+        unset(SX::$jsonld[array_key_last(SX::$jsonld)]['description']);
+    }
 }
 $shareUrl = sx_abs_url(SX::$ctx['page_id'] ?? '');
 $authorLines = [];
@@ -42,8 +61,8 @@ $initials = mb_strtoupper(implode('', array_map(fn($w) => mb_substr($w, 0, 1), a
       <?= sx_breadcrumbs(cls('article', 'crumbs')) ?>
       <p class="<?= $c('kicker') ?>"><?php if ($isPr): ?><?= sx_sponsored_badge() ?> <span><?= e(t('news.paid_by', ['sponsor' => $a['sponsor']])) ?></span><?php else: ?><span class="<?= cls('acard', 'kind') ?>"><?= e(sx_article_kind_label($a['kind'])) ?></span><?php endif; ?></p>
       <h1 class="<?= $c('title') ?>"><?= e($a['title']) ?></h1>
-      <?php if ($variant === 'banner' && $hero): ?><div class="<?= $c('lead') ?>"><p class="<?= $c('dek') ?>"><?= e($a['dek']) ?></p><?= $hero ?></div><?php else: ?>
-      <p class="<?= $c('dek') ?>"><?= e($a['dek']) ?></p>
+      <?php if ($variant === 'banner' && $hero): ?><div class="<?= $c('lead') ?>"><?php if ($a['dek'] !== ''): ?><p class="<?= $c('dek') ?>"><?= e($a['dek']) ?></p><?php endif; ?><?= $hero ?></div><?php else: ?>
+      <?php if ($a['dek'] !== ''): ?><p class="<?= $c('dek') ?>"><?= e($a['dek']) ?></p><?php endif; ?>
       <?php endif; ?>
       <p class="<?= $c('byline') ?>"><?php if ($variant === 'magazine'): ?><span class="<?= $c('avatar') ?>" aria-hidden="true"><?= e($initials) ?></span><?php endif; ?><?= e(t('news.by', ['author' => $author['name']])) ?><?php if (!empty($author['role'])): ?>, <?= e($author['role']) ?><?php endif; ?> · <time datetime="<?= e($a['date']) ?>"><?= e(sx_date($a['date'])) ?></time><?php if (!empty($a['updated'])): ?> · <?= e(t('news.updated', ['date' => sx_date($a['updated'])])) ?><?php endif; ?> · <?= e(t('news.read_min', ['n' => sx_reading_minutes($a['body'])])) ?></p>
       <?= sx_share_bar($shareUrl, $a['title'], $c('share')) ?>
@@ -53,7 +72,7 @@ $initials = mb_strtoupper(implode('', array_map(fn($w) => mb_substr($w, 0, 1), a
     <?php if ($isPr): ?>
       <aside class="<?= $c('disclosure') ?>" role="note"><?= sx_icon('info') ?><p><?= e(t('news.disclosure_box', ['sponsor' => $a['sponsor']])) ?></p></aside>
     <?php endif; ?>
-    <div class="<?= cx(['prose', 'body'], ['article', 'body']) ?>"><?= $body ?></div>
+    <div class="<?= $mt !== '' ? cx(['prose', 'body'], ['article', 'body'], ['mtext', 'body']) : cx(['prose', 'body'], ['article', 'body']) ?>"><?= $body ?></div>
     <?= sx_share_bar($shareUrl, $a['title'], $c('share-end')) ?>
     <?= sx_person_box($author, t($isPr ? 'news.prepared_by' : 'news.about_author'), $authorLines, $c('author')) ?>
     <?php if ($brand): ?>

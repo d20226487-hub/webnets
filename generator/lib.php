@@ -1015,6 +1015,11 @@ function gen_swap_names($v, array $map)
     foreach ($map as $from => $to) {
         $v = preg_replace('/(?<![\p{L}\d])' . preg_quote($from, '/') . '(?![\p{L}\d])/u', $to, $v);
     }
+    // two names that became the same one (Kaspi and Halyk both -> Apple Pay): «Apple Pay, Apple Pay и карты» -> «Apple Pay и карты»
+    foreach (array_keys(array_filter(array_count_values(array_filter($map, 'is_string')), fn($n) => $n > 1)) as $to) {
+        $q = preg_quote($to, '/');
+        $v = preg_replace('/(?<![\p{L}\d])' . $q . '(?:\s*(?:,|\/|\s(?:и|или|and|or|e|ou|et|және|немесе))\s*' . $q . ')+(?![\p{L}\d])/u', $to, $v);
+    }
     return $v;
 }
 

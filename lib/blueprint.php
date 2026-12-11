@@ -377,9 +377,14 @@ function sx_expand_blueprint(array $cfg, string $root, ?array $bp = null, string
         }
     }
 
-    // the page's main text, last before the footer ("main_text": html; per page on multi-page types), layout by the site's seed
+    // the page's main text, last before the footer ("main_text": html; per page on multi-page types), layout by the site's seed;
+    // on an article page (news, guides, partner materials) it is the article itself: the article block shows it instead
     $mainText = is_string($cfg['main_text'] ?? null) ? $cfg['main_text'] : ($cfg['main_text']['home'] ?? '');
-    if (is_string($mainText) && trim(strip_tags($mainText, '<img>')) !== '') {
+    $articleAt = array_search('article-body', array_column($blocks, 'block'), true);
+    if ($articleAt !== false && is_string($mainText) && trim(strip_tags($mainText, '<img>')) !== '') {
+        $blocks[$articleAt]['props']['main_html'] = $mainText;
+        $summary['sections'][] = 'main-text:article';
+    } elseif (is_string($mainText) && trim(strip_tags($mainText, '<img>')) !== '') {
         $mv = sx_choose_variant('main-text', 'main-text', null, $pins['main-text'] ?? null);
         SX::$trace[$pageId]['sections']['main-text'] = ['block' => 'main-text', 'variant' => $mv, 'allowed' => sx_allowed_variants('main-text', null), 'picked' => ($pins['main-text'] ?? null) === $mv ? 'pinned' : 'seed'];
         $blocks[] = ['block' => 'main-text', 'props' => ['variant' => $mv, 'html' => $mainText], 'sec' => 'main-text'];
