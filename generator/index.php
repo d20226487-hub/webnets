@@ -436,7 +436,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Unknown field {0}. This prompt’s fields: {1}.': 'Неизвестное поле {0}. Поля этого промпта: {1}.', '{0} closes a section that is not open.': '{0} закрывает блок, который не открыт.',
     '{0} is not closed with {1}.': '{0} не закрыт тегом {1}.', 'The prompt needs {0}: without it the model does not get the texts.': 'В промпте нужно {0}: без него модель не получит тексты.',
     'The prompt is empty.': 'Промпт пустой.', 'No such prompt.': 'Нет такого промпта.',
-    'AI assistant': 'ИИ Помощник', 'Max output tokens: AI assistant': 'Макс. токенов ответа: ИИ Помощник',
+    'AI assistant': 'ИИ Помощник', 'Model per task': 'Модель для задачи', 'Leave empty to use the main model. Type any Gemini model id from your Google Cloud account (Claude: service account only); it is added to the list and to the price table.': 'Пусто — используется основная модель. Впишите любой id модели Gemini из вашего аккаунта Google Cloud (Claude — только с сервисным аккаунтом); она появится в списке и в таблице цен.', 'Brand facts and texts': 'Факты и тексты брендов', '«Fill from the project» (offers)': '«Заполнить из проекта» (офферы)', 'Translations': 'Переводы', 'Max output tokens: AI assistant': 'Макс. токенов ответа: ИИ Помощник',
     'Sent first with every request of the AI assistant on a site’s preview (the chat in a block’s pencil panel and the «AI assistant» button): the project information, the market rules and how to edit. Keep the parts that do not change at the top: the model then re-reads them at a lower price (Gemini’s cache).': 'Отправляется первым с каждым запросом ИИ Помощника на просмотре сайта (чат в панели карандаша блока и кнопка «ИИ Помощник»): информация о проекте, правила рынка и как править. Неизменные части держите вверху: тогда модель перечитывает их дешевле (кэш Gemini).',
     'Site texts': 'Тексты сайтов', 'Brand texts': 'Тексты брендов', 'Sample player reviews': 'Примеры отзывов игроков', 'Translation': 'Перевод',
     'Instructions': 'Инструкции', 'Request for one page': 'Запрос для одной страницы', 'Second request: figures not in the data': 'Второй запрос: цифры, которых нет в данных', 'Role': 'Роль', 'Request': 'Запрос', 'Note for the second try': 'Пометка для второй попытки',
@@ -2011,9 +2011,10 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       + (JLANGS && st === 'approved' && s.ai && !busy && !trBusy ? '<button type="button" data-trw="' + s.id + '">' + L('Translate') + '</button>' : '') + '</div></div>';
   }
 
+  function taskModels() { var o = {}; [].forEach.call(document.querySelectorAll('.v-tm'), function (i) { o[i.dataset.k] = i.value.trim(); }); return o; }
   function priceModels(v) { // the chosen model, the suggestions and every model with requests, once each
     var out = [];
-    [v.model].concat(v.models, v.used_models, Object.keys(v.prices)).forEach(function (m) { if (m && out.indexOf(m) < 0) out.push(m); });
+    [v.model].concat(Object.keys(v.task_models || {}).map(function (k) { return v.task_models[k]; }), v.models, v.used_models, Object.keys(v.prices)).forEach(function (m) { if (m && out.indexOf(m) < 0) out.push(m); });
     return out;
   }
 
@@ -2031,7 +2032,11 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         + '<div class="field"><label class="lbl" for="v-proj">' + L('Project ID') + '</label><span class="muted" style="font-size:13px">' + L('Taken from the key when empty.') + '</span><input type="text" id="v-proj" value="' + esc(v.project_id) + '"></div>'
         + '<div class="field"><label class="lbl" for="v-loc">' + L('Region') + '</label><span class="muted" style="font-size:13px">' + L('e.g. us-central1, europe-west4, or global.') + '</span><input type="text" id="v-loc" value="' + esc(v.location) + '"></div>'
         + '<div class="field"><label class="lbl" for="v-cloc">' + L('Region for Claude models') + '</label><span class="muted" style="font-size:13px">' + L('Only if Claude runs in another region (e.g. us-east5). Empty = the region above.') + '</span><input type="text" id="v-cloc" value="' + esc(v.claude_location) + '"></div></div>'
-        + '<div class="field"><label class="lbl" for="v-model">' + L('Model') + '</label><span class="muted" style="font-size:13px">' + L('A Gemini model id, or a Claude model id (service account only). Pick one or type another.') + '</span><input type="text" id="v-model" list="v-models" value="' + esc(v.model) + '"><datalist id="v-models">' + v.models.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('') + '</datalist></div>'
+        + '<div class="field"><label class="lbl" for="v-model">' + L('Model') + '</label><span class="muted" style="font-size:13px">' + L('A Gemini model id, or a Claude model id (service account only). Pick one or type another.') + '</span><input type="text" id="v-model" list="v-models" value="' + esc(v.model) + '"><datalist id="v-models">' + priceModels(v).map(function (m) { return '<option value="' + esc(m) + '">'; }).join('') + '</datalist></div>'
+        + '<fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl">' + L('Model per task') + '</legend><span class="muted" style="font-size:13px">' + L('Leave empty to use the main model. Type any Gemini model id from your Google Cloud account (Claude: service account only); it is added to the list and to the price table.') + '</span>'
+        + '<div style="display:grid;grid-template-columns:minmax(160px,auto) 1fr;gap:6px 12px;align-items:center;margin-top:6px">'
+        + Object.keys(v.tasks).map(function (k) { return '<label for="v-tm-' + k + '">' + L(v.tasks[k]) + '</label><input type="text" id="v-tm-' + k + '" class="v-tm" data-k="' + k + '" list="v-models" value="' + esc(v.task_models[k] || '') + '" placeholder="' + esc(v.model) + '">'; }).join('')
+        + '</div></fieldset>'
         + '<div class="row"><button class="primary" type="submit">' + L('Save') + '</button><button type="button" id="v-test"' + (v.ready ? '' : ' disabled') + '>' + L('Test the connection') + '</button><span id="v-msg" role="status"></span></div></form>'
         + '<form id="vl" class="card mform" style="max-width:760px;margin-top:18px"><h3 style="margin-top:0">' + L('Limits') + '</h3>'
         + '<p class="muted" style="margin-top:0;font-size:14px">' + L('How the text step sends requests to Vertex AI. Lower them if Google answers «too many requests» (an API key has small quotas); raise them for a service account with larger quotas.') + '</p>'
@@ -2071,7 +2076,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         e.preventDefault();
         var g = function (i) { var el = document.getElementById(i); return el ? el.value : ''; }, c = function (i) { var el = document.getElementById(i); return !!(el && el.checked); };
         api('vertex', { mode: document.querySelector('input[name="vmode"]:checked').value, api_key: g('v-api'), sa_json: g('v-json'), clear_key: c('v-clearkey'), clear_sa: c('v-clearsa'),
-          project_id: g('v-proj'), location: g('v-loc'), claude_location: g('v-cloc'), model: g('v-model') }, 'PUT')
+          project_id: g('v-proj'), location: g('v-loc'), claude_location: g('v-cloc'), model: g('v-model'), task_models: taskModels() }, 'PUT')
           .then(function () { vertexPage(); setTimeout(function () { var m = document.getElementById('v-msg'); if (m) { m.className = 'ok'; m.textContent = L('Saved.'); } }, 300); })
           .catch(function (x) { say(L(x.message || String(x)), 'err'); });
       };

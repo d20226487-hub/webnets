@@ -10,12 +10,23 @@
 
 const GEN_VERTEX_MODELS = ['gemini-2.5-flash', 'gemini-2.5-pro', 'claude-sonnet-4-5'];
 
+/** The tasks that can have their own model (Settings → Vertex AI → «Model per task»): the calls' meta kind => its name. Others use the main model. */
+const GEN_VERTEX_TASKS = ['text' => 'Site texts', 'facts' => 'Brand facts and texts', 'offers' => '«Fill from the project» (offers)',
+    'translate' => 'Translations', 'colors' => 'Brand colours', 'assist' => 'AI assistant'];
+
+/** The model for a task: its own when set in Settings, else the main one. */
+function gen_vertex_model(array $s, ?string $kind = null): string
+{
+    $own = $kind !== null ? (string)($s['task_models'][$kind] ?? '') : '';
+    return $own !== '' ? $own : ($s['model'] ?: GEN_VERTEX_MODELS[0]);
+}
+
 /** The stored Vertex settings: mode (key | sa), api_key, sa_json, project_id, location, claude_location, model. */
 function gen_vertex_settings(): array
 {
     $q = gen_db()->query("SELECT value FROM settings WHERE key = 'vertex'");
     $v = json_decode((string)$q->fetchColumn(), true) ?: [];
-    return $v + ['mode' => 'key', 'api_key' => '', 'sa_json' => '', 'project_id' => '', 'location' => 'us-central1', 'claude_location' => '', 'model' => GEN_VERTEX_MODELS[0]];
+    return $v + ['mode' => 'key', 'api_key' => '', 'sa_json' => '', 'project_id' => '', 'location' => 'us-central1', 'claude_location' => '', 'model' => GEN_VERTEX_MODELS[0], 'task_models' => []];
 }
 
 /** The settings for the browser: secrets replaced by whether they are set (and the service account's e-mail). */
@@ -26,6 +37,7 @@ function gen_vertex_public(): array
     return ['mode' => $s['mode'], 'api_key_set' => $s['api_key'] !== '', 'api_key_end' => $s['api_key'] !== '' ? substr($s['api_key'], -4) : '',
         'sa_set' => $s['sa_json'] !== '', 'sa_email' => $sa['client_email'] ?? '', 'project_id' => $s['project_id'], 'location' => $s['location'],
         'claude_location' => $s['claude_location'], 'model' => $s['model'], 'models' => GEN_VERTEX_MODELS, 'ready' => gen_vertex_ready($s),
+        'task_models' => (object)$s['task_models'], 'tasks' => GEN_VERTEX_TASKS,
         'prices' => (object)gen_vertex_prices(), 'used_models' => gen_usage_models(), 'usage' => gen_usage_summary(),
         'limits' => gen_vertex_limits(), 'limits_default' => GEN_VERTEX_LIMITS];
 }
@@ -64,6 +76,15 @@ function gen_vertex_save(array $in): array
     }
     $s['location'] = $s['location'] ?: 'us-central1';
     $s['model'] = $s['model'] ?: GEN_VERTEX_MODELS[0];
+    if (isset($in['task_models']) && is_array($in['task_models'])) { // a task left empty uses the main model
+        $s['task_models'] = [];
+        foreach (GEN_VERTEX_TASKS as $k => $_) {
+            $m = preg_replace('/[^\w.@-]/', '', trim((string)($in['task_models'][$k] ?? '')));
+            if ($m !== '' && $m !== $s['model']) {
+                $s['task_models'][$k] = $m;
+            }
+        }
+    }
     gen_db()->prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)')->execute(['vertex', json_encode($s, JSON_UNESCAPED_SLASHES)]);
     return gen_vertex_public();
 }
@@ -170,12 +191,12 @@ function gen_vertex_limits_save(array $in): array
  * Everything about a request except the access token: url, body, model, whether it is Claude.
  * $image: an optional picture sent with the prompt, ['mime' => 'image/png', 'data' => base64].
  */
-function gen_vertex_prepare(string $prompt, string $system, bool $json, int $maxTokens, array $s, ?array $image = null): array
+function gen_vertex_prepare(string $prompt, string $system, bool $json, int $maxTokens, array $s, ?array $image = null, ?string $kind = null): array
 {
     if (!gen_vertex_ready($s)) {
         throw new RuntimeException('Vertex AI is not connected. Add an API key or a service account in Settings → Vertex AI.');
     }
-    $model = $s['model'] ?: GEN_VERTEX_MODELS[0];
+    $model = gen_vertex_model($s, $kind);
     $claude = str_starts_with(strtolower($model), 'claude');
     if ($claude && $s['mode'] !== 'sa') {
         throw new RuntimeException("Vertex AI: $model is a Claude model, which needs a service account (an API key reaches Gemini models only).");
@@ -253,7 +274,7 @@ function gen_vertex_many(array $calls, ?array $s = null, ?array $lim = null): ar
     $queue = [];
     foreach ($calls as $key => $c) {
         try {
-            $queue[] = ['key' => $key, 'prep' => gen_vertex_prepare($c['prompt'], $c['system'] ?? '', !empty($c['json']), (int)($c['max'] ?? 16384), $s, $c['image'] ?? null), 'meta' => $c['meta'] ?? [], 'try' => 1, 'at' => 0.0];
+            $queue[] = ['key' => $key, 'prep' => gen_vertex_prepare($c['prompt'], $c['system'] ?? '', !empty($c['json']), (int)($c['max'] ?? 16384), $s, $c['image'] ?? null, $c['meta']['kind'] ?? null), 'meta' => $c['meta'] ?? [], 'try' => 1, 'at' => 0.0];
         } catch (Throwable $e) {
             $results[$key] = $e;
         }
