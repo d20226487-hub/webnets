@@ -230,8 +230,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'How the text step sends requests to Vertex AI. Lower them if Google answers «too many requests» (an API key has small quotas); raise them for a service account with larger quotas.': 'Как шаг текстов отправляет запросы в Vertex AI. Уменьшите, если Google отвечает «слишком много запросов» (у API-ключа небольшие квоты); увеличьте для сервисного аккаунта с большими квотами.', '{0} requests': 'запросов: {0}', '{0} tokens in, {1} out': 'токенов: {0} на входе, {1} на выходе',
     '{0} requests without a price ({1}):': 'без цены запросов: {0} ({1}) —', 'set the price': 'задать цену', 'site text': 'тексты сайтов', 'brand facts': 'факты бренда', 'connection test': 'проверка подключения',
     'Vertex AI cost': 'Расходы Vertex AI', 'Job': 'Задание', 'Requests': 'Запросы', 'Tokens': 'Токены', 'Cost': 'Стоимость', 'Project (no job)': 'Проект (без задания)', 'Deleted job {0}': 'Удалённое задание {0}',
-    'Prices': 'Цены', 'Input, $ / 1M': 'Вход, $ за 1 млн', 'Output, $ / 1M': 'Выход, $ за 1 млн', 'used': 'используется', 'Save prices': 'Сохранить цены',
-    'USD per 1 million tokens, from the Vertex AI price list of your Google Cloud account. A request\u2019s cost is worked out when it is made; requests made before a price was set get it when you save.': 'Доллары за 1 млн токенов — по прайсу Vertex AI вашего аккаунта Google Cloud. Стоимость запроса считается в момент запроса; запросы, сделанные до того, как цена задана, получат её при сохранении.', 'Updating the data: {0} sites left': 'Обновляю данные: осталось сайтов — {0}',
+    'Prices': 'Цены', 'Input, $ / 1M': 'Вход, $ за 1 млн', 'Output, $ / 1M': 'Выход, $ за 1 млн', 'Cached input, $ / 1M': 'Вход из кэша, $ за 1 млн', 'used': 'используется', 'Save prices': 'Сохранить цены',
+    'USD per 1 million tokens, from the Vertex AI price list of your Google Cloud account. Cached input is the part of a request the model read from its cache (a repeated start, such as the AI assistant\u2019s instructions); left empty, it costs a tenth of the input price. A request\u2019s cost is worked out when it is made; requests made before a price was set get it when you save.': 'Доллары за 1 млн токенов — по прайсу Vertex AI вашего аккаунта Google Cloud. Вход из кэша — часть запроса, которую модель прочитала из кэша (повторяющееся начало, например инструкции ИИ Помощника); если поле пустое, он стоит десятую часть цены входа. Стоимость запроса считается в момент запроса; запросы, сделанные до того, как цена задана, получат её при сохранении.', 'Updating the data: {0} sites left': 'Обновляю данные: осталось сайтов — {0}',
     'Pages are written again and new preview pictures taken, a few sites at a time; each card comes back when its site is done. Design and text stay. You can leave this page.': 'Страницы записываются заново и снимаются новые превью, по несколько сайтов; карточка возвращается, когда её сайт готов. Дизайн и тексты не меняются. Страницу можно закрыть.', 'Update the data ({0})': 'Обновить данные ({0})', 'Rebuild fully': 'Пересобрать полностью', 'Leave them as they are': 'Оставить как есть',
     '«Update the data»: the pages are written again with the new data and new preview pictures are taken, about 2 seconds per site; design and text stay. «Rebuild fully» also runs the difference checks, as «Rebuild all» on a job page.': '«Обновить данные»: страницы записываются заново с новыми данными и снимаются новые превью — около 2 секунд на сайт; дизайн и тексты не меняются. «Пересобрать полностью» — ещё и с проверками различий, как «Пересобрать всё» на странице задания.',
     'Pages written again with the current brand data, licence and AI text, and new preview pictures; design and text stay, no difference checks. About 2 seconds per site.': 'Страницы записываются заново с текущими данными бренда, лицензией и текстом ИИ, снимаются новые превью; дизайн и тексты не меняются, без проверок различий. Около 2 секунд на сайт.',
@@ -436,6 +436,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Unknown field {0}. This prompt’s fields: {1}.': 'Неизвестное поле {0}. Поля этого промпта: {1}.', '{0} closes a section that is not open.': '{0} закрывает блок, который не открыт.',
     '{0} is not closed with {1}.': '{0} не закрыт тегом {1}.', 'The prompt needs {0}: without it the model does not get the texts.': 'В промпте нужно {0}: без него модель не получит тексты.',
     'The prompt is empty.': 'Промпт пустой.', 'No such prompt.': 'Нет такого промпта.',
+    'AI assistant': 'ИИ Помощник', 'Max output tokens: AI assistant': 'Макс. токенов ответа: ИИ Помощник',
+    'Sent first with every request of the AI assistant on a site’s preview (the chat in a block’s pencil panel and the «AI assistant» button): the project information, the market rules and how to edit. Keep the parts that do not change at the top: the model then re-reads them at a lower price (Gemini’s cache).': 'Отправляется первым с каждым запросом ИИ Помощника на просмотре сайта (чат в панели карандаша блока и кнопка «ИИ Помощник»): информация о проекте, правила рынка и как править. Неизменные части держите вверху: тогда модель перечитывает их дешевле (кэш Gemini).',
     'Site texts': 'Тексты сайтов', 'Brand texts': 'Тексты брендов', 'Sample player reviews': 'Примеры отзывов игроков', 'Translation': 'Перевод',
     'Instructions': 'Инструкции', 'Request for one page': 'Запрос для одной страницы', 'Second request: figures not in the data': 'Второй запрос: цифры, которых нет в данных', 'Role': 'Роль', 'Request': 'Запрос', 'Note for the second try': 'Пометка для второй попытки',
     'Sent with every page of a site when its texts are written: who the model is, the brand, the market rules, the project information and how to rewrite.': 'Отправляется с каждой страницей сайта, когда пишутся его тексты: кто такая модель, бренд, правила рынка, информация о проекте и как переписывать.',
@@ -776,7 +778,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       .sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.f; });
   }
   var VTOKENS = [['tok_text', 'Max output tokens: site texts'], ['tok_facts', 'Max output tokens: «Fill from the project» (master review)'],
-    ['tok_brand', 'Max output tokens: brand texts (summary, verdict)'], ['tok_offers', 'Max output tokens: «Fill from the project» (offers)'], ['tok_translate', 'Max output tokens: translations'], ['tok_reviews', 'Max output tokens: sample reviews']];
+    ['tok_brand', 'Max output tokens: brand texts (summary, verdict)'], ['tok_offers', 'Max output tokens: «Fill from the project» (offers)'], ['tok_translate', 'Max output tokens: translations'], ['tok_reviews', 'Max output tokens: sample reviews'], ['tok_assist', 'Max output tokens: AI assistant']];
   var PFACTS_LONG = { summary: 2, verdict: 3, pros: 4, cons: 3, payment_times: 3, verification: 2 };
   var OTYPES = [['welcome_bonus', 'Welcome bonus'], ['deposit_bonus', 'Deposit bonus'], ['free_bets', 'Free bets'], ['promo_code', 'Promo code'], ['odds_boost', 'Odds boost'],
     ['cashback', 'Cashback'], ['loyalty', 'Loyalty programme'], ['tournaments', 'Tournament']];
@@ -2044,13 +2046,14 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         }).join('') + '</div>'
         + '<div class="row"><button class="primary" type="submit">' + L('Save') + '</button><span id="vl-msg" role="status"></span></div></form>'
         + '<form id="vp" class="card mform" style="max-width:760px;margin-top:18px"><h3 style="margin-top:0">' + L('Prices') + '</h3>'
-        + '<p class="muted" style="margin-top:0;font-size:14px">' + L('USD per 1 million tokens, from the Vertex AI price list of your Google Cloud account. A request\u2019s cost is worked out when it is made; requests made before a price was set get it when you save.') + '</p>'
+        + '<p class="muted" style="margin-top:0;font-size:14px">' + L('USD per 1 million tokens, from the Vertex AI price list of your Google Cloud account. Cached input is the part of a request the model read from its cache (a repeated start, such as the AI assistant\u2019s instructions); left empty, it costs a tenth of the input price. A request\u2019s cost is worked out when it is made; requests made before a price was set get it when you save.') + '</p>'
         + usageLine(v.usage, true)
-        + '<table class="utable"><thead><tr><th>' + L('Model') + '</th><th>' + L('Input, $ / 1M') + '</th><th>' + L('Output, $ / 1M') + '</th></tr></thead><tbody>'
+        + '<table class="utable"><thead><tr><th>' + L('Model') + '</th><th>' + L('Input, $ / 1M') + '</th><th>' + L('Cached input, $ / 1M') + '</th><th>' + L('Output, $ / 1M') + '</th></tr></thead><tbody>'
         + priceModels(v).map(function (m) {
           var p = v.prices[m] || {};
           return '<tr data-m="' + esc(m) + '"><td><code>' + esc(m) + '</code>' + (v.used_models.indexOf(m) < 0 ? '' : ' <span class="chip auto">' + L('used') + '</span>') + '</td>'
-            + '<td><input type="number" step="any" min="0" class="p-in" value="' + (p.in != null ? p.in : '') + '" style="width:110px"></td><td><input type="number" step="any" min="0" class="p-out" value="' + (p.out != null ? p.out : '') + '" style="width:110px"></td></tr>';
+            + '<td><input type="number" step="any" min="0" class="p-in" value="' + (p.in != null ? p.in : '') + '" style="width:110px"></td>'
+            + '<td><input type="number" step="any" min="0" class="p-c" value="' + (p.cached != null ? p.cached : '') + '" placeholder="' + (p.in != null ? +(p.in / 10).toFixed(4) : '') + '" style="width:110px"></td><td><input type="number" step="any" min="0" class="p-out" value="' + (p.out != null ? p.out : '') + '" style="width:110px"></td></tr>';
         }).join('') + '</tbody></table>'
         + '<div class="row" style="margin-top:10px"><button class="primary" type="submit">' + L('Save prices') + '</button><span id="vp-msg" role="status"></span></div></form>';
       var show = function () { var sa = document.querySelector('input[name="vmode"]:checked').value === 'sa'; document.getElementById('v-sa').hidden = !sa; document.getElementById('v-key').hidden = sa; };
@@ -2083,8 +2086,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         e.preventDefault();
         var prices = {};
         [].forEach.call(document.querySelectorAll('#vp tr[data-m]'), function (tr) {
-          var i = tr.querySelector('.p-in').value, o = tr.querySelector('.p-out').value;
-          if (i !== '' || o !== '') prices[tr.dataset.m] = { in: i === '' ? null : +i, out: o === '' ? null : +o };
+          var i = tr.querySelector('.p-in').value, o = tr.querySelector('.p-out').value, c = tr.querySelector('.p-c').value;
+          if (i !== '' || o !== '') prices[tr.dataset.m] = { in: i === '' ? null : +i, out: o === '' ? null : +o, cached: c === '' ? null : +c };
         });
         api('vertex/prices', { prices: prices }, 'PUT').then(function () { vertexPage(); setTimeout(function () { var m = document.getElementById('vp-msg'); if (m) { m.className = 'ok'; m.textContent = L('Saved.'); } }, 300); })
           .catch(function (x) { var m = document.getElementById('vp-msg'); m.className = 'err'; m.textContent = L(x.message || String(x)); });
@@ -2101,7 +2104,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   /* Vertex AI cost (generator/vertex.php ai_usage): USD with enough decimals for small amounts, and a summary line */
   function usd(n) { n = +n || 0; return '$' + (n === 0 ? '0' : n < 0.01 ? n.toFixed(4) : n < 1 ? n.toFixed(3) : n.toFixed(2)); }
   function num(n) { return (+n || 0).toLocaleString(); }
-  var KIND = { text: 'site text', facts: 'brand facts', colors: 'brand colours', test: 'connection test' };
+  var KIND = { text: 'site text', facts: 'brand facts', colors: 'brand colours', test: 'connection test', assist: 'AI assistant' };
   function usageLine(u, withKinds) {
     if (!u || !u.calls) return '';
     var kinds = withKinds && u.by_kind.length > 1 ? ' (' + u.by_kind.map(function (k) { return L(KIND[k.k] || k.k) + ' ' + usd(k.cost); }).join(', ') + ')' : '';

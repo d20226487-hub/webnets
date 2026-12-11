@@ -57,5 +57,5 @@ function gen_colors_detect(int $projectId, string $dataUrl, string $lang = 'ru')
     if (count($out) < 3) {
         throw new RuntimeException('Vertex AI did not return three colours for this screenshot. Try again, or try a screenshot of the top of the home page.');
     }
-    return ['colors' => $out, 'model' => $r['model'], 'input' => $r['input'], 'output' => $r['output'], 'cost' => gen_usage_cost($r['model'], $r['input'], $r['output'])];
+    return ['colors' => $out, 'model' => $r['model'], 'input' => $r['input'], 'output' => $r['output'], 'cost' => gen_usage_cost($r['model'], $r['input'], $r['output'], null, $r['cached'] ?? 0)];
 }

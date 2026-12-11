@@ -49,7 +49,7 @@ function gen_refresh_job(int $jobId, ?array $siteIds = null): int
     $j->execute([$jobId]);
     $row = $j->fetch() ?: throw new RuntimeException('No such job.');
     gen_job_brands_reload($jobId);
-    $q = $db->prepare("SELECT id FROM sites WHERE job_id = ? AND status IN ('built', 'failed')");
+    $q = $db->prepare("SELECT id FROM sites WHERE job_id = ? AND status IN ('built', 'failed', 'refresh')"); // 'refresh': left waiting by a refresh the busy database cut short
     $q->execute([$jobId]);
     $ids = array_column($q->fetchAll(), 'id');
     if ($siteIds !== null) {
@@ -232,6 +232,23 @@ try {
         gen_db_write($db->prepare('UPDATE sites SET text_edits = ? WHERE id = ?'), [$edits ? json_encode($edits, JSON_UNESCAPED_UNICODE) : null, $row['id']]);
         gen_refresh_job((int)$row['job_id'], [$row['id']]); // pages written again, design kept
         gen_json(['ok' => true, 'edited' => count($edits)]);
+    } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'assist' && $method === 'POST') { // the AI assistant on the preview: suggested wording, applied in the pencil panel (generator/assist.php)
+        require_once __DIR__ . '/assist.php';
+        $q = $db->prepare('SELECT s.*, j.name AS jname, j.status AS jstatus, j.market AS jmarket, j.spec AS jspec, j.project_id AS jproject FROM sites s JOIN jobs j ON j.id = s.job_id WHERE s.id = ?');
+        $q->execute([$seg[1]]);
+        $row = $q->fetch(PDO::FETCH_ASSOC) ?: throw new RuntimeException('No such site.');
+        $q->closeCursor();
+        if ($row['status'] !== 'built') {
+            gen_json(['error' => 'The site is not built yet.'], 409);
+            return;
+        }
+        try {
+            gen_json(gen_assist($db, $row, gen_body()));
+        } catch (InvalidArgumentException $e) {
+            gen_json(['error' => $e->getMessage()], 400);
+        } catch (RuntimeException $e) {
+            gen_json(['error' => $e->getMessage()], 502);
+        }
     } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'domain' && $method === 'PUT') { // the site's own address (downloads write it into canonical links and schema)
         $b = gen_body();
         $d = gen_domain_clean($b['domain'] ?? '');

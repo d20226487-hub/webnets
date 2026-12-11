@@ -133,12 +133,13 @@ function gen_http_post(string $url, string $body, array $headers, int $timeout =
 
 /** Request limits for the text step, as in ACM (Settings → Vertex AI → Limits). */
 const GEN_VERTEX_LIMITS = ['rpm' => 60, 'concurrency' => 4, 'batch' => 10, 'delay_ms' => 0, 'retries' => 3, 'backoff_ms' => 1000, 'jitter_ms' => 250, 'retry_after' => true,
-    'tok_text' => 32768, 'tok_facts' => 16384, 'tok_brand' => 8192, 'tok_offers' => 32768, 'tok_translate' => 32768, 'tok_reviews' => 32768];
+    'tok_text' => 32768, 'tok_facts' => 16384, 'tok_brand' => 8192, 'tok_offers' => 32768, 'tok_translate' => 32768, 'tok_reviews' => 32768, 'tok_assist' => 16384];
 
 /** The output token limits per task (thinking models spend part of it on thinking): key => the setting's name. */
 const GEN_VERTEX_TOKENS = ['tok_text' => 'Max output tokens: site texts', 'tok_facts' => 'Max output tokens: «Fill from the project» (master review)',
     'tok_brand' => 'Max output tokens: brand texts (summary, verdict)', 'tok_offers' => 'Max output tokens: «Fill from the project» (offers)',
-    'tok_translate' => 'Max output tokens: translations', 'tok_reviews' => 'Max output tokens: sample reviews'];
+    'tok_translate' => 'Max output tokens: translations', 'tok_reviews' => 'Max output tokens: sample reviews',
+    'tok_assist' => 'Max output tokens: AI assistant'];
 
 /** A task's output token limit from the settings (tok_text, tok_facts, tok_brand, tok_offers, tok_translate). */
 function gen_vertex_max(string $key): int
@@ -210,6 +211,8 @@ function gen_vertex_parse(int $code, string $out, array $prep, array $meta): arr
         $in = (int)($r['usage']['input_tokens'] ?? 0);
         $outTok = (int)($r['usage']['output_tokens'] ?? 0);
         $cut = ($r['stop_reason'] ?? '') === 'max_tokens';
+        $cached = (int)($r['usage']['cache_read_input_tokens'] ?? 0);
+        $in += $cached; // Claude counts the input read from its cache apart; Gemini's count includes it
         $finish = '';
     } else {
         $c = $r['candidates'][0] ?? [];
@@ -217,13 +220,14 @@ function gen_vertex_parse(int $code, string $out, array $prep, array $meta): arr
         $u = $r['usageMetadata'] ?? [];
         $in = (int)($u['promptTokenCount'] ?? 0);
         $outTok = (int)($u['candidatesTokenCount'] ?? 0) + (int)($u['thoughtsTokenCount'] ?? 0); // thinking is billed as output
+        $cached = (int)($u['cachedContentTokenCount'] ?? 0); // input Gemini read from its cache (a repeated start of the request)
         if (!$in && !$outTok && !empty($u['totalTokenCount'])) {
             $in = (int)$u['totalTokenCount'];
         }
         $cut = ($c['finishReason'] ?? '') === 'MAX_TOKENS';
         $finish = (string)($c['finishReason'] ?? '');
     }
-    gen_usage_record($meta, $model, $in, $outTok); // billed even when the answer is unusable below
+    gen_usage_record($meta, $model, $in, $outTok, $cached); // billed even when the answer is unusable below
     if ($text === '' && $finish !== '') {
         throw new RuntimeException("Vertex AI ($model) returned no text (finish reason $finish).");
     }
@@ -232,7 +236,7 @@ function gen_vertex_parse(int $code, string $out, array $prep, array $meta): arr
         throw new RuntimeException("Vertex AI ($model): the reply was cut off at the limit of " . ($prep['max'] ?? '?') . ' output tokens.'
             . ($set ? " Raise «{$set}» in Settings → Vertex AI → Limits." : ''));
     }
-    return ['text' => $text, 'model' => $model, 'tokens' => $in + $outTok, 'input' => $in, 'output' => $outTok];
+    return ['text' => $text, 'model' => $model, 'tokens' => $in + $outTok, 'input' => $in, 'output' => $outTok, 'cached' => $cached];
 }
 
 /**
@@ -354,11 +358,21 @@ function gen_usage_table(PDO $db): void
 {
     $db->exec('CREATE TABLE IF NOT EXISTS ai_usage (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, project_id INTEGER, job_id INTEGER,
         site_id TEXT, kind TEXT NOT NULL, model TEXT NOT NULL, input_tokens INTEGER NOT NULL, output_tokens INTEGER NOT NULL, cost_usd REAL)');
+    static $col = false;
+    if (!$col) { // input read from the model's cache: part of input_tokens, billed at the cached price
+        $col = true;
+        if (!in_array('cached_tokens', array_column($db->query('PRAGMA table_info(ai_usage)')->fetchAll(), 'name'), true)) {
+            $db->exec('ALTER TABLE ai_usage ADD COLUMN cached_tokens INTEGER NOT NULL DEFAULT 0');
+        }
+    }
     $db->exec('CREATE INDEX IF NOT EXISTS ai_usage_job ON ai_usage (job_id)');
     $db->exec('CREATE INDEX IF NOT EXISTS ai_usage_project ON ai_usage (project_id)');
 }
 
-/** Prices per model: [model => ['in' => USD per 1M input tokens, 'out' => per 1M output tokens]], set in Settings → Vertex AI. */
+/** Prices per model: [model => ['in' => USD per 1M input tokens, 'out' => per 1M output tokens, 'cached' => per 1M input tokens read from the cache]],
+    set in Settings → Vertex AI. Without a cached price, cached input costs GEN_CACHED_SHARE of the input price (Gemini's and Claude's cache discount). */
+const GEN_CACHED_SHARE = 0.1;
+
 function gen_vertex_prices(): array
 {
     $q = gen_db()->query("SELECT value FROM settings WHERE key = 'vertex_prices'");
@@ -367,23 +381,26 @@ function gen_vertex_prices(): array
 }
 
 /** The cost of a call in USD, or null when the model has no price. */
-function gen_usage_cost(string $model, int $in, int $out, ?array $prices = null): ?float
+function gen_usage_cost(string $model, int $in, int $out, ?array $prices = null, int $cached = 0): ?float
 {
     $p = ($prices ?? gen_vertex_prices())[$model] ?? null;
     if (!$p || (!isset($p['in']) && !isset($p['out']))) {
         return null;
     }
-    return round($in / 1e6 * (float)($p['in'] ?? 0) + $out / 1e6 * (float)($p['out'] ?? 0), 6);
+    $cached = min(max(0, $cached), $in);
+    $pin = (float)($p['in'] ?? 0);
+    $pc = isset($p['cached']) ? (float)$p['cached'] : $pin * GEN_CACHED_SHARE;
+    return round(($in - $cached) / 1e6 * $pin + $cached / 1e6 * $pc + $out / 1e6 * (float)($p['out'] ?? 0), 6);
 }
 
 /** One call: $meta = [project, job, site, kind] (kind: text | facts | offers | translate | reviews | colors | test). */
-function gen_usage_record(array $meta, string $model, int $in, int $out): void
+function gen_usage_record(array $meta, string $model, int $in, int $out, int $cached = 0): void
 {
     try {
         $db = gen_db();
         gen_usage_table($db);
-        $db->prepare('INSERT INTO ai_usage (at, project_id, job_id, site_id, kind, model, input_tokens, output_tokens, cost_usd) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-            ->execute([gen_now(), $meta['project'] ?? null, $meta['job'] ?? null, $meta['site'] ?? null, $meta['kind'] ?? 'text', $model, $in, $out, gen_usage_cost($model, $in, $out)]);
+        $db->prepare('INSERT INTO ai_usage (at, project_id, job_id, site_id, kind, model, input_tokens, output_tokens, cached_tokens, cost_usd) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+            ->execute([gen_now(), $meta['project'] ?? null, $meta['job'] ?? null, $meta['site'] ?? null, $meta['kind'] ?? 'text', $model, $in, $out, $cached, gen_usage_cost($model, $in, $out, null, $cached)]);
     } catch (Throwable $e) {
         error_log('ai usage: ' . $e->getMessage()); // counting must never stop the work it counts
     }
@@ -405,16 +422,17 @@ function gen_vertex_prices_save(array $in): array
         $model = preg_replace('/[^\w.@-]/', '', (string)$model);
         $i = is_numeric($p['in'] ?? null) ? max(0, (float)$p['in']) : null;
         $o = is_numeric($p['out'] ?? null) ? max(0, (float)$p['out']) : null;
+        $c = is_numeric($p['cached'] ?? null) ? max(0, (float)$p['cached']) : null;
         if ($model !== '' && ($i !== null || $o !== null)) {
-            $out[$model] = array_filter(['in' => $i, 'out' => $o], fn($x) => $x !== null);
+            $out[$model] = array_filter(['in' => $i, 'out' => $o, 'cached' => $c], fn($x) => $x !== null);
         }
     }
     $db = gen_db();
     $db->prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)')->execute(['vertex_prices', json_encode($out)]);
     gen_usage_table($db);
     $set = $db->prepare('UPDATE ai_usage SET cost_usd = ? WHERE id = ?');
-    foreach ($db->query('SELECT id, model, input_tokens, output_tokens FROM ai_usage WHERE cost_usd IS NULL')->fetchAll() as $u) {
-        $c = gen_usage_cost($u['model'], (int)$u['input_tokens'], (int)$u['output_tokens'], $out);
+    foreach ($db->query('SELECT id, model, input_tokens, output_tokens, cached_tokens FROM ai_usage WHERE cost_usd IS NULL')->fetchAll() as $u) {
+        $c = gen_usage_cost($u['model'], (int)$u['input_tokens'], (int)$u['output_tokens'], $out, (int)$u['cached_tokens']);
         if ($c !== null) {
             $set->execute([$c, $u['id']]);
         }
