@@ -95,6 +95,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 .matrix td.low{background:var(--warnbg)}.matrix td.self{background:var(--bg)}
 .dt td,.dt th{vertical-align:top}.dt .pct{font-weight:700;font-variant-numeric:tabular-nums}.dt small{display:block;color:var(--muted);font-size:12px}
 .notice{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:14px}
+.mamsg{padding:8px 12px;border-radius:10px;white-space:pre-wrap;font-size:14px}.mamsg.u{background:var(--accent,#4F46E5);color:#fff;justify-self:end;max-width:85%}.mamsg.a{background:rgba(127,127,127,.12);display:grid;gap:8px}.mamsg.w{opacity:.75;font-size:13px}.mamsg.e{color:#DC2626}
+.masug{border:1px solid rgba(127,127,127,.3);border-radius:8px;padding:8px;display:grid;gap:4px;white-space:normal}.masug .old{text-decoration:line-through;opacity:.6}.masug .new{font-weight:500}.masug button{justify-self:start;padding:2px 10px;font-size:13px}
 .spin{flex:none;width:14px;height:14px;margin-top:2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 #diff.stale table,#diff.stale .ov{opacity:.45}
@@ -436,7 +438,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Unknown field {0}. This prompt’s fields: {1}.': 'Неизвестное поле {0}. Поля этого промпта: {1}.', '{0} closes a section that is not open.': '{0} закрывает блок, который не открыт.',
     '{0} is not closed with {1}.': '{0} не закрыт тегом {1}.', 'The prompt needs {0}: without it the model does not get the texts.': 'В промпте нужно {0}: без него модель не получит тексты.',
     'The prompt is empty.': 'Промпт пустой.', 'No such prompt.': 'Нет такого промпта.',
-    'AI assistant': 'ИИ Помощник', 'Model per task': 'Модель для задачи', 'Leave empty to use the main model. Type any Gemini model id from your Google Cloud account (Claude: service account only); it is added to the list and to the price table.': 'Пусто — используется основная модель. Впишите любой id модели Gemini из вашего аккаунта Google Cloud (Claude — только с сервисным аккаунтом); она появится в списке и в таблице цен.', 'Brand facts and texts': 'Факты и тексты брендов', '«Fill from the project» (offers)': '«Заполнить из проекта» (офферы)', 'Translations': 'Переводы', 'Max output tokens: AI assistant': 'Макс. токенов ответа: ИИ Помощник',
+    'AI assistant': 'ИИ Помощник', 'AI assistant for this text': 'ИИ Помощник для этого текста', 'Clear chat': 'Очистить чат', 'The AI knows the project and this page’s main text. «Apply» changes the text above; save with the button above. The chat is kept in this browser.': 'ИИ знает проект и главный текст этой страницы. «Применить» меняет текст выше; сохраните кнопкой выше. Чат хранится в этом браузере.', 'What should change? For example: «shorter intro», «add a section about withdrawals», «friendlier tone»': 'Что изменить? Например: «короче вступление», «добавь раздел о выводе», «тон дружелюбнее»', 'Ask': 'Спросить', 'Apply': 'Применить', 'Applied': 'Применено', 'Apply all': 'Применить всё', 'The text has changed: not applied': 'Текст изменился — не применено', 'The whole text, new ({0} words)': 'Весь текст заново ({0} слов)', 'Not applied: {0}': 'Не применено: {0}', 'found more than once': 'встречается несколько раз', 'not found in the text': 'нет в тексте', 'The AI is thinking…': 'ИИ думает…', 'No changes.': 'Изменений нет.', 'Model per task': 'Модель для задачи', 'Leave empty to use the main model. Type any Gemini model id from your Google Cloud account (Claude: service account only); it is added to the list and to the price table.': 'Пусто — используется основная модель. Впишите любой id модели Gemini из вашего аккаунта Google Cloud (Claude — только с сервисным аккаунтом); она появится в списке и в таблице цен.', 'Brand facts and texts': 'Факты и тексты брендов', '«Fill from the project» (offers)': '«Заполнить из проекта» (офферы)', 'Translations': 'Переводы', 'Max output tokens: AI assistant': 'Макс. токенов ответа: ИИ Помощник',
     'Sent first with every request of the AI assistant on a site’s preview (the chat in a block’s pencil panel and the «AI assistant» button): the project information, the market rules and how to edit. Keep the parts that do not change at the top: the model then re-reads them at a lower price (Gemini’s cache).': 'Отправляется первым с каждым запросом ИИ Помощника на просмотре сайта (чат в панели карандаша блока и кнопка «ИИ Помощник»): информация о проекте, правила рынка и как править. Неизменные части держите вверху: тогда модель перечитывает их дешевле (кэш Gemini).',
     'Site texts': 'Тексты сайтов', 'Brand texts': 'Тексты брендов', 'Sample player reviews': 'Примеры отзывов игроков', 'Translation': 'Перевод',
     'Instructions': 'Инструкции', 'Request for one page': 'Запрос для одной страницы', 'Second request: figures not in the data': 'Второй запрос: цифры, которых нет в данных', 'Role': 'Роль', 'Request': 'Запрос', 'Note for the second try': 'Пометка для второй попытки',
@@ -2418,6 +2420,61 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     document.body.appendChild(f);
   }
 
+  /* ---------- the AI assistant for a page's main text (generator/assist.php): edits (a piece of the HTML → its new HTML) or a whole new text, applied to the editor */
+  function mainAssist(id, page, lang, ta, changed) {
+    var K = 'sx-ai:' + id + ':main:' + page + ':' + (lang || ''), saved = [];
+    try { saved = JSON.parse(localStorage.getItem(K) || '[]') || []; } catch (e) { saved = []; }
+    var log = document.getElementById('ma-log'), q = document.getElementById('ma-q'), go = document.getElementById('ma-go'), clr = document.getElementById('ma-clr');
+    var keep = function () { try { saved = saved.slice(-40); if (saved.length) localStorage.setItem(K, JSON.stringify(saved)); else localStorage.removeItem(K); } catch (e) {} };
+    var plain = function (h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
+    var bubble = function (cls, text) { var d = document.createElement('div'); d.className = 'mamsg ' + cls; d.textContent = text; log.appendChild(d); return d; };
+    var show = function (m) {
+      if (m.role === 'user') { bubble('u', m.text); return; }
+      var d = bubble('a', m.text || ((m.edits || []).length || m.html ? '' : L('No changes.'))), btns = [];
+      var sug = function (oldT, newT, apply, isDone) {
+        var s = document.createElement('div'); s.className = 'masug';
+        s.innerHTML = (oldT ? '<div class="old">' + esc(oldT) + '</div>' : '') + '<div class="new">' + esc(newT) + '</div><button type="button">' + L('Apply') + '</button>';
+        var b = s.querySelector('button'), done = function (t) { b.textContent = t || '✓ ' + L('Applied'); b.disabled = true; };
+        b.onclick = function () { if (apply()) { done(); keep(); } else done(L('The text has changed: not applied')); };
+        if (isDone()) done();
+        btns.push(b); d.appendChild(s);
+      };
+      if (m.html) sug('', L('The whole text, new ({0} words)', plain(m.html).split(' ').filter(Boolean).length) + ': ' + plain(m.html).slice(0, 300) + '…',
+        function () { ta.value = m.html; m.done = true; changed(); return true; }, function () { return m.done && ta.value === m.html; });
+      (m.edits || []).forEach(function (e) {
+        sug(plain(e.find) || e.find, plain(e.replace) || e.replace, function () {
+          if (ta.value.split(e.find).length !== 2) return false;
+          ta.value = ta.value.replace(e.find, function () { return e.replace; }); e.done = true; changed(); return true;
+        }, function () { return e.done && ta.value.indexOf(e.replace) >= 0; });
+      });
+      if (btns.filter(function (b) { return !b.disabled; }).length > 1) {
+        var all = document.createElement('button'); all.type = 'button'; all.className = 'primary'; all.textContent = L('Apply all');
+        all.onclick = function () { btns.forEach(function (b) { if (!b.disabled) b.onclick(); }); all.disabled = true; };
+        d.appendChild(all);
+      }
+      if (m.skipped && m.skipped.length) bubble('w', L('Not applied: {0}', m.skipped.map(function (x) { return '«' + x.path + '» (' + L(x.why) + ')'; }).join(', ')));
+    };
+    saved.forEach(show);
+    clr.hidden = !saved.length;
+    clr.onclick = function () { saved = []; keep(); log.innerHTML = ''; clr.hidden = true; };
+    var grow = function () { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight + 2, 300) + 'px'; };
+    q.oninput = grow;
+    var send = function () {
+      var t = q.value.trim();
+      if (!t || go.disabled) return;
+      bubble('u', t); q.value = ''; grow(); go.disabled = true;
+      var w = bubble('w', L('The AI is thinking…'));
+      var hist = saved.map(function (m) { return { role: m.role, text: m.text }; });
+      api('sites/' + id + '/assist', { message: t, history: hist, main: { page: page, html: ta.value } }).then(function (j) {
+        w.remove();
+        var m = { role: 'assistant', text: j.reply || '', edits: j.edits || [], html: j.html || null, skipped: j.skipped || [] };
+        saved.push({ role: 'user', text: t }, m); keep(); clr.hidden = false; show(m);
+      }).catch(function (x) { w.remove(); bubble('e', L(x.message || String(x))); }).then(function () { go.disabled = false; q.focus(); });
+    };
+    go.onclick = send;
+    q.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
+  }
+
   /* ---------- main text: each page's HTML, shown last before the footer in the site's own layout (block main-text) */
   function textEditor(id, pageId, langId) {
     api('sites/' + id + '/text').then(function (d) {
@@ -2439,8 +2496,14 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         + '<a class="btn" href="/generated/' + esc(d.site) + '/' + esc(pageFile) + '" target="_blank" rel="noopener">' + L('Open page') + '</a></div>'
         + '<div class="field"><label class="lbl" for="t-html">' + L('Text (HTML)') + '</label><textarea id="t-html" rows="18" spellcheck="false" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace">' + esc(texts[page] || '') + '</textarea>'
         + '<span class="muted" style="font-size:13px">' + L('Kept: headings H2–H4 (H1 becomes H2 unless the job takes the page’s H1 from the main text; H5 becomes H3, H6 H4), paragraphs, lists, bold, italic, links (https://, or page:<id> for this site’s pages), tables, quotes, pictures with captions. Styles, classes, scripts and embeds are removed. Start sections with H2; a heading before the first paragraph is the text’s title.') + '</span></div>'
-        + '<div class="row"><button class="primary" id="t-save">' + L('Save and update the site') + '</button><span class="muted" id="t-words"></span></div><p class="err" id="t-err" hidden></p></form>';
+        + '<div class="row"><button class="primary" id="t-save">' + L('Save and update the site') + '</button><span class="muted" id="t-words"></span></div><p class="err" id="t-err" hidden></p></form>'
+        + '<div class="card mtai" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">✦ ' + L('AI assistant for this text') + '</h3><button type="button" id="ma-clr" hidden>' + L('Clear chat') + '</button></div>'
+        + '<p class="muted" style="font-size:13px;margin:6px 0">' + L('The AI knows the project and this page’s main text. «Apply» changes the text above; save with the button above. The chat is kept in this browser.') + '</p>'
+        + '<div id="ma-log" style="display:grid;gap:8px;margin:8px 0"></div>'
+        + '<textarea id="ma-q" rows="3" style="width:100%;resize:none;overflow-y:auto;max-height:300px;font:15px/1.45 system-ui,sans-serif" placeholder="' + esc(L('What should change? For example: «shorter intro», «add a section about withdrawals», «friendlier tone»')) + '"></textarea>'
+        + '<div class="row" style="margin-top:8px;justify-content:flex-end"><button class="primary" type="button" id="ma-go">' + L('Ask') + '</button></div></div>';
       var ta = document.getElementById('t-html');
+      mainAssist(id, page, lang, ta, function () { ta.oninput(); });
       var words = function () { var n = ta.value.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; document.getElementById('t-words').textContent = n ? L('{0} words', n) + (n < 250 ? ' · ' + L('under 250 words: always shown whole') : '') : L('No text: the page has no main text.'); };
       ta.oninput = words; words();
       document.getElementById('t-page').onchange = function () { go(lang, this.value); };

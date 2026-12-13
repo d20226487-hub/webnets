@@ -191,7 +191,7 @@ function gen_vertex_limits_save(array $in): array
  * Everything about a request except the access token: url, body, model, whether it is Claude.
  * $image: an optional picture sent with the prompt, ['mime' => 'image/png', 'data' => base64].
  */
-function gen_vertex_prepare(string $prompt, string $system, bool $json, int $maxTokens, array $s, ?array $image = null, ?string $kind = null): array
+function gen_vertex_prepare(string $prompt, string $system, bool $json, int $maxTokens, array $s, ?array $image = null, ?string $kind = null, bool $quick = false): array
 {
     if (!gen_vertex_ready($s)) {
         throw new RuntimeException('Vertex AI is not connected. Add an API key or a service account in Settings → Vertex AI.');
@@ -212,7 +212,9 @@ function gen_vertex_prepare(string $prompt, string $system, bool $json, int $max
         $body = ['anthropic_version' => 'vertex-2023-10-16', 'max_tokens' => $maxTokens, 'messages' => [['role' => 'user', 'content' => $content]]] + ($system !== '' ? ['system' => $system] : []);
     } else {
         $parts = $image ? [['inlineData' => ['mimeType' => $image['mime'], 'data' => $image['data']]], ['text' => $prompt]] : [['text' => $prompt]];
-        $body = ['contents' => [['role' => 'user', 'parts' => $parts]], 'generationConfig' => ['maxOutputTokens' => $maxTokens, 'temperature' => 0.7] + ($json ? ['responseMimeType' => 'application/json'] : [])]
+        $think = !$quick ? [] : ['thinkingConfig' => str_starts_with($model, 'gemini-2.5') // $quick: little thinking, for a fast answer (the AI assistant's chat)
+            ? ['thinkingBudget' => str_contains($model, 'pro') ? 128 : 0] : ['thinkingLevel' => 'low']];
+        $body = ['contents' => [['role' => 'user', 'parts' => $parts]], 'generationConfig' => ['maxOutputTokens' => $maxTokens, 'temperature' => 0.7] + ($json ? ['responseMimeType' => 'application/json'] : []) + $think]
             + ($system !== '' ? ['systemInstruction' => ['parts' => [['text' => $system]]]] : []);
     }
     return ['url' => $url, 'body' => json_encode($body, JSON_UNESCAPED_UNICODE), 'model' => $model, 'claude' => $claude, 'max' => $maxTokens];
@@ -274,7 +276,7 @@ function gen_vertex_many(array $calls, ?array $s = null, ?array $lim = null): ar
     $queue = [];
     foreach ($calls as $key => $c) {
         try {
-            $queue[] = ['key' => $key, 'prep' => gen_vertex_prepare($c['prompt'], $c['system'] ?? '', !empty($c['json']), (int)($c['max'] ?? 16384), $s, $c['image'] ?? null, $c['meta']['kind'] ?? null), 'meta' => $c['meta'] ?? [], 'try' => 1, 'at' => 0.0];
+            $queue[] = ['key' => $key, 'prep' => gen_vertex_prepare($c['prompt'], $c['system'] ?? '', !empty($c['json']), (int)($c['max'] ?? 16384), $s, $c['image'] ?? null, $c['meta']['kind'] ?? null, !empty($c['meta']['quick'])), 'meta' => $c['meta'] ?? [], 'try' => 1, 'at' => 0.0];
         } catch (Throwable $e) {
             $results[$key] = $e;
         }
