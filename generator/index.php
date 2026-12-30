@@ -608,7 +608,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     document.documentElement.lang = LANG;
     document.title = 'WebNets';
     var h = location.hash.replace(/^#\/?/, '').split('/')[0];
-    document.getElementById('topnav').innerHTML = '<a href="#/"' + (['settings', 'markets', 'types', 'docs', 'slots'].indexOf(h) < 0 ? ' aria-current="page"' : '') + '>' + L('Projects') + '</a><a href="#/types"' + (h === 'types' ? ' aria-current="page"' : '') + '>' + L('Site types') + '</a><a href="#/markets"' + (h === 'markets' ? ' aria-current="page"' : '') + '>' + L('Markets') + '</a><a href="#/slots"' + (h === 'slots' ? ' aria-current="page"' : '') + '>' + L('Slots') + '</a><a href="#/settings"' + (h === 'settings' ? ' aria-current="page"' : '') + '>' + L('Settings') + '</a><a href="/">' + L('Gallery') + '</a><a href="/settings/">' + L('AI brief') + '</a><a href="#/docs"' + (h === 'docs' ? ' aria-current="page"' : '') + '>' + L('User guide') + '</a>';
+    document.getElementById('topnav').innerHTML = '<a href="#/"' + (['settings', 'markets', 'languages', 'types', 'docs', 'slots'].indexOf(h) < 0 ? ' aria-current="page"' : '') + '>' + L('Projects') + '</a><a href="#/types"' + (h === 'types' ? ' aria-current="page"' : '') + '>' + L('Site types') + '</a><a href="#/markets"' + (h === 'markets' ? ' aria-current="page"' : '') + '>' + L('Markets') + '</a><a href="#/languages"' + (h === 'languages' ? ' aria-current="page"' : '') + '>' + L('Languages') + '</a><a href="#/slots"' + (h === 'slots' ? ' aria-current="page"' : '') + '>' + L('Slots') + '</a><a href="#/settings"' + (h === 'settings' ? ' aria-current="page"' : '') + '>' + L('Settings') + '</a><a href="/">' + L('Gallery') + '</a><a href="/settings/">' + L('AI brief') + '</a><a href="#/docs"' + (h === 'docs' ? ' aria-current="page"' : '') + '>' + L('User guide') + '</a>';
     var lang = document.getElementById('ui-lang'), th = document.getElementById('ui-theme'), cur = document.documentElement.dataset.theme || 'auto';
     lang.value = LANG;
     lang.setAttribute('aria-label', L('Language'));
@@ -658,7 +658,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
             var msg = t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 400);
             throw new Error(L('Server error ({0}): {1}', r.status, msg || r.statusText));
           }
-          if (!r.ok) throw new Error(j.error || r.statusText);
+          if (!r.ok) { var bad = new Error(j.error || r.statusText); bad.data = j; throw bad; }
           return j;
         });
       });
@@ -672,7 +672,27 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   }
   var AVAIL = {};
   function catalog() { return CAT ? Promise.resolve(CAT) : api('catalog').then(function (c) { CAT = c; return c; }); }
-  function langName(c) { return L((CAT && CAT.languages && CAT.languages[c]) || { en: 'English', ru: 'Russian', kk: 'Kazakh', pt: 'Portuguese'}[c] || c); }
+  /* language tags browsers and search engines do not recognize (lib/langdata.php sx_lang_tag_problem) */
+  Object.assign(RU, {
+    '«{0}» is not a language tag. Write the language and the country, for example es-MX.': '«{0}» — не языковой тег. Укажите язык и страну, например es-MX.',
+    '«{0}»: «{1}» is not a recognized language code. Did you mean «{2}»?': '«{0}»: код языка «{1}» не распознан. Возможно, нужен «{2}»?',
+    '«{0}»: «{1}» is not a recognized language code.': '«{0}»: код языка «{1}» не распознан.',
+    '«{0}»: search engines read two-letter language codes only, and «{1}» has three letters.': '«{0}»: поисковые системы понимают только двухбуквенные коды языков, а в «{1}» три буквы.',
+    '«{0}»: search engines read a country as two letters, and «{1}» is a region number.': '«{0}»: поисковые системы понимают страну только из двух букв, а «{1}» — номер региона.',
+    '«{0}»: «{1}» is not a recognized country code. Did you mean «{2}»?': '«{0}»: код страны «{1}» не распознан. Возможно, нужен «{2}»?',
+    '«{0}»: «{1}» is not a recognized country code.': '«{0}»: код страны «{1}» не распознан.',
+    'Language tag not recognized': 'Языковой тег не распознан', 'Search engines may not understand which language and country these pages are for.': 'Поисковые системы могут не понять, для какого языка и страны эти страницы.',
+    'Fix it in the market {0}: «Page language tags»': 'Исправить в рынке {0}: «Языковые теги страниц»',
+    'Two of the languages have the same page language tag. Choose other languages, or change the tag in the market («Page language tags»).': 'У двух языков одинаковый языковой тег страниц. Выберите другие языки или измените тег в рынке («Языковые теги страниц»).'
+  });
+  function tagMsg(p) { return L.apply(null, [p.msg].concat(p.args)); }
+  function tagWarn(list, noLink) {
+    if (!list || !list.length) return '';
+    var mks = list.map(function (w) { return w.market; }).filter(function (m, i, a) { return m && a.indexOf(m) === i; });
+    return '<div class="note tagwarn" role="alert"><b>⚠ ' + L('Language tag not recognized') + '.</b> ' + list.map(function (w) { return esc(tagMsg(w)); }).join(' ') + ' ' + L('Search engines may not understand which language and country these pages are for.')
+      + (noLink ? '' : ' ' + mks.map(function (m) { return '<a href="#/markets/' + m + '">' + L('Fix it in the market {0}: «Page language tags»', m.toUpperCase()) + '</a>'; }).join(' ')) + '</div>';
+  }
+  function langName(c) { return L((CAT && CAT.languages && CAT.languages[c]) || { en: 'English', ru: 'Russian', kk: 'Kazakh', pt: 'Portuguese' }[c] || c); }
   function jobLangs(j) { return j && j.spec && j.spec.langs && j.spec.langs.list && j.spec.langs.list.length > 1 ? j.spec.langs.list : null; }
   var JLANGS = null; // the shown job's languages (multi-language jobs), for the site cards
   function fail(e) { main.innerHTML = '<p class="err">' + esc(L(e.message || String(e))) + '</p>'; }
@@ -1679,7 +1699,19 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         });
         document.getElementById('go').textContent = L('Save and rebuild');
       }
+      var tagBox = document.createElement('div'); mk.parentNode.appendChild(tagBox);
+      var jobTags = function () { // the tags of the languages this job would use
+        var on = jml.checked ? [].map.call(jlrows.querySelectorAll('input,select'), function (i) { return i.value; }) : null;
+        var list = [];
+        cat.markets.forEach(function (m) { (m.tag_warn || []).forEach(function (w) {
+          var used = on ? PAIRS.some(function (p) { return p[0] === w.lang + '|' + m.id && (on.indexOf(p[0]) > -1 || on.indexOf(p[1]) > -1); }) : m.id === mk.value && w.lang === m.default_locale;
+          if (used) list.push(w);
+        }); });
+        tagBox.innerHTML = tagWarn(list);
+      };
+      form.addEventListener('change', function () { setTimeout(jobTags, 0); });
       mk.onchange = loadMarket;
+      setTimeout(jobTags, 0);
       loadMarket();
       form.onsubmit = function (e) {
         e.preventDefault();
@@ -2111,7 +2143,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
   /* Vertex AI cost (generator/vertex.php ai_usage): USD with enough decimals for small amounts, and a summary line */
   function usd(n) { n = +n || 0; return '$' + (n === 0 ? '0' : n < 0.01 ? n.toFixed(4) : n < 1 ? n.toFixed(3) : n.toFixed(2)); }
   function num(n) { return (+n || 0).toLocaleString(); }
-  var KIND = { text: 'site text', facts: 'brand facts', colors: 'brand colours', test: 'connection test', assist: 'AI assistant' };
+  var KIND = { language: 'languages', text: 'site text', facts: 'brand facts', colors: 'brand colours', test: 'connection test', assist: 'AI assistant' };
   function usageLine(u, withKinds) {
     if (!u || !u.calls) return '';
     var kinds = withKinds && u.by_kind.length > 1 ? ' (' + u.by_kind.map(function (k) { return L(KIND[k.k] || k.k) + ' ' + usd(k.cost); }).join(', ') + ')' : '';
@@ -2235,6 +2267,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       document.getElementById('jobhead').innerHTML = '<div class="row"><h2>' + esc(j.name) + '</h2>' + (JLANGS ? JLANGS.map(function (x, i) { return '<span class="chip' + (i ? ' auto' : '') + '" title="' + esc(langName(x.lang) + (i ? '' : ' · ' + L('main language'))) + '">' + esc(x.lang.toUpperCase() + ' · ' + x.market.toUpperCase()) + '</span>'; }).join('') : '<span class="chip">' + esc(j.market.toUpperCase()) + '</span>') + '<span class="sp"></span>'
         + (j.status === 'stopped' ? '<button id="retry" class="primary">' + L('Continue the build') + '</button>' : failed && !running ? '<button id="retry">' + L('Retry failed ({0})', failed) + '</button>' : '')
         + (running ? '' : '<a class="btn" href="#/j/' + j.id + '/edit">' + L('Edit job') + '</a><button id="restyle" title="' + L('New seed, style, palette and hero layout for every site; the variations stay') + '">' + L('New looks') + '</button><button id="refresh" title="' + L('Pages written again with the current brand data, licence and AI text, and new preview pictures; design and text stay, no difference checks. About 2 seconds per site.') + '">' + L('Update the data') + '</button><button id="rebuild" title="' + L('Same plans (seeds, styles, variations), current engine; sites under the difference thresholds are re-planned') + '">' + L('Rebuild all') + '</button>') + (built ? '<button id="sitesdl" aria-expanded="' + SITESDL.open + '" aria-controls="dpanel">' + L('Download sites') + ' ↓</button>' : '') + (built ? '<button id="briefs" aria-expanded="' + BRIEFS.open + '" aria-controls="bpanel">' + L('AI briefs') + ' ↓</button>' : '') + '<button class="danger" id="delj">' + L('Delete job') + '</button></div>'
+        + tagWarn(d.tag_warn)
         + (built && SITESDL.open ? dlPanel(j, d) : '')
         + (built && BRIEFS.open ? briefPanel(j, d) : '')
         + '<div style="margin:6px 0 2px;font-size:14px"><label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="jcmp"' + (+j.compare ? ' checked' : '') + '> ' + L('Count this job in comparisons') + '</label>'
@@ -2723,8 +2756,9 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     return en ? L(en) : id;
   }
 
-  window.GEN = { api: api, esc: esc, L: L, fail: fail, main: main, RU: RU, pageName: pageLabel, lang: function () { return LANG; } };
+  window.GEN = { tagWarn: tagWarn, tagMsg: tagMsg, api: api, esc: esc, L: L, fail: fail, main: main, RU: RU, pageName: pageLabel, lang: function () { return LANG; } };
 <?php readfile(__DIR__ . '/markets.js'); ?>
+<?php readfile(__DIR__ . '/languages.js'); ?>
 <?php readfile(__DIR__ . '/slots.js'); ?>
 <?php readfile(__DIR__ . '/types.js'); ?>
 <?php readfile(__DIR__ . '/docs.js'); ?>
@@ -2736,6 +2770,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     if (h[0] === 'settings' && h[1] === 'prompts') return promptsPage();
     if (h[0] === 'settings') return settings();
     if (h[0] === 'markets') return GEN.markets(h);
+    if (h[0] === 'languages') return GEN.languages(h);
     if (h[0] === 'slots') return GEN.slots(h);
     if (h[0] === 'types') return GEN.types(h);
     if (h[0] === 'docs') return GEN.docs(h);

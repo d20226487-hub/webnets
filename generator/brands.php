@@ -272,13 +272,16 @@ function gen_materialise_brands(array $brands, string $market, int $jobId, strin
         // reviews: the donor's seeded reviews, as this market's
         $revs = [];
         foreach (sx_json("$GEN_ROOT/brands/reviews/" . GEN_DONOR . '.json')['reviews'] as $k => $r) {
-            $same = in_array($r['locale'] ?? '', $locales, true); // the review's language is one of the market's
+            $same = in_array($r['locale'] ?? '', $market === 'xx' ? $locales : [$m['default_locale']], true); // the review is in the language the sites are in
             $r = $same && $copy === 'demo' ? gen_brand_copy($r, "$id.review.$k") : gen_placeholders($r, 'brand-data', "$id.review.$k");
             $r['market'] = $market;
             $r['locale'] = $same && $copy === 'demo' ? $r['locale'] : $m['default_locale'];
             if (!$same || $copy !== 'demo') {
                 $r['name'] = 'Reader ' . chr(65 + $k % 26) . '.';
                 $r['city'] = 'City';
+                if ($k % 3 === 1 && isset($r['topics']) && ($own = array_values(array_diff(sx_review_topics_for($verticals), array_diff(SX_REVIEW_TOPICS, ['slots', 'live', 'odds']))))) {
+                    $r['topics'] = [$own[intdiv($k, 3) % count($own)]]; // placeholder text can be about anything: a third is about the brand's products
+                }
             }
             $revs[] = $r;
         }
@@ -395,6 +398,21 @@ const GEN_RATING_TPL = [
     'has' => ['en' => '{name} has ', 'ru' => 'У {name} ', 'pt' => '{name} tem ', 'kk' => '{name}: '],
 ];
 
+/** Times in those sentences for the languages added in the generator (the built-in ones: gen_rating_sync, gen_review_time). */
+const GEN_TIME_TPL = [
+    'time.min' => 'about {n} minutes', 'time.min.one' => 'about {n} minute', 'time.min.few' => 'about {n} minutes',
+    'time.hour' => 'about {n} hours', 'time.hour.one' => 'about {n} hour', 'time.hour.few' => 'about {n} hours',
+    'time.day' => '{n} days', 'time.day.one' => '{n} day', 'time.day.few' => '{n} days',
+    'review.min' => '{n} minutes', 'review.min.one' => '{n} minute', 'review.min.few' => '{n} minutes',
+    'review.hour' => '{n} hours', 'review.hour.one' => '{n} hour', 'review.hour.few' => '{n} hours',
+];
+
+function gen_time_phrase(string $key, int $n, string $l): ?string
+{
+    $t = sx_lang_text("phrase:$key" . sx_plural_form($l, $n), $l) ?? sx_lang_text("phrase:$key", $l);
+    return $t === null ? null : str_replace('{n}', (string)$n, $t);
+}
+
 /** Text that states a figure: digits, or a time written in words. */
 const GEN_FIGURE_RE = '/\d|(?<!\p{L})(минут\p{L}*|час(а|ов)?|четверть часа|сут(ки|ок)|minutes?|hours?|quarter of an hour|minutos?|horas?|сағат\p{L}*)(?!\p{L})/iu';
 
@@ -427,7 +445,11 @@ function gen_rating_sync(string $id, string $market): void
     $c = $m['currency'] ?? ['symbol' => '', 'decimal' => '.', 'thousands' => ',', 'space' => true, 'position' => 'after'];
     $num = fn($n) => number_format((float)$n, 0, $c['decimal'] ?? '.', ($c['thousands'] ?? ',') === ' ' ? "\u{202F}" : ($c['thousands'] ?? ','));
     $money = fn($n) => ($c['position'] ?? 'after') === 'before' ? $c['symbol'] . (!empty($c['space']) ? "\u{00A0}" : '') . $num($n) : $num($n) . (!empty($c['space']) ? "\u{00A0}" : '') . $c['symbol'];
-    $payName = fn(string $p) => $p === 'bank' ? 'Bank' : sx_payment_name($p);
+    $l = 'en';
+    $payName = function (string $p) use (&$l, $GEN_ROOT): string { // in the language of the text being written
+        $bank = in_array(sx_lang_base($l), ['en', 'ru', 'kk'], true) ? null : (sx_strings($GEN_ROOT)['pay.bank'][$l] ?? null);
+        return $p !== 'bank' ? sx_payment_name($p) : ($bank !== null ? mb_strtolower($bank) : 'Bank');
+    };
     $methods = $f['withdrawal_minutes'] ?? [];
     if (!empty($f['payments'])) {
         $methods = array_intersect_key($methods, array_flip($f['payments'])) ?: $methods;
@@ -441,16 +463,17 @@ function gen_rating_sync(string $id, string $market): void
         }
     }
     $time = function (int $min, string $l): string {
+        $l = isset(GEN_RATING_TPL['and'][$l]) || sx_lang_text('phrase:time.min', $l) !== null ? $l : sx_lang_base($l); // a variation without its own words: its parent language's
         $ru = fn($n, $a, $b, $c) => $n % 10 === 1 && $n % 100 !== 11 ? $a : ($n % 10 >= 2 && $n % 10 <= 4 && ($n % 100 < 10 || $n % 100 >= 20) ? $b : $c);
         if ($min < 60) {
-            return ['en' => "about $min minutes", 'ru' => "около $min " . $ru($min, 'минуты', 'минут', 'минут'), 'pt' => "cerca de $min minutos", 'kk' => "шамамен $min минут"][$l] ?? "~$min min";
+            return ['en' => "about $min minutes", 'ru' => "около $min " . $ru($min, 'минуты', 'минут', 'минут'), 'pt' => "cerca de $min minutos", 'kk' => "шамамен $min минут"][$l] ?? gen_time_phrase('time.min', $min, $l) ?? "~$min min";
         }
         if ($min < 1440) {
             $h = (int)max(1, round($min / 60));
-            return ['en' => "about $h " . ($h === 1 ? 'hour' : 'hours'), 'ru' => "около $h " . $ru($h, 'часа', 'часов', 'часов'), 'pt' => "cerca de $h " . ($h === 1 ? 'hora' : 'horas'), 'kk' => "шамамен $h сағат"][$l] ?? "~$h h";
+            return ['en' => "about $h " . ($h === 1 ? 'hour' : 'hours'), 'ru' => "около $h " . $ru($h, 'часа', 'часов', 'часов'), 'pt' => "cerca de $h " . ($h === 1 ? 'hora' : 'horas'), 'kk' => "шамамен $h сағат"][$l] ?? gen_time_phrase('time.hour', $h, $l) ?? "~$h h";
         }
         $d = (int)round($min / 1440);
-        return ['en' => "$d " . ($d === 1 ? 'day' : 'days'), 'ru' => "$d " . $ru($d, 'день', 'дня', 'дней'), 'pt' => "$d " . ($d === 1 ? 'dia' : 'dias'), 'kk' => "$d күн"][$l] ?? "{$d}d";
+        return ['en' => "$d " . ($d === 1 ? 'day' : 'days'), 'ru' => "$d " . $ru($d, 'день', 'дня', 'дней'), 'pt' => "$d " . ($d === 1 ? 'dia' : 'dias'), 'kk' => "$d күн"][$l] ?? gen_time_phrase('time.day', $d, $l) ?? "{$d}d";
     };
     $files = [];
     foreach ($m['locales'] as $l) {
@@ -461,8 +484,9 @@ function gen_rating_sync(string $id, string $market): void
             continue;
         }
         $tpl = function (string $k, array $v = []) use ($l): ?string {
-            $s = GEN_RATING_TPL[$k][$l] ?? GEN_RATING_TPL[$k]['en'] ?? null;
-            return $s === null ? null : strtr($s, array_combine(array_map(fn($x) => '{' . $x . '}', array_keys($v)), array_values($v)) ?: []);
+            $s = GEN_RATING_TPL[$k][$l] ?? sx_lang_text("phrase:$k", $l) ?? sx_lang_of(GEN_RATING_TPL[$k] ?? [], $l) ?? GEN_RATING_TPL[$k]['en'] ?? null;
+            $out = $s === null ? null : strtr($s, array_combine(array_map(fn($x) => '{' . $x . '}', array_keys($v)), array_values($v)) ?: []);
+            return $out !== null && str_starts_with($s, '{pay}') ? mb_strtoupper(mb_substr($out, 0, 1)) . mb_substr($out, 1) : $out;
         };
         $pays = array_keys($methods);
         $copy = [ // the text per topic: [reason, pro], null where the facts do not say
@@ -609,8 +633,11 @@ function gen_rating_donor(string $market, string $lang, string $default, string 
         return is_file($f) ? (sx_json($f)['brands'][$donor] ?? null) : null;
     };
     $xxDefault = sx_json("$GEN_ROOT/markets/xx.json")['default_locale'] ?? 'en';
-    $base = $entry("$dir/xx.$lang.json") ?? ($lang === $xxDefault ? $entry("$dir/xx.json") : null);
+    $base = $entry("$dir/xx.$lang.json") ?? $entry("$dir/xx." . sx_lang_base($lang) . '.json') ?? ($lang === $xxDefault ? $entry("$dir/xx.json") : null);
     $own = $entry("$dir/$market.$lang.json") ?? ($lang === $default ? $entry("$dir/$market.json") : null);
+    if ($base === null && $own === null && $lang === $default) { // a market with no rating text in its language yet (fr):
+        $base = $entry("$dir/xx.json");                         // the demo market's, until the brand texts replace it
+    }
     if ($base === null && $own === null) {
         return null;
     }

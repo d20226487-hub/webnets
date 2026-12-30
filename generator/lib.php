@@ -740,8 +740,9 @@ function gen_site_config(string $type, string $market, ?string $brand, array $ch
     $demoLocale = $cfg['locale'] ?? null;
     if ($locale !== null && in_array($locale, $m['locales'], true)) { // a multi-language job: its main language
         $cfg['locale'] = $locale;
+    } elseif ($market !== 'xx' || !in_array($cfg['locale'] ?? '', $m['locales'], true)) { // a market's main language; the demo market keeps each template's own
+        $cfg['locale'] = $m['default_locale'];
     }
-    $cfg['locale'] = in_array($cfg['locale'] ?? '', $m['locales'], true) ? $cfg['locale'] : $m['default_locale'];
     // demo copy when the demo is written in the site's language (brand names swapped for the user's), else placeholders
     $useDemo = $copy === 'demo' && $demoLocale === $cfg['locale'];
     $names = gen_name_map($useDemo ? ($brand && isset($cfg['brand']) ? [$brand] : $brands) : []);
@@ -777,6 +778,9 @@ function gen_site_config(string $type, string $market, ?string $brand, array $ch
     }
     foreach (array_keys($cfg['links']['brands'] ?? []) as $b) {
         $cfg['links']['brands'][$b] = 'https://' . $host($b) . "/join?src=$id";
+    }
+    if (isset($cfg['publisher']) && !in_array(sx_lang_base($cfg['locale']), GEN_CYRILLIC_LANGS, true) && preg_match('/\p{Cyrillic}/u', (string)(sx_brand_data($GEN_ROOT, 'publishers.json')[$cfg['publisher']]['name'] ?? ''))) {
+        $cfg['publisher'] = 'casinoscout'; // a market with no publisher of its own: a name in the site's alphabet
     }
     // the name visitors see (footer copyright, structured data): the brand, or on multi-brand sites the publisher;
     // the generator's working label («BoostWin Hub 1») stays in the generator
@@ -834,7 +838,7 @@ function gen_site_config(string $type, string $market, ?string $brand, array $ch
     if (isset($cfg['content'])) { // payment rows only list the market's own methods, or the table renders empty
         $cfg['content'] = gen_fit_payments($cfg['content'], $m, $cfg['locale'], $useDemo);
     }
-    if ($cfg['locale'] !== 'ru' && isset($cfg['content'])) { // odds columns: «П1 / X / П2» is Russian notation, «1 / X / 2» elsewhere
+    if (sx_lang_base($cfg['locale']) !== 'ru' && isset($cfg['content'])) { // odds columns: «П1 / X / П2» is Russian notation, «1 / X / 2» elsewhere
         array_walk_recursive($cfg['content'], function (&$v) {
             if (is_string($v) && preg_match('/^П([12])$/u', $v, $mm)) {
                 $v = $mm[1];
@@ -846,7 +850,30 @@ function gen_site_config(string $type, string $market, ?string $brand, array $ch
             $cfg[$k] = $useDemo ? gen_swap_names($cfg[$k], $names) : gen_placeholders($cfg[$k], $k, $k);
         }
     }
+    if (!$useDemo && !in_array(sx_lang_base($cfg['locale']), GEN_CYRILLIC_LANGS, true)) { // what the filler keeps (single words, units of figures) comes from a Russian template
+        foreach (['content', 'meta', 'page', 'editor', 'cta_label'] as $k) {
+            if (isset($cfg[$k])) {
+                $cfg[$k] = gen_filler_latin($cfg[$k], $k);
+            }
+        }
+    }
     return $cfg;
+}
+
+/** Russian leftovers of placeholder copy on a site in another language: units («~15 мин») in Latin letters, single words as filler. */
+function gen_filler_latin($v, string $path)
+{
+    if (is_array($v)) {
+        foreach ($v as $k => $x) {
+            $v[$k] = gen_filler_latin($x, "$path.$k");
+        }
+        return $v;
+    }
+    if (!is_string($v) || !preg_match('/\p{Cyrillic}/u', $v)) {
+        return $v;
+    }
+    $u = preg_replace(['/(?<=[\d\s]|^)мин(?:ут\p{L}*)?\.?(?!\p{L})/u', '/(?<=[\d\s]|^)(?:час\p{L}*|ч\.?)(?!\p{L})/u', '/(?<=[\d\s]|^)(?:дн\p{L}*|день)(?!\p{L})/u'], ['min', 'h', 'd'], $v);
+    return preg_match('/\p{Cyrillic}/u', $u) ? gen_filler(max(4, mb_strlen($u)), $path) : $u;
 }
 
 /** First-screen layouts a type never takes (they do not fit it); filled in from test builds. */
@@ -1088,6 +1115,9 @@ function gen_fit_payments(array $content, array $m, string $locale, bool $useDem
 }
 
 /** Keys whose string values are settings, not copy. */
+/** Languages written in Cyrillic: names and filler in it are at home there. */
+const GEN_CYRILLIC_LANGS = ['ru', 'kk', 'uk', 'be', 'bg', 'sr', 'mk', 'ky', 'tg', 'mn'];
+
 const GEN_KEEP = ['variant', 'rank_by', 'icon', 'url', 'href', 'link', 'link_page', 'pages', 'types', 'kind', 'slug', 'item', 'mobile', 'src',
     'value', 'unit', 'code', 'id', 'type', 'platform', 'look', 'lead', 'topic', 'brand', 'image', 'art', 'theme', 'heading', 'items_source', 'mode', 'small', 'focus'];
 
@@ -1374,6 +1404,14 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
         $cfg['brand_text'] = gen_site_brand_text($cfg, $market);
     }
     require_once __DIR__ . '/brandfacts.php';
+    if (empty($cfg['publisher']) && !empty($cfg['brand'])) { // the line under the brand's name while the project gives none: placeholder the text step writes for this site
+        require_once __DIR__ . '/content.php';
+        $tg = sx_brand_data($GEN_ROOT, 'operators.json')[$cfg['brand']]['tagline'] ?? '';
+        $tg = is_array($tg) ? (sx_lang_of($tg, $cfg['locale']) ?? '') : $tg;
+        if (is_string($tg) && $tg !== '' && gen_is_filler($tg)) {
+            $cfg['brand_tagline'] = $tg;
+        }
+    }
     $lic = gen_project_licence(gen_db(), (int)$site['job_id']);
     // the project's licence replaces the market's wording (lib/site.php "licence") on the brand's own sites; sites that list
     // several operators (rankings, reviews, news) name no single licence

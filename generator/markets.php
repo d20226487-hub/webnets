@@ -41,7 +41,7 @@ function gen_market_files(): array
 function gen_market_languages(): array
 {
     global $GEN_ROOT;
-    $s = sx_json("$GEN_ROOT/i18n/strings.json");
+    $s = sx_strings($GEN_ROOT);
     unset($s['_note']);
     $count = [];
     foreach ($s as $v) {
@@ -49,10 +49,9 @@ function gen_market_languages(): array
             $count[$l] = ($count[$l] ?? 0) + 1;
         }
     }
-    $names = ['en' => 'English', 'ru' => 'Russian', 'kk' => 'Kazakh', 'pt' => 'Portuguese'];
     $out = [];
     foreach ($count as $l => $n) {
-        $out[$l] = ['name' => $names[$l] ?? $l, 'complete' => round(100 * $n / max(1, count($s)))];
+        $out[$l] = ['name' => sx_lang_name($l), 'complete' => round(100 * $n / max(1, count($s)))];
     }
     return $out;
 }
@@ -368,7 +367,7 @@ function gen_markets_api(PDO $db, array $seg, string $method): void
         $list = [];
         foreach (gen_market_files() as $mid => $m) {
             $u = gen_market_usage($db, $mid);
-            $list[] = ['id' => $mid, 'name' => $m['name'] ?? $mid, 'demo_only' => !empty($m['demo_only']), 'locales' => $m['locales'] ?? [],
+            $list[] = ['id' => $mid, 'name' => $m['name'] ?? $mid, 'demo_only' => !empty($m['demo_only']), 'locales' => $m['locales'] ?? [], 'tag_warn' => sx_lang_tag_warnings($m),
                 'min_age' => $m['min_age'] ?? null, 'verticals' => $m['verticals'] ?? [], 'currency' => $m['currency']['code'] ?? '',
                 'promos_allowed' => count(array_filter($m['promotions'] ?? [], fn($p) => $p === 'allowed')),
                 'jobs' => count($u['jobs']), 'sites' => $u['sites'], 'demos' => count($u['demos']), 'changed' => date('Y-m-d H:i', filemtime(gen_market_file($mid)))];
@@ -406,6 +405,9 @@ function gen_markets_api(PDO $db, array $seg, string $method): void
         $m['id'] = $new;
         $m['name'] = trim((string)($in['name'] ?? '')) ?: strtoupper($new);
         unset($m['short_label'], $m['_purpose']);
+        foreach (array_keys($m['html_lang'] ?? []) as $l) { // the tags named the other market's country
+            $m['html_lang'][$l] = sx_html_lang($l, $new, []);
+        }
         if (!empty($in['demo_only'])) {
             $m['demo_only'] = true;
         } else {
@@ -424,6 +426,7 @@ function gen_markets_api(PDO $db, array $seg, string $method): void
         $mk = sx_json(gen_market_file($id));
         gen_json(['market' => $mk, 'notes' => gen_market_notes($id), 'ai_facts' => sx_ai_market_facts($mk, $mk['default_locale'] ?? ($mk['locales'][0] ?? 'en')), 'usage' => gen_market_usage($db, $id),
             'stale' => gen_market_stale_sites($db, $id), 'log' => gen_market_log($id), 'languages' => gen_market_languages(),
+            'tag_warn' => sx_lang_tag_warnings($mk), 'tags' => array_combine($mk['locales'] ?? [], array_map(fn($l) => sx_html_lang($l, $id, array_diff_key($mk, ['html_lang' => 1])), $mk['locales'] ?? [])),
             'payments' => gen_market_payments(), 'pages' => gen_market_pages(), 'effects' => gen_market_effects(),
             'options' => ['promotions' => GEN_MARKET_PROMOS, 'share' => GEN_MARKET_SHARE, 'required_blocks' => GEN_MARKET_REQUIRED_BLOCKS, 'texts' => GEN_MARKET_TEXTS],
             'changed' => date('Y-m-d H:i', filemtime(gen_market_file($id)))]);

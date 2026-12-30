@@ -151,7 +151,7 @@ $schema = [
         'angle' => ['enum' => array_keys($bp['angles']), 'description' => 'Omit to let the seed pick one the market allows.'],
         'brand' => ['enum' => array_keys(array_diff_key(sx_brand_data($root, 'operators.json'), ['_note' => 1]))],
         'market' => ['enum' => array_map(fn($f) => basename($f, '.json'), glob("$root/markets/*.json"))],
-        'locale' => ['enum' => ['en', 'ru', 'kk', 'pt'], 'description' => 'Omit for the market default.'],
+        'locale' => ['type' => 'string', 'pattern' => '^[a-z]{2,3}(-[a-z]{2})?$', 'description' => 'Omit for the market default.'],
         'preset' => ['enum' => array_keys(sx_all_presets($root))],
         'seed' => ['type' => 'string', 'minLength' => 3],
         'prefix' => ['type' => 'string', 'description' => '"auto" (recommended) or a class prefix ending in "-".'],

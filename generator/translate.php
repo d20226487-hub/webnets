@@ -10,8 +10,6 @@
 
 require_once __DIR__ . '/../lib/langs.php';
 
-const GEN_LANG_NAMES = ['en' => 'English', 'ru' => 'Russian', 'kk' => 'Kazakh', 'pt' => 'Portuguese'];
-
 /** The job's languages: [code => market], the main one first; [] for a one-language job. */
 function gen_job_langs(array $spec): array
 {
@@ -36,7 +34,7 @@ function gen_job_langs_input(array $in): array
     }
     $list = [];
     foreach ((array)($in['list'] ?? []) as $x) {
-        $c = preg_replace('/[^a-z]/', '', (string)($x['lang'] ?? ''));
+        $c = preg_replace('/[^a-z-]/', '', (string)($x['lang'] ?? ''));
         $mk = preg_replace('/[^a-z]/', '', (string)($x['market'] ?? ''));
         if ($c === '' || $mk === '') {
             continue;
@@ -54,6 +52,14 @@ function gen_job_langs_input(array $in): array
         return [null, 'Add at least two languages, or turn multi-language sites off.'];
     }
     $def = isset($list[$in['default'] ?? '']) ? $in['default'] : array_key_first($list);
+    $tags = [];
+    foreach ($list as $c => $mk) { // two versions with one tag: search engines could not tell them apart
+        $tag = sx_html_lang($c, $mk, sx_json("$GEN_ROOT/markets/$mk.json"));
+        if (isset($tags[$tag])) {
+            return [null, 'Two of the languages have the same page language tag. Choose other languages, or change the tag in the market («Page language tags»).'];
+        }
+        $tags[$tag] = $c;
+    }
     $rows = [['lang' => $def, 'market' => $list[$def]]];
     foreach ($list as $c => $mk) {
         if ($c !== $def) {
@@ -61,6 +67,19 @@ function gen_job_langs_input(array $in): array
         }
     }
     return [['default' => $def, 'list' => $rows], null];
+}
+
+/** The job's languages whose page tag browsers and search engines do not recognize (lib/langdata.php). */
+function gen_job_tag_warnings(array $job): array
+{
+    $spec = is_array($job['spec'] ?? null) ? $job['spec'] : (json_decode((string)($job['spec'] ?? ''), true) ?: []);
+    $own = sx_json("{$GLOBALS['GEN_ROOT']}/markets/{$job['market']}.json");
+    $out = [];
+    foreach (gen_job_langs($spec) ?: [gen_job_main_lang($spec, $own) => $job['market']] as $c => $mk) {
+        $m = $mk === $job['market'] ? $own : sx_json("{$GLOBALS['GEN_ROOT']}/markets/$mk.json");
+        $out = array_merge($out, sx_lang_tag_warnings($m, [$c]));
+    }
+    return $out;
 }
 
 /** Where a site's language switcher goes and how it looks: spread over the job's sites (by the plan's slot). */
@@ -82,10 +101,13 @@ function gen_lang_list(array $langs): array
     global $GEN_ROOT;
     $out = [];
     foreach ($langs as $c => $mk) {
-        $out[] = ['code' => $c, 'name' => SX_LANG_NAMES[$c] ?? $c, 'hreflang' => sx_html_lang($c, $mk, sx_json("$GEN_ROOT/markets/$mk.json"))];
+        $out[] = ['code' => $c, 'name' => sx_lang_native($c), 'hreflang' => sx_html_lang($c, $mk, sx_json("$GEN_ROOT/markets/$mk.json"))];
     }
     return $out;
 }
+
+/** Fields that are always copy, so one lower-case or all-capitals word in them («casino», «FAQ», «BONUS») is text too, not an id. */
+const GEN_WORD_KEYS = ['title', 'text', 'label', 'q', 'a', 'eyebrow', 'kicker', 'subtitle', 'lead_text', 'intro', 'caption', 'name', 'badge', 'note', 'cta', 'cta_label', 'cta_short', 'cta2', 'body', 'desc', 'description', 'h1', 'role', 'bio', 'short', 'heading_text', 'term', 'reason', 'summary', 'verdict', 'pros', 'cons'];
 
 /**
  * A config's text to translate: [path => text], path segments joined by a tab. Copy, page titles, labels and the
@@ -106,12 +128,13 @@ function gen_tr_fields(array $cfg): array
         }
         $t = trim(strip_tags($v));
         // an id, a setting, a code; a unit or value only when it is words («мин», «~10 мин»), not a figure or a symbol
-        if (!preg_match('/\p{L}/u', $t) || preg_match('/^[a-z0-9_.-]+$/', $t) || preg_match('/^[A-Z0-9_-]+$/', $t) || preg_match('/^П[12]$/u', $t) || in_array($key, ['unit', 'value'], true) && !preg_match('/\p{L}{2}/u', $t)) {
+        $word = in_array($key, GEN_WORD_KEYS, true) && preg_match('/^\p{L}{2,}$/u', $t); // a word where only copy stands
+        if (!preg_match('/\p{L}/u', $t) || !$word && !($key === 'unit' && preg_match('/^\p{L}{2,}$/u', $t)) && (preg_match('/^[a-z0-9_.-]+$/', $t) || preg_match('/^[A-Z0-9_-]+$/', $t)) || preg_match('/^П[12]$/u', $t) || in_array($key, ['unit', 'value'], true) && !preg_match('/\p{L}{2}/u', $t)) {
             return;
         }
         $out[implode("\t", $path)] = $v;
     };
-    foreach (['content', 'meta', 'page', 'cta_label', 'cta_short', 'brand_text', 'after'] as $k) {
+    foreach (['content', 'meta', 'page', 'cta_label', 'cta_short', 'brand_text', 'editor', 'brand_tagline', 'after'] as $k) {
         if (isset($cfg[$k])) {
             $walk($cfg[$k], $k, [$k]);
         }
@@ -158,7 +181,7 @@ function gen_site_lang_configs(array $site, array $cfg, array $langs): array
         [$a, $miss] = gen_tr_apply($cfg, $tr);
         $a['locale'] = $c;
         $a['rules_market'] = $mk;
-        if ($c !== 'ru' && isset($a['content'])) { // odds columns: «П1 / П2» is Russian notation
+        if (sx_lang_base($c) !== 'ru' && isset($a['content'])) { // odds columns: «П1 / П2» is Russian notation
             array_walk_recursive($a['content'], function (&$v) {
                 if (is_string($v) && preg_match('/^П([12])$/u', $v, $mm)) {
                     $v = $mm[1];
@@ -228,10 +251,12 @@ function gen_tr_system(string $from, string $to, string $mk): string
     global $GEN_ROOT;
     $m = sx_json("$GEN_ROOT/markets/$mk.json");
     $name = is_array($m['name'] ?? null) ? ($m['name']['en'] ?? reset($m['name'])) : ($m['name'] ?? strtoupper($mk));
-    $src = $from === '' ? 'its language' : (GEN_LANG_NAMES[$from] ?? $from); // '': the project's own text, in whatever language it was written
-    $dst = GEN_LANG_NAMES[$to] ?? $to;
+    $src = $from === '' ? 'its language' : sx_lang_name($from); // '': the project's own text, in whatever language it was written
+    $dst = sx_lang_name($to);
     $age = (int)($m['min_age'] ?? 18);
-    return gen_prompt('translate.system', ['target' => $dst, 'source' => $src, 'market' => $name, 'age' => $age]); // the wording: Settings → Prompts (generator/prompts.php)
+    $note = trim((string)(sx_lang_files()[$to]['note'] ?? '')); // the style note from the Languages page
+    return gen_prompt('translate.system', ['target' => $dst, 'source' => $src, 'market' => $name, 'age' => $age]) // the wording: Settings → Prompts (generator/prompts.php)
+        . ($note !== '' ? "\n\nAbout the language: $note" : '');
 }
 
 /** The minimum ages of two markets (a translation may put the second's for the first's). */

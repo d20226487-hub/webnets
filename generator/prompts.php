@@ -67,6 +67,8 @@ None given: keep the template's subject and improve the wording.
 - Brand and product names stay as written. Do not add brands, links or URLs.
 {{/brand}}
 - Disclosures stay as clear as in the current text: when a text says the site earns a commission, is paid, or that something is advertising or a partner offer, the new text says so just as plainly (for example «we earn a commission when you sign up through our links»). Never soften or drop it.
+- brand_tagline is the short line under the brand's name in the footer: 3 to 6 words on what the brand offers, no figure, no slogan clichés.
+- editor/name is who looks after the page: the site's editorial or moderation team (for example «{{site}} reviews team», in the site's language), never an invented person; editor/role and editor/bio describe what that team does, with no invented experience or qualifications.
 - A text next to a picture (a screenshot caption, a card beside a screen) describes what that picture shows; the request says what each one shows.
 - No absolute or guaranteed claims: never call anything absolutely, completely or 100% safe, guaranteed, risk-free or certain, and never promise wins, fixed payout times or bonuses. Say what is true instead (for example: the file comes from the official site; Android asks for permission to install it).
 - Figures: the current text is template copy and its figures (amounts, times, percentages, odds, counts, years) are only examples. Use a figure only when it is in the brand figures above, the project information or its documents, and then exactly as given; otherwise write the sentence without a figure. Never state licences or awards that are not given.
@@ -207,7 +209,7 @@ TXT,
         'vars' => [
             'count' => 'How many reviews', 'brand' => 'The brand', 'country' => 'The market’s country', 'language' => 'The language, in English',
             'lang' => 'Its code', 'ratings' => 'How many reviews per star rating (for example 6 at 5 stars, 3 at 4 stars)',
-            'replies' => 'How many reviews get a reply from the brand', 'figures' => 'The brand’s figures, one “- name: value” line each',
+            'replies' => 'How many reviews get a reply from the brand', 'topics' => 'The topics this brand can be reviewed on', 'both' => 'Set when the brand has a casino and sports betting', 'figures' => 'The brand’s figures, one “- name: value” line each',
             'market_rules' => 'The market’s rules and facts', 'project' => 'The project information, if any',
         ],
         'answer' => 'Answer with JSON only: [{"name": "…", "city": "…", "rating": 1-5, "topics": ["…"], "title": "…", "text": "…", "reply": "…" or null, "days_ago": n}, …]',
@@ -218,7 +220,7 @@ They are clearly labelled sample content on the demo, standing in for real revie
 
 - Exactly this many reviews per rating: {{ratings}}. Low ratings name real weak points the figures and project information show (for example no phone line, a verification step, a minimum withdrawal) or ordinary frustrations (a slow evening, a lost bonus wager), never invented scandals.
 - Each review: a first name and the initial of the last name usual in {{country}}, a city in {{country}}, a short title (up to 60 characters) and a text of 1–4 sentences (up to 400 characters), in the voice of different players.
-- topics: 1–2 of payouts, verification, support, app, odds, deposits, matching what the review is about.
+- topics: 1–2 of {{topics}}, matching what the review is about (slots: slot and other casino games; live: live dealer tables; odds: sports odds and markets).{{#both}} The brand has a casino and sports betting: write about both, at least two reviews on slots or live and at least two on odds.{{/both}}
 - About {{replies}} reviews get a short, polite reply from the brand (up to 250 characters): thanks, an explanation, an offer to help through support; no promises or bonuses.
 - days_ago: when it was written, 1 to 120 days ago, spread out.
 - Write the brand exactly as {{brand}}. Use a figure only when it is in the figures or the project information below, exactly as given; otherwise write without a figure. No promises of winnings, no guaranteed claims, nothing about other operators.
@@ -294,6 +296,96 @@ TXT,
         'vars' => [],
         'answer' => '',
         'default' => 'Some earlier translations changed or dropped a figure. Keep every number exactly as in the source this time.',
+    ],
+    'language.system' => [
+        'group' => 'New languages',
+        'title' => 'Instructions',
+        'about' => 'Sent with every request that translates the built-in texts into a language added on the Languages page.',
+        'vars' => ['target' => 'The language to translate into, in English', 'code' => 'Its code', 'base' => 'For a country’s variation: the parent language, whose finished texts are adapted', 'note' => 'The style note from the Languages page, if any', 'terms' => 'The main words and their translations, one “- word: translation” line each, once they are chosen',
+            'market' => 'The market, when its compliance texts are translated'],
+        'answer' => '',
+        'default' => <<<'TXT'
+You are a native {{target}} copywriter who localizes the interface of sports betting and casino websites. You translate short interface texts (menu items, buttons, table headings, captions, notices) from English into {{target}} ({{code}}).
+{{#note}}
+
+About the language, from the site owner: {{note}}
+{{/note}}
+{{#base}}
+
+This is an adaptation for another country. Texts come with "now": the finished translation in {{base}}. Rewrite "now" as {{target}}: change the form of address, verb forms, words, spelling and fixed phrases that players of this country write differently, everywhere they occur. What is already right for this country stays exactly as it is. The English text gives the meaning; a text without "now" is translated from English.
+{{/base}}
+{{#market}}
+
+These are the legal and responsible-gambling texts of one market: {{market}}. Translate them exactly, with the official {{target}} names of authorities and services where they exist, and never soften, add or leave out anything.
+{{/market}}
+{{#terms}}
+
+Main words. Use these translations everywhere, in the grammatical form the text needs:
+{{terms}}
+{{/terms}}
+
+Rules:
+- Translate every text you are given, one-word texts included: «Home», «Slots», «Method», «from», «hours» each get a translation. Return every key.
+- A word stays in English only when {{target}} betting and casino sites really write it so (for example RTP, a brand or a product name such as iPhone or Android).
+- "where" says which part of the page the text is in. Use it to choose the right meaning and part of speech: «Live» in a menu is live betting, «Play» on a button is a command, «Minimum» in a table is a heading.
+- "ru" is an existing Russian translation: use it only to understand the meaning. Translate from the English.
+- Write what a native player expects to read on a good {{target}} site, not a word-for-word translation. Use one form of address in all texts.
+- Keep each text about as long as the English. Buttons, menu items and labels have little room: choose the short word.
+- Keep every {placeholder} in braces exactly as it is, and put it where {{target}} grammar needs it. Keep HTML tags, numbers, symbols and letter case habits ({{target}} rules for capitals, not English Title Case).
+- Texts with a number have forms: keys ending in .one are used with 1, .few with small numbers (2–4 in languages that have such a form; otherwise the same as the plural), the key without an ending with all other numbers.
+- A page address (key starting with slug:) is lower-case Latin letters without accents, words joined with hyphens; /{item} stays.
+- Add nothing the English does not say: no promises, offers or figures.
+TXT,
+    ],
+    'language.terms' => [
+        'group' => 'New languages',
+        'title' => 'Main words',
+        'about' => 'The first request for a new language: the main betting and casino words, so every later request uses the same translations.',
+        'vars' => ['terms' => 'The words as a JSON list (required)'],
+        'required' => ['terms'],
+        'answer' => 'Answer with JSON only: {"<word exactly as given>": "<translation>", …} with every word.',
+        'answer_sep' => "\n\n",
+        'default' => <<<'TXT'
+Translate these main words of a betting and casino website. For each, give the one translation that such sites use most and players search for.
+
+{{terms}}
+TXT,
+    ],
+    'language.prompt' => [
+        'group' => 'New languages',
+        'title' => 'Request',
+        'about' => 'One request per batch of texts; sent once more for the texts that failed a check.',
+        'vars' => ['count' => 'How many texts', 'again' => 'Set on the second try', 'texts' => 'The texts as JSON: key → {where, en, ru, problem} (required)'],
+        'required' => ['texts'],
+        'answer' => 'Answer with JSON only: {"<key exactly as given>": "<translation>", …} with every key.',
+        'answer_sep' => "\n\n",
+        'default' => <<<'TXT'
+{{#again}}
+These texts were translated once and failed a check: "problem" says why. Translate them again without that problem. If a text is the same as the English because native sites really write it so, return it unchanged.
+
+{{/again}}
+Translate these {{count}} texts:
+
+```json
+{{texts}}
+```
+TXT,
+    ],
+    'language.review' => [
+        'group' => 'New languages',
+        'title' => 'Second reading',
+        'about' => 'After all texts are translated: an editor reads them and corrects what is wrong or unnatural.',
+        'vars' => ['texts' => 'The texts as JSON: key → {where, en, translation} (required)'],
+        'required' => ['texts'],
+        'answer' => 'Answer with JSON only: {"<key>": "<corrected translation>", …} with only the texts you change, or {} when all are good.',
+        'answer_sep' => "\n\n",
+        'default' => <<<'TXT'
+Now you are the editor. Read these finished translations as a native player would see them on the page and correct only real problems: a wrong meaning for the place it is in, a wrong grammatical form, an unnatural or literal phrase, a word left in English that has a usual translation, a different word for one of the main words, a mixed form of address, a label too long for a button or a menu. Leave good translations alone.
+
+```json
+{{texts}}
+```
+TXT,
     ],
     'facts.system' => [
         'group' => 'Reading project documents',

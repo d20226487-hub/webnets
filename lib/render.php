@@ -6,6 +6,7 @@
  * $variant (string), and use the helpers below for escaping, strings, money and class names.
  */
 
+require_once __DIR__ . '/langdata.php';
 require_once __DIR__ . '/app.php';
 require_once __DIR__ . '/promo.php';
 require_once __DIR__ . '/vendor.php';
@@ -50,7 +51,7 @@ function sx_context(array $ctx): void
     SX::$ctx = $ctx + ['seed' => 'default', 'prefix' => 'sx-', 'site' => [], 'links' => ['go' => '#go'], 'cta_label' => null];
     SX::$ctx['site'] += ['name' => SX::$ctx['brand']['name'] ?? 'Site', 'year' => date('Y')];
     if (!isset(SX::$ctx['strings'])) {
-        SX::$ctx['strings'] = json_decode(file_get_contents("$root/i18n/strings.json"), true);
+        SX::$ctx['strings'] = sx_strings($root);
     }
     // the site's own wording of UI strings (generator: «Texts in blocks»), in the language it was written in
     $own = SX::$ctx['site_strings'] ?? null;
@@ -133,7 +134,7 @@ function t(string $key, array $vars = []): string
         SX::$warnings[] = "Missing string '$key'";
         return $key;
     }
-    return sx_fill($row[SX::$ctx['locale']] ?? $row['en'] ?? $key, $vars);
+    return sx_fill(sx_lang_of($row, SX::$ctx['locale']) ?? $row['en'] ?? $key, $vars);
 }
 
 /** Records that the block being rendered shows UI string $key (devspec builds: the text pencils offer it). */
@@ -150,7 +151,7 @@ function tm($map, array $vars = [])
     if (!is_array($map)) {
         return $map;
     }
-    $v = $map[SX::$ctx['locale']] ?? reset($map);
+    $v = sx_lang_of($map, (string)(SX::$ctx['locale'] ?? '')) ?? $map['en'] ?? reset($map);
     return is_string($v) ? sx_fill($v, $vars) : $v;
 }
 
@@ -160,7 +161,7 @@ function tm($map, array $vars = [])
  */
 function sx_locale_format(?string $key)
 {
-    $f = SX::$ctx['market']['locale_formats'][SX::$ctx['locale'] ?? ''] ?? [];
+    $f = sx_lang_of(SX::$ctx['market']['locale_formats'] ?? [], SX::$ctx['locale'] ?? '') ?? [];
     return $key === null ? array_intersect_key($f, ['decimal' => 1, 'thousands' => 1]) : ($f[$key] ?? null);
 }
 
@@ -168,7 +169,7 @@ function sx_locale_format(?string $key)
 function sx_market_label(): string
 {
     $m = SX::$ctx['market'];
-    return $m['short_label'][SX::$ctx['locale'] ?? ''] ?? strtoupper($m['id']);
+    return sx_lang_of($m['short_label'] ?? [], SX::$ctx['locale'] ?? '') ?? strtoupper($m['id']);
 }
 
 function sx_number($n, int $decimals = 0): string
@@ -558,7 +559,7 @@ function sx_payment_name(string $id): string
     return [
         'kaspi' => 'Kaspi', 'halyk' => 'Halyk', 'visa' => 'Visa', 'mastercard' => 'Mastercard',
         'payid' => 'PayID', 'bpay' => 'BPAY', 'visa-debit' => 'Visa Debit', 'mastercard-debit' => 'Mastercard Debit',
-        'apple-pay' => 'Apple Pay', 'google-pay' => 'Google Pay', 'astropay' => 'AstroPay', 'crypto' => 'Crypto', 'pix' => 'PIX', 'ted' => 'TED', 'debit' => 'Débito', 'bank' => t('pay.bank'),
+        'apple-pay' => 'Apple Pay', 'google-pay' => 'Google Pay', 'astropay' => 'AstroPay', 'crypto' => 'Crypto', 'pix' => 'PIX', 'ted' => 'TED', 'debit' => 'Débito', 'bank' => isset(SX::$ctx['strings']) ? t('pay.bank') : 'Bank transfer', // outside a build (facts for the AI) there are no strings
     ][$id] ?? $id;
 }
 
@@ -739,16 +740,11 @@ function sx_url($url): string
 
 /**
  * Count phrase with plural forms: uses "<key>.one" / "<key>.few" when they exist, else "<key>".
- * Russian: one (1, 21), few (2-4, 22-24), many; other locales: one (1) / many.
+ * The forms per language: sx_plural_form() (lib/langdata.php).
  */
 function sx_plural(string $key, int $n): string
 {
-    $form = '';
-    if ((SX::$ctx['locale'] ?? '') === 'ru') {
-        $form = $n % 10 === 1 && $n % 100 !== 11 ? '.one' : ($n % 10 >= 2 && $n % 10 <= 4 && ($n % 100 < 12 || $n % 100 > 14) ? '.few' : '');
-    } elseif ($n === 1) {
-        $form = '.one';
-    }
+    $form = sx_plural_form(SX::$ctx['locale'] ?? '', $n);
     return t(isset(SX::$ctx['strings'][$key . $form]) ? $key . $form : $key, ['n' => $n]);
 }
 

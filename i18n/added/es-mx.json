@@ -1,0 +1,2427 @@
+{
+    "texts": {
+        "phrase:and": {
+            "t": " y ",
+            "s": "0060636b44",
+            "by": "ai"
+        },
+        "phrase:bonuses": {
+            "t": "Oferta de bienvenida con requisito de apuesta de {n}×.",
+            "s": "ecfda2d979",
+            "by": "ai"
+        },
+        "phrase:chat": {
+            "t": "chat en vivo",
+            "s": "aa8af3ebe1",
+            "by": "ai"
+        },
+        "phrase:chat24": {
+            "t": "chat 24 h",
+            "s": "9d3efb1279",
+            "by": "ai"
+        },
+        "phrase:deposit": {
+            "t": "Depósito mínimo {n}",
+            "s": "42ca1ccfa5",
+            "by": "ai"
+        },
+        "phrase:email": {
+            "t": "correo electrónico",
+            "s": "0c83f57c78",
+            "by": "ai"
+        },
+        "phrase:games": {
+            "t": "Alrededor de {n} juegos con filtros claros.",
+            "s": "4227999368",
+            "by": "ai"
+        },
+        "phrase:games_pro": {
+            "t": "Alrededor de {n} juegos",
+            "s": "b821b28b51",
+            "by": "ai"
+        },
+        "phrase:has": {
+            "t": "{name} tiene ",
+            "s": "e6375ea325",
+            "by": "ai"
+        },
+        "phrase:live": {
+            "t": "{n} mesas en vivo.",
+            "s": "986b45a934",
+            "by": "ai"
+        },
+        "phrase:live_bet": {
+            "t": "Alrededor de {n} eventos en vivo al día.",
+            "s": "6778b26530",
+            "by": "ai"
+        },
+        "phrase:live_bet_pro": {
+            "t": "Alrededor de {n} eventos en vivo al día",
+            "s": "dfbf4f0f93",
+            "by": "ai"
+        },
+        "phrase:live_pro": {
+            "t": "{n} mesas en vivo",
+            "s": "859eff0ef9",
+            "by": "ai"
+        },
+        "phrase:markets": {
+            "t": "Alrededor de {n} mercados en un partido importante.",
+            "s": "8b0da1d276",
+            "by": "ai"
+        },
+        "phrase:markets_pro": {
+            "t": "Alrededor de {n} mercados en un partido importante",
+            "s": "a25e68059b",
+            "by": "ai"
+        },
+        "phrase:nophone": {
+            "t": "sin línea telefónica",
+            "s": "2fa1e65cfe",
+            "by": "ai"
+        },
+        "phrase:odds": {
+            "t": "Margen de alrededor del {n}% en el mejor futbol.",
+            "s": "65e5aaee7a",
+            "by": "ai"
+        },
+        "phrase:payout_pro": {
+            "t": "Retiros con {pay} en {t}",
+            "s": "5fbae48e00",
+            "by": "ai"
+        },
+        "phrase:payouts": {
+            "t": "Retiros con {pay} en {t}.",
+            "s": "1f278da27a",
+            "by": "ai"
+        },
+        "phrase:payouts2": {
+            "t": "Retiros con {pay} en {t}, {pay2} en {t2}.",
+            "s": "ce171814f6",
+            "by": "ai"
+        },
+        "phrase:phone": {
+            "t": "línea telefónica",
+            "s": "c71085bcfc",
+            "by": "ai"
+        },
+        "phrase:review.hour": {
+            "t": "{n} horas",
+            "s": "d8b7bcc330",
+            "by": "ai"
+        },
+        "phrase:review.hour.few": {
+            "t": "{n} horas",
+            "s": "d8b7bcc330",
+            "by": "ai"
+        },
+        "phrase:review.hour.one": {
+            "t": "{n} hora",
+            "s": "fc5332bb7b",
+            "by": "ai"
+        },
+        "phrase:review.min": {
+            "t": "{n} minutos",
+            "s": "c67683be1f",
+            "by": "ai"
+        },
+        "phrase:review.min.few": {
+            "t": "{n} minutos",
+            "s": "c67683be1f",
+            "by": "ai"
+        },
+        "phrase:review.min.one": {
+            "t": "{n} minuto",
+            "s": "1fd57043bb",
+            "by": "ai"
+        },
+        "phrase:time.day": {
+            "t": "{n} días",
+            "s": "d7dd33406f",
+            "by": "ai"
+        },
+        "phrase:time.day.few": {
+            "t": "{n} días",
+            "s": "d7dd33406f",
+            "by": "ai"
+        },
+        "phrase:time.day.one": {
+            "t": "{n} día",
+            "s": "16643d6b61",
+            "by": "ai"
+        },
+        "phrase:time.hour": {
+            "t": "alrededor de {n} horas",
+            "s": "a9c22540d2",
+            "by": "ai"
+        },
+        "phrase:time.hour.few": {
+            "t": "alrededor de {n} horas",
+            "s": "a9c22540d2",
+            "by": "ai"
+        },
+        "phrase:time.hour.one": {
+            "t": "alrededor de {n} hora",
+            "s": "8c47dc40b3",
+            "by": "ai"
+        },
+        "phrase:time.min": {
+            "t": "alrededor de {n} minutos",
+            "s": "1c452ee42b",
+            "by": "ai"
+        },
+        "phrase:time.min.few": {
+            "t": "alrededor de {n} minutos",
+            "s": "1c452ee42b",
+            "by": "ai"
+        },
+        "phrase:time.min.one": {
+            "t": "alrededor de {n} minuto",
+            "s": "c58054396a",
+            "by": "ai"
+        },
+        "signature:emberforge": {
+            "t": "Tragamonedas volátiles con compra de bono",
+            "s": "99fd326713",
+            "by": "ai"
+        },
+        "signature:paper-lantern": {
+            "t": "Tragamonedas narrativas ilustradas",
+            "s": "2ba531a555",
+            "by": "ai"
+        },
+        "signature:tidewell": {
+            "t": "Lanzamientos semanales, mecánicas en cascada",
+            "s": "e4a02e1d02",
+            "by": "ai"
+        },
+        "slug:app": {
+            "t": "mejores-apps",
+            "s": "6c84d5663d",
+            "by": "ai"
+        },
+        "slug:compare": {
+            "t": "comparar",
+            "s": "1f83af4e41",
+            "by": "ai"
+        },
+        "slug:fast": {
+            "t": "retiros-rapidos",
+            "s": "2c5be1d436",
+            "by": "ai"
+        },
+        "slug:live": {
+            "t": "casino-en-vivo",
+            "s": "081579c25c",
+            "by": "ai"
+        },
+        "slug:method": {
+            "t": "como-calificamos",
+            "s": "526b23754d",
+            "by": "ai"
+        },
+        "slug:review": {
+            "t": "resenas/{item}",
+            "s": "07c89d6930",
+            "by": "ai"
+        },
+        "string:age_gate.body": {
+            "t": "Este sitio contiene contenido sobre juegos de azar y está destinado únicamente a mayores de edad.",
+            "s": "f50b33cdf3",
+            "by": "ai"
+        },
+        "string:age_gate.no": {
+            "t": "No, salir",
+            "s": "6845ab81ec",
+            "by": "ai"
+        },
+        "string:age_gate.title": {
+            "t": "¿Tienes {age} años o más?",
+            "s": "fc28f3ef7a",
+            "by": "ai"
+        },
+        "string:age_gate.yes": {
+            "t": "Sí, tengo {age}+",
+            "s": "e44e9e2e3b",
+            "by": "ai"
+        },
+        "string:and": {
+            "t": "y",
+            "s": "be5d5d3754",
+            "by": "ai"
+        },
+        "string:app.age": {
+            "t": "Clasificación por edad",
+            "s": "19be51dfdf",
+            "by": "ai"
+        },
+        "string:app.and_later": {
+            "t": "{os} o posterior",
+            "s": "3f15185ac7",
+            "by": "ai"
+        },
+        "string:app.android": {
+            "t": "Android",
+            "s": "e84e30b939",
+            "by": "ai"
+        },
+        "string:app.apk.big": {
+            "t": "Descargar APK",
+            "s": "7b09c82017",
+            "by": "ai"
+        },
+        "string:app.apk.small": {
+            "t": "Android · {size}",
+            "s": "25deb65089",
+            "by": "ai"
+        },
+        "string:app.developer": {
+            "t": "Desarrollador",
+            "s": "672caf27f5",
+            "by": "ai"
+        },
+        "string:app.free": {
+            "t": "Gratis",
+            "s": "b24ce0cd39",
+            "by": "ai"
+        },
+        "string:app.get": {
+            "t": "Descarga la app",
+            "s": "ed1fbcf823",
+            "by": "ai"
+        },
+        "string:app.get_short": {
+            "t": "Descargar",
+            "s": "c55582518c",
+            "by": "ai"
+        },
+        "string:app.info_title": {
+            "t": "Información de la app",
+            "s": "e9b0a70921",
+            "by": "ai"
+        },
+        "string:app.ios.big": {
+            "t": "App Store",
+            "s": "8f528a8dca",
+            "by": "ai"
+        },
+        "string:app.ios.small": {
+            "t": "Descargar en el",
+            "s": "0cfd2bb478",
+            "by": "ai"
+        },
+        "string:app.iphone": {
+            "t": "iPhone",
+            "s": "867e57bd06",
+            "by": "ai"
+        },
+        "string:app.languages": {
+            "t": "Idiomas",
+            "s": "3a08e2e340",
+            "by": "ai"
+        },
+        "string:app.latest": {
+            "t": "Última versión {v}",
+            "s": "a61c2b5b11",
+            "by": "ai"
+        },
+        "string:app.license": {
+            "t": "Licencia",
+            "s": "8d282a8bd2",
+            "by": "ai"
+        },
+        "string:app.mb": {
+            "t": "{n} MB",
+            "s": "4d02f7daff",
+            "by": "ai"
+        },
+        "string:app.official": {
+            "t": "App oficial de {brand}",
+            "s": "6b3636f899",
+            "by": "ai"
+        },
+        "string:app.official_file": {
+            "t": "Archivo oficial de {dev}",
+            "s": "32a79d940c",
+            "by": "ai"
+        },
+        "string:app.official_short": {
+            "t": "Versión oficial",
+            "s": "633b114d06",
+            "by": "ai"
+        },
+        "string:app.platform": {
+            "t": "Plataforma",
+            "s": "419f3742e6",
+            "by": "ai"
+        },
+        "string:app.play.big": {
+            "t": "Google Play",
+            "s": "f4b913a976",
+            "by": "ai"
+        },
+        "string:app.play.small": {
+            "t": "Disponible en",
+            "s": "192c3fcf98",
+            "by": "ai"
+        },
+        "string:app.price": {
+            "t": "Precio",
+            "s": "3601146c4e",
+            "by": "ai"
+        },
+        "string:app.requires": {
+            "t": "Requiere",
+            "s": "bdc6acb4db",
+            "by": "ai"
+        },
+        "string:app.scan": {
+            "t": "Escanea con la cámara de tu celular para descargar",
+            "s": "6649abd9b5",
+            "by": "ai"
+        },
+        "string:app.screenshot_alt": {
+            "t": "Captura de pantalla de la app {brand}",
+            "s": "c189231c37",
+            "by": "ai"
+        },
+        "string:app.size": {
+            "t": "Tamaño",
+            "s": "6f6cb72d54",
+            "by": "ai"
+        },
+        "string:app.specs": {
+            "t": "Especificaciones",
+            "s": "b36d218456",
+            "by": "ai"
+        },
+        "string:app.updated": {
+            "t": "Actualizado",
+            "s": "ff0a3b7f3d",
+            "by": "ai"
+        },
+        "string:app.version": {
+            "t": "Versión",
+            "s": "34b6cd7517",
+            "by": "ai"
+        },
+        "string:app.whats_new": {
+            "t": "Novedades",
+            "s": "33871b6190",
+            "by": "ai"
+        },
+        "string:bonus.code": {
+            "t": "Código",
+            "s": "ca0dbad92a",
+            "by": "ai"
+        },
+        "string:bonus.copied": {
+            "t": "Copiado",
+            "s": "a588b1abc5",
+            "by": "ai"
+        },
+        "string:bonus.copy": {
+            "t": "Copiar",
+            "s": "5fb63579fc",
+            "by": "ai"
+        },
+        "string:bonus.feature": {
+            "t": "Por qué {brand}",
+            "s": "e623913b92",
+            "by": "ai"
+        },
+        "string:bonus.offer": {
+            "t": "Oferta de bienvenida",
+            "s": "8514d2f3f5",
+            "by": "ai"
+        },
+        "string:breadcrumb": {
+            "t": "Migas de pan",
+            "s": "1cdb526d06",
+            "by": "ai"
+        },
+        "string:casinos.app_no": {
+            "t": "Solo sitio móvil",
+            "s": "31e57637fa",
+            "by": "ai"
+        },
+        "string:casinos.app_yes": {
+            "t": "App para iOS y Android",
+            "s": "e168fb90ef",
+            "by": "ai"
+        },
+        "string:casinos.bonus_off": {
+            "t": "Los bonos no se califican en este mercado: sus normas los restringen.",
+            "s": "e211762e52",
+            "by": "ai"
+        },
+        "string:casinos.breakdown": {
+            "t": "Cómo calificamos a {name}",
+            "s": "fc37a428bf",
+            "by": "ai"
+        },
+        "string:casinos.chat": {
+            "t": "Chat {h}",
+            "s": "2331feb9f8",
+            "by": "ai"
+        },
+        "string:casinos.col_casino": {
+            "t": "Casino",
+            "s": "07032f64d3",
+            "by": "ai"
+        },
+        "string:casinos.col_casino@both": {
+            "t": "Operador",
+            "s": "e1b3ec89ea",
+            "by": "ai"
+        },
+        "string:casinos.col_casino@sports": {
+            "t": "Casa de apuestas",
+            "s": "b6382bb24f",
+            "by": "ai"
+        },
+        "string:casinos.col_score": {
+            "t": "Puntuación",
+            "s": "5dd135d1bc",
+            "by": "ai"
+        },
+        "string:casinos.cons": {
+            "t": "Puntos débiles",
+            "s": "08c3663877",
+            "by": "ai"
+        },
+        "string:casinos.crit.app": {
+            "t": "App",
+            "s": "ac863f346e",
+            "by": "ai"
+        },
+        "string:casinos.crit.bonuses": {
+            "t": "Bonos",
+            "s": "0c56b7d474",
+            "by": "ai"
+        },
+        "string:casinos.crit.games": {
+            "t": "Juegos",
+            "s": "251bd81438",
+            "by": "ai"
+        },
+        "string:casinos.crit.live": {
+            "t": "Casino en vivo",
+            "s": "1d6d242fc3",
+            "by": "ai"
+        },
+        "string:casinos.crit.live_any": {
+            "t": "Casino y apuestas en vivo",
+            "s": "22798d476b",
+            "by": "ai"
+        },
+        "string:casinos.crit.live_bet": {
+            "t": "Apuestas en vivo",
+            "s": "4d5d611337",
+            "by": "ai"
+        },
+        "string:casinos.crit.markets": {
+            "t": "Mercados",
+            "s": "52c37b612a",
+            "by": "ai"
+        },
+        "string:casinos.crit.odds": {
+            "t": "Momios",
+            "s": "43bd3268e3",
+            "by": "ai"
+        },
+        "string:casinos.crit.payouts": {
+            "t": "Retiros",
+            "s": "576a034585",
+            "by": "ai"
+        },
+        "string:casinos.crit.safety": {
+            "t": "Seguridad y licencia",
+            "s": "acb2023273",
+            "by": "ai"
+        },
+        "string:casinos.crit.support": {
+            "t": "Soporte",
+            "s": "db5eb84117",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.app": {
+            "t": "Apps nativas, velocidad, depósitos y límites desde el celular.",
+            "s": "f2d87a1c75",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.bonuses": {
+            "t": "Valor y claridad de los términos de los bonos, donde el mercado los permita.",
+            "s": "75838b9c4b",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.games": {
+            "t": "Tamaño y calidad del catálogo, estudios, búsqueda y filtros.",
+            "s": "72298931c5",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.live": {
+            "t": "Cantidad de mesas en vivo, mesas en el idioma local, calidad de la transmisión.",
+            "s": "4f5109479b",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.live_bet": {
+            "t": "Eventos en vivo por día, rapidez al aceptar apuestas en vivo, transmisiones y cash out.",
+            "s": "3cc163974f",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.markets": {
+            "t": "Cantidad de deportes y mercados por partido, apuestas a jugadores y estadísticas, esports.",
+            "s": "81b5c6ba52",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.odds": {
+            "t": "Margen de la casa en los principales mercados de fútbol y tenis, medido en los mismos partidos para cada marca.",
+            "s": "9acc2feea6",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.payouts": {
+            "t": "Medido con retiros de prueba reales: velocidad, límites y cancelaciones.",
+            "s": "7353f7ae0b",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.safety": {
+            "t": "Licencia, verificación de identidad, herramientas de juego responsable y términos claros.",
+            "s": "544765b087",
+            "by": "ai"
+        },
+        "string:casinos.crit_desc.support": {
+            "t": "Horarios, canales y la rapidez y calidad con la que respondieron nuestras preguntas de prueba.",
+            "s": "39d16b9b5a",
+            "by": "ai"
+        },
+        "string:casinos.f.app": {
+            "t": "App",
+            "s": "ac863f346e",
+            "by": "ai"
+        },
+        "string:casinos.f.checked": {
+            "t": "Datos verificados",
+            "s": "f1421fa8f6",
+            "by": "ai"
+        },
+        "string:casinos.f.domain": {
+            "t": "Sitio web",
+            "s": "15bbb9d0bb",
+            "by": "ai"
+        },
+        "string:casinos.f.games": {
+            "t": "Juegos",
+            "s": "251bd81438",
+            "by": "ai"
+        },
+        "string:casinos.f.licence": {
+            "t": "Licencia",
+            "s": "8d282a8bd2",
+            "by": "ai"
+        },
+        "string:casinos.f.live": {
+            "t": "Mesas en vivo",
+            "s": "2bd5d72425",
+            "by": "ai"
+        },
+        "string:casinos.f.live_any": {
+            "t": "Mesas y eventos en vivo",
+            "s": "fabd39876a",
+            "by": "ai"
+        },
+        "string:casinos.f.live_events": {
+            "t": "Eventos en vivo por día",
+            "s": "be004066c8",
+            "by": "ai"
+        },
+        "string:casinos.f.margin": {
+            "t": "Margen",
+            "s": "9836960966",
+            "by": "ai"
+        },
+        "string:casinos.f.markets": {
+            "t": "Mercados por partido",
+            "s": "7bea9cd195",
+            "by": "ai"
+        },
+        "string:casinos.f.min_deposit": {
+            "t": "Depósito mínimo",
+            "s": "80a63392ed",
+            "by": "ai"
+        },
+        "string:casinos.f.payments": {
+            "t": "Métodos de pago",
+            "s": "0da8d9a754",
+            "by": "ai"
+        },
+        "string:casinos.f.sports": {
+            "t": "Deportes",
+            "s": "918e180e06",
+            "by": "ai"
+        },
+        "string:casinos.f.studios": {
+            "t": "Estudios",
+            "s": "c8a81a4606",
+            "by": "ai"
+        },
+        "string:casinos.f.support": {
+            "t": "Soporte",
+            "s": "db5eb84117",
+            "by": "ai"
+        },
+        "string:casinos.f.withdrawal": {
+            "t": "Tiempo de retiro",
+            "s": "300f2f9021",
+            "by": "ai"
+        },
+        "string:casinos.facts": {
+            "t": "Datos clave",
+            "s": "8faa6a9d41",
+            "by": "ai"
+        },
+        "string:casinos.featured": {
+            "t": "Socio destacado",
+            "s": "198672bf74",
+            "by": "ai"
+        },
+        "string:casinos.featured_note": {
+            "t": "espacio pagado, #{n} por calificación",
+            "s": "4ad3e96ef6",
+            "by": "ai"
+        },
+        "string:casinos.featured_paid": {
+            "t": "espacio pagado",
+            "s": "bde0e7097d",
+            "by": "ai"
+        },
+        "string:casinos.featured_pick": {
+            "t": "Nuestra elección",
+            "s": "6139ebb4c0",
+            "by": "ai"
+        },
+        "string:casinos.kf.games": {
+            "t": "{n} juegos",
+            "s": "483705522c",
+            "by": "ai"
+        },
+        "string:casinos.kf.licence": {
+            "t": "Licencia {no}",
+            "s": "7507e22d50",
+            "by": "ai"
+        },
+        "string:casinos.kf.live": {
+            "t": "{n} mesas en vivo",
+            "s": "859eff0ef9",
+            "by": "ai"
+        },
+        "string:casinos.kf.live_bet": {
+            "t": "{n} eventos en vivo por día",
+            "s": "fc265014ad",
+            "by": "ai"
+        },
+        "string:casinos.kf.markets": {
+            "t": "{n} mercados por partido",
+            "s": "3b19237328",
+            "by": "ai"
+        },
+        "string:casinos.kf.min": {
+            "t": "Depósito mín. {v}",
+            "s": "a2ecf35401",
+            "by": "ai"
+        },
+        "string:casinos.kf.odds": {
+            "t": "Margen ~{m}%",
+            "s": "59f36b1ef3",
+            "by": "ai"
+        },
+        "string:casinos.kf.payouts": {
+            "t": "Retiros con {method} en {t}",
+            "s": "12a8c3db37",
+            "by": "ai"
+        },
+        "string:casinos.kf.payouts_range": {
+            "t": "Retiros en {t}",
+            "s": "58883a4a3a",
+            "by": "ai"
+        },
+        "string:casinos.kf.support": {
+            "t": "Chat {h}",
+            "s": "2331feb9f8",
+            "by": "ai"
+        },
+        "string:casinos.licence_line": {
+            "t": "Solo mostramos casinos con licencia.",
+            "s": "1917e7ee75",
+            "by": "ai"
+        },
+        "string:casinos.licence_line@both": {
+            "t": "Solo mostramos casinos y sitios de apuestas con licencia.",
+            "s": "78f4cd30fc",
+            "by": "ai"
+        },
+        "string:casinos.licence_line@sports": {
+            "t": "Solo mostramos sitios de apuestas con licencia.",
+            "s": "34b569b993",
+            "by": "ai"
+        },
+        "string:casinos.method_link": {
+            "t": "Cómo calificamos",
+            "s": "eca65f8e1f",
+            "by": "ai"
+        },
+        "string:casinos.minutes": {
+            "t": "{m} min",
+            "s": "baa901aff5",
+            "by": "ai"
+        },
+        "string:casinos.overall": {
+            "t": "Calificación general",
+            "s": "93a1d1c0b5",
+            "by": "ai"
+        },
+        "string:casinos.phone": {
+            "t": "teléfono",
+            "s": "f7a42fe721",
+            "by": "ai"
+        },
+        "string:casinos.pros": {
+            "t": "Puntos fuertes",
+            "s": "56a3202079",
+            "by": "ai"
+        },
+        "string:casinos.rank_aria": {
+            "t": "Puesto {n}",
+            "s": "6ea99eaf32",
+            "by": "ai"
+        },
+        "string:casinos.rank_of": {
+            "t": "#{n} de {total} que probamos",
+            "s": "a4da52585f",
+            "by": "ai"
+        },
+        "string:casinos.ranked_by": {
+            "t": "Ordenado por {c}",
+            "s": "0967437ff5",
+            "by": "ai"
+        },
+        "string:casinos.read": {
+            "t": "Lee la reseña",
+            "s": "ea0a1dbf9e",
+            "by": "ai"
+        },
+        "string:casinos.tested": {
+            "t": "Probado: {date}",
+            "s": "be34d4532a",
+            "by": "ai"
+        },
+        "string:casinos.visit": {
+            "t": "Visita {name}",
+            "s": "829505520f",
+            "by": "ai"
+        },
+        "string:casinos.visit_short": {
+            "t": "Visita",
+            "s": "5e706a9b7e",
+            "by": "ai"
+        },
+        "string:casinos.weight": {
+            "t": "Peso {n}%",
+            "s": "7de0334455",
+            "by": "ai"
+        },
+        "string:compliance.title": {
+            "t": "Juega con responsabilidad",
+            "s": "2f27716e08",
+            "by": "ai"
+        },
+        "string:cta.bet": {
+            "t": "Apuesta ahora",
+            "s": "9692f5d208",
+            "by": "ai"
+        },
+        "string:cta.claim": {
+            "t": "Reclama la oferta",
+            "s": "624b796399",
+            "by": "ai"
+        },
+        "string:cta.join": {
+            "t": "Únete a {brand}",
+            "s": "0e51b5f09a",
+            "by": "ai"
+        },
+        "string:cta.learn": {
+            "t": "Cómo funciona",
+            "s": "9ffdb95250",
+            "by": "ai"
+        },
+        "string:cta.play": {
+            "t": "Juega ahora",
+            "s": "1b70a40f4f",
+            "by": "ai"
+        },
+        "string:disclosure.tag": {
+            "t": "Enlaces de afiliados",
+            "s": "723a4f6903",
+            "by": "ai"
+        },
+        "string:dur.d": {
+            "t": "~{n} días",
+            "s": "02edfb2935",
+            "by": "ai"
+        },
+        "string:dur.h": {
+            "t": "~{n} h",
+            "s": "5286e1d08e",
+            "by": "ai"
+        },
+        "string:dur.min": {
+            "t": "~{n} min",
+            "s": "8399575489",
+            "by": "ai"
+        },
+        "string:editor.kicker": {
+            "t": "Quién se encarga de esta página",
+            "s": "6e757d163c",
+            "by": "ai"
+        },
+        "string:editor.policy": {
+            "t": "Cómo moderamos",
+            "s": "7c7cb1d6de",
+            "by": "ai"
+        },
+        "string:editor.updated": {
+            "t": "Actualizado el {date}",
+            "s": "635fa3a78d",
+            "by": "ai"
+        },
+        "string:faq.title": {
+            "t": "Preguntas antes de registrarte",
+            "s": "ceed74bcf3",
+            "by": "ai"
+        },
+        "string:footer.contact": {
+            "t": "Contacto",
+            "s": "bbaff12800",
+            "by": "ai"
+        },
+        "string:footer.payments": {
+            "t": "Métodos de pago",
+            "s": "0da8d9a754",
+            "by": "ai"
+        },
+        "string:footer.privacy": {
+            "t": "Privacidad",
+            "s": "c5f29bb36f",
+            "by": "ai"
+        },
+        "string:footer.rg": {
+            "t": "Juego responsable",
+            "s": "48c87bbb42",
+            "by": "ai"
+        },
+        "string:footer.rights": {
+            "t": "Todos los derechos reservados.",
+            "s": "1efc109bdd",
+            "by": "ai"
+        },
+        "string:footer.terms": {
+            "t": "Términos",
+            "s": "6f1bf85c9e",
+            "by": "ai"
+        },
+        "string:install.apk.1": {
+            "t": "Toca Descargar APK. El archivo es de {size}.",
+            "s": "56eac37b94",
+            "by": "ai"
+        },
+        "string:install.apk.2": {
+            "t": "Abre el archivo desde tus notificaciones o la carpeta Descargas.",
+            "s": "d2a64efd3b",
+            "by": "ai"
+        },
+        "string:install.apk.3": {
+            "t": "Si Android te lo pide, permite instalaciones de esta fuente y toca Instalar.",
+            "s": "dccb43fe1c",
+            "by": "ai"
+        },
+        "string:install.apk.note": {
+            "t": "La app para Android es distribuida directamente por {brand}, fuera de Google Play. Descárgala solo desde esta página o desde el sitio oficial de {brand}. Android muestra una advertencia para cada app instalada fuera de Google Play; esto es normal.",
+            "s": "fde732208a",
+            "by": "ai"
+        },
+        "string:install.ios.1": {
+            "t": "Toca el botón de App Store en esta página.",
+            "s": "c1366b5274",
+            "by": "ai"
+        },
+        "string:install.ios.2": {
+            "t": "Toca Obtener y confirma con Face ID o tu contraseña.",
+            "s": "f3508c3563",
+            "by": "ai"
+        },
+        "string:install.open": {
+            "t": "Abre la app e inicia sesión o crea una cuenta.",
+            "s": "aa33ee6646",
+            "by": "ai"
+        },
+        "string:install.play.1": {
+            "t": "Toca el botón de Google Play en esta página.",
+            "s": "4d4c5d2b0f",
+            "by": "ai"
+        },
+        "string:install.play.2": {
+            "t": "Toca Instalar.",
+            "s": "b088671b55",
+            "by": "ai"
+        },
+        "string:install.via_apk": {
+            "t": "Android · Archivo APK",
+            "s": "dc52ed516f",
+            "by": "ai"
+        },
+        "string:install.via_play": {
+            "t": "Android · Google Play",
+            "s": "4b5a0a834a",
+            "by": "ai"
+        },
+        "string:lang.switch": {
+            "t": "Idioma",
+            "s": "4994a8ffeb",
+            "by": "ai"
+        },
+        "string:live": {
+            "t": "En vivo",
+            "s": "955ad3298d",
+            "by": "ai"
+        },
+        "string:main.digest": {
+            "t": "En resumen",
+            "s": "9ef39cd6a8",
+            "by": "ai"
+        },
+        "string:main.less": {
+            "t": "Mostrar menos",
+            "s": "c74ea6dbff",
+            "by": "ai"
+        },
+        "string:main.more": {
+            "t": "Lee el texto completo",
+            "s": "0a0975e9ba",
+            "by": "ai"
+        },
+        "string:main.more_card": {
+            "t": "Lee más",
+            "s": "43340e6cc4",
+            "by": "ai"
+        },
+        "string:menu": {
+            "t": "Menú",
+            "s": "b61541208d",
+            "by": "ai"
+        },
+        "string:nav.about": {
+            "t": "Quiénes somos",
+            "s": "8f7f4c1ce7",
+            "by": "ai"
+        },
+        "string:nav.android": {
+            "t": "Android",
+            "s": "e84e30b939",
+            "by": "ai"
+        },
+        "string:nav.app": {
+            "t": "App",
+            "s": "ac863f346e",
+            "by": "ai"
+        },
+        "string:nav.best_app": {
+            "t": "Mejores apps",
+            "s": "b95ee1c92d",
+            "by": "ai"
+        },
+        "string:nav.betting": {
+            "t": "Apuestas",
+            "s": "bc7154a619",
+            "by": "ai"
+        },
+        "string:nav.bonus": {
+            "t": "Bono",
+            "s": "3c0ee4bacc",
+            "by": "ai"
+        },
+        "string:nav.casino": {
+            "t": "Casino",
+            "s": "07032f64d3",
+            "by": "ai"
+        },
+        "string:nav.compare": {
+            "t": "Comparar",
+            "s": "7eece51cf3",
+            "by": "ai"
+        },
+        "string:nav.faq": {
+            "t": "Preguntas",
+            "s": "6ce3bdc39e",
+            "by": "ai"
+        },
+        "string:nav.fast": {
+            "t": "Retiros rápidos",
+            "s": "fe0c7a2b66",
+            "by": "ai"
+        },
+        "string:nav.features": {
+            "t": "Funciones",
+            "s": "98f770b0af",
+            "by": "ai"
+        },
+        "string:nav.guides": {
+            "t": "Guías",
+            "s": "45389ee900",
+            "by": "ai"
+        },
+        "string:nav.help": {
+            "t": "Ayuda",
+            "s": "6a26f54883",
+            "by": "ai"
+        },
+        "string:nav.home": {
+            "t": "Inicio",
+            "s": "8cf04a9734",
+            "by": "ai"
+        },
+        "string:nav.ios": {
+            "t": "iPhone",
+            "s": "867e57bd06",
+            "by": "ai"
+        },
+        "string:nav.live": {
+            "t": "En vivo",
+            "s": "955ad3298d",
+            "by": "ai"
+        },
+        "string:nav.live_casino": {
+            "t": "Casino en vivo",
+            "s": "1d6d242fc3",
+            "by": "ai"
+        },
+        "string:nav.method": {
+            "t": "Cómo calificamos",
+            "s": "eca65f8e1f",
+            "by": "ai"
+        },
+        "string:nav.news": {
+            "t": "Noticias",
+            "s": "dd1ba1872d",
+            "by": "ai"
+        },
+        "string:nav.partners": {
+            "t": "Contenido patrocinado",
+            "s": "85e0cc5b5e",
+            "by": "ai"
+        },
+        "string:nav.payments": {
+            "t": "Pagos",
+            "s": "daef64964e",
+            "by": "ai"
+        },
+        "string:nav.payout_reviews": {
+            "t": "Reseñas de pagos",
+            "s": "052dea2ede",
+            "by": "ai"
+        },
+        "string:nav.policy": {
+            "t": "Cómo moderamos",
+            "s": "7c7cb1d6de",
+            "by": "ai"
+        },
+        "string:nav.promotions": {
+            "t": "Promociones",
+            "s": "70719754b2",
+            "by": "ai"
+        },
+        "string:nav.ranking": {
+            "t": "Ranking",
+            "s": "37ae66f032",
+            "by": "ai"
+        },
+        "string:nav.reviews": {
+            "t": "Reseñas",
+            "s": "34e80a799d",
+            "by": "ai"
+        },
+        "string:nav.rg": {
+            "t": "Juego responsable",
+            "s": "a7aa1f0ede",
+            "by": "ai"
+        },
+        "string:nav.signup": {
+            "t": "Regístrate",
+            "s": "d9776f0775",
+            "by": "ai"
+        },
+        "string:nav.sports": {
+            "t": "Deportes",
+            "s": "918e180e06",
+            "by": "ai"
+        },
+        "string:nav.support_reviews": {
+            "t": "Reseñas de soporte",
+            "s": "1d4bf04507",
+            "by": "ai"
+        },
+        "string:nav.updates": {
+            "t": "Novedades",
+            "s": "33871b6190",
+            "by": "ai"
+        },
+        "string:nav.write": {
+            "t": "Escribe una reseña",
+            "s": "c31732fda0",
+            "by": "ai"
+        },
+        "string:news.about_author": {
+            "t": "Sobre el autor",
+            "s": "de9fbb31a7",
+            "by": "ai"
+        },
+        "string:news.about_link": {
+            "t": "Cómo identificamos el contenido pagado",
+            "s": "0013f5ffb2",
+            "by": "ai"
+        },
+        "string:news.articles_by": {
+            "t": "{n} artículos en el sitio",
+            "s": "84c241ed97",
+            "by": "ai"
+        },
+        "string:news.articles_by.few": {
+            "t": "{n} artículos en el sitio",
+            "s": "84c241ed97",
+            "by": "ai"
+        },
+        "string:news.articles_by.one": {
+            "t": "{n} artículo en el sitio",
+            "s": "79fe90bfdf",
+            "by": "ai"
+        },
+        "string:news.by": {
+            "t": "Por {author}",
+            "s": "3d0ed3a74f",
+            "by": "ai"
+        },
+        "string:news.disclosure": {
+            "t": "Algunos artículos están pagados por marcas de apuestas. Siempre están identificados como Patrocinado.",
+            "s": "a0cf1d0680",
+            "by": "ai"
+        },
+        "string:news.disclosure_box": {
+            "t": "Este es un artículo pagado. {sponsor} pagó por él y lo revisó antes de su publicación. Es publicidad, no periodismo independiente.",
+            "s": "bf86ad3424",
+            "by": "ai"
+        },
+        "string:news.kind.guide": {
+            "t": "Guía",
+            "s": "6602bbeb29",
+            "by": "ai"
+        },
+        "string:news.kind.news": {
+            "t": "Noticias",
+            "s": "dd1ba1872d",
+            "by": "ai"
+        },
+        "string:news.kind.pr": {
+            "t": "Contenido patrocinado",
+            "s": "85e0cc5b5e",
+            "by": "ai"
+        },
+        "string:news.more": {
+            "t": "Ver todo",
+            "s": "453d11d297",
+            "by": "ai"
+        },
+        "string:news.paid_by": {
+            "t": "Pagado por {sponsor}",
+            "s": "9cef660b73",
+            "by": "ai"
+        },
+        "string:news.prepared_by": {
+            "t": "Preparado por",
+            "s": "f734d99571",
+            "by": "ai"
+        },
+        "string:news.read_min": {
+            "t": "{n} min de lectura",
+            "s": "1f8cc98d5d",
+            "by": "ai"
+        },
+        "string:news.related": {
+            "t": "Lee a continuación",
+            "s": "1a2bc9ea00",
+            "by": "ai"
+        },
+        "string:news.sample_banner": {
+            "t": "Artículos de muestra escritos para una demo de diseño. No son noticias reales.",
+            "s": "41bb80e48c",
+            "by": "ai"
+        },
+        "string:news.sponsored": {
+            "t": "Patrocinado",
+            "s": "12fd281056",
+            "by": "ai"
+        },
+        "string:news.updated": {
+            "t": "Actualizado el {date}",
+            "s": "635fa3a78d",
+            "by": "ai"
+        },
+        "string:odds.more": {
+            "t": "+{n} mercados",
+            "s": "0799164458",
+            "by": "ai"
+        },
+        "string:page.blurb.about": {
+            "t": "Quiénes somos y cómo identificamos el contenido pagado.",
+            "s": "08c3e8082c",
+            "by": "ai"
+        },
+        "string:page.blurb.android": {
+            "t": "Instala en Android paso a paso, de forma segura.",
+            "s": "4d8607b169",
+            "by": "ai"
+        },
+        "string:page.blurb.app": {
+            "t": "Descarga la app en iPhone o Android y conoce sus funciones.",
+            "s": "ff3935ecce",
+            "by": "ai"
+        },
+        "string:page.blurb.best_app": {
+            "t": "Clasificados por velocidad y funciones de la app.",
+            "s": "1143397d3d",
+            "by": "ai"
+        },
+        "string:page.blurb.betting": {
+            "t": "Deportes, mercados y apuestas en vivo en {brand}.",
+            "s": "179f8a1def",
+            "by": "ai"
+        },
+        "string:page.blurb.bonus": {
+            "t": "La oferta actual y sus términos.",
+            "s": "325df7c9f9",
+            "by": "ai"
+        },
+        "string:page.blurb.casino": {
+            "t": "Tragamonedas, mesas en vivo y estudios en {brand}.",
+            "s": "13bff98081",
+            "by": "ai"
+        },
+        "string:page.blurb.compare": {
+            "t": "Todos los casinos que probamos, frente a frente.",
+            "s": "7c93e98298",
+            "by": "ai"
+        },
+        "string:page.blurb.compare@both": {
+            "t": "Todos los operadores que probamos, frente a frente.",
+            "s": "4a40c9e4aa",
+            "by": "ai"
+        },
+        "string:page.blurb.compare@sports": {
+            "t": "Todas las casas de apuestas que probamos, frente a frente.",
+            "s": "9df6424ca4",
+            "by": "ai"
+        },
+        "string:page.blurb.fast": {
+            "t": "Clasificados según retiros de prueba reales.",
+            "s": "5cef759a8d",
+            "by": "ai"
+        },
+        "string:page.blurb.features": {
+            "t": "Lo que puedes hacer en la app, pantalla por pantalla.",
+            "s": "29c4f87b9d",
+            "by": "ai"
+        },
+        "string:page.blurb.guides": {
+            "t": "Cómo funcionan las apuestas, explicado de forma simple.",
+            "s": "52250e48a7",
+            "by": "ai"
+        },
+        "string:page.blurb.help": {
+            "t": "Respuestas a problemas de instalación, inicio de sesión y actualizaciones.",
+            "s": "3739ab46e0",
+            "by": "ai"
+        },
+        "string:page.blurb.ios": {
+            "t": "Cómo instalar desde la App Store y qué necesita tu iPhone.",
+            "s": "095c523e7c",
+            "by": "ai"
+        },
+        "string:page.blurb.live_casino": {
+            "t": "Clasificados por mesas en vivo y calidad de transmisión.",
+            "s": "313f43002e",
+            "by": "ai"
+        },
+        "string:page.blurb.method": {
+            "t": "Criterios, ponderaciones y cómo probamos.",
+            "s": "5270a58876",
+            "by": "ai"
+        },
+        "string:page.blurb.news": {
+            "t": "Noticias de la industria y de las marcas.",
+            "s": "e8e0da5328",
+            "by": "ai"
+        },
+        "string:page.blurb.partners": {
+            "t": "Artículos pagados por marcas, claramente identificados.",
+            "s": "e0280f6d36",
+            "by": "ai"
+        },
+        "string:page.blurb.payments": {
+            "t": "Métodos de depósito y retiro, límites y tiempos.",
+            "s": "b2498640bf",
+            "by": "ai"
+        },
+        "string:page.blurb.payout_reviews": {
+            "t": "Lo que dicen los jugadores sobre los retiros y la velocidad de pago.",
+            "s": "9fd000054c",
+            "by": "ai"
+        },
+        "string:page.blurb.policy": {
+            "t": "Qué eliminamos, qué nunca eliminamos y cómo ganamos dinero.",
+            "s": "f1efd9487e",
+            "by": "ai"
+        },
+        "string:page.blurb.reviews": {
+            "t": "Todas las reseñas publicadas, filtradas por tema y calificación.",
+            "s": "7c8b363b7c",
+            "by": "ai"
+        },
+        "string:page.blurb.rg": {
+            "t": "Límites, pausas, autoexclusión y dónde pedir ayuda.",
+            "s": "a86eea0bd2",
+            "by": "ai"
+        },
+        "string:page.blurb.signup": {
+            "t": "Qué necesitas y cuánto tiempo toma abrir una cuenta.",
+            "s": "84d61686e3",
+            "by": "ai"
+        },
+        "string:page.blurb.support_reviews": {
+            "t": "Lo que dicen los jugadores sobre el soporte y la gestión de quejas.",
+            "s": "70484e2432",
+            "by": "ai"
+        },
+        "string:page.blurb.updates": {
+            "t": "Versiones recientes y qué cambió en cada una.",
+            "s": "2252fe7c2d",
+            "by": "ai"
+        },
+        "string:page.blurb.write": {
+            "t": "Comparte tu experiencia. Publicamos reseñas buenas y malas.",
+            "s": "be4225ee21",
+            "by": "ai"
+        },
+        "string:pages.related": {
+            "t": "Guías relacionadas",
+            "s": "19ba9bbd17",
+            "by": "ai"
+        },
+        "string:pages.title": {
+            "t": "Todo sobre {brand}",
+            "s": "4ac6518fdb",
+            "by": "ai"
+        },
+        "string:paging.filter_scope": {
+            "t": "Los filtros se aplican a las reseñas de esta página.",
+            "s": "62b937a6d9",
+            "by": "ai"
+        },
+        "string:paging.label": {
+            "t": "Páginas",
+            "s": "453aceb005",
+            "by": "ai"
+        },
+        "string:paging.next": {
+            "t": "Siguiente",
+            "s": "10ac3d0425",
+            "by": "ai"
+        },
+        "string:paging.page": {
+            "t": "página {n}",
+            "s": "c820ed210e",
+            "by": "ai"
+        },
+        "string:paging.prev": {
+            "t": "Anterior",
+            "s": "dd1f775e44",
+            "by": "ai"
+        },
+        "string:pay.bank": {
+            "t": "Transferencia bancaria",
+            "s": "431647a0a8",
+            "by": "ai"
+        },
+        "string:payments.deposit": {
+            "t": "Depósito",
+            "s": "92f80bd575",
+            "by": "ai"
+        },
+        "string:payments.method": {
+            "t": "Método",
+            "s": "4c3880bb02",
+            "by": "ai"
+        },
+        "string:payments.min": {
+            "t": "Mínimo",
+            "s": "a1d0ec6d56",
+            "by": "ai"
+        },
+        "string:payments.withdraw": {
+            "t": "Retiro",
+            "s": "ab85d9edc9",
+            "by": "ai"
+        },
+        "string:promo.brand_offers": {
+            "t": "Ofertas de {brand}",
+            "s": "3b0000d793",
+            "by": "ai"
+        },
+        "string:promo.code_auto": {
+            "t": "Código aplicado automáticamente a través de esta página",
+            "s": "b0832ac153",
+            "by": "ai"
+        },
+        "string:promo.full_terms": {
+            "t": "Términos completos",
+            "s": "8cc9cab484",
+            "by": "ai"
+        },
+        "string:promo.key_terms": {
+            "t": "Términos principales",
+            "s": "354ccfdcbf",
+            "by": "ai"
+        },
+        "string:promo.more": {
+            "t": "Más promociones",
+            "s": "4426a4f841",
+            "by": "ai"
+        },
+        "string:promo.no_code": {
+            "t": "No se necesita código",
+            "s": "c3151a9120",
+            "by": "ai"
+        },
+        "string:promo.t.day1": {
+            "t": "1 día",
+            "s": "e3b481d529",
+            "by": "ai"
+        },
+        "string:promo.t.days": {
+            "t": "{n} días",
+            "s": "d7dd33406f",
+            "by": "ai"
+        },
+        "string:promo.t.eligible": {
+            "t": "Quiénes pueden reclamar",
+            "s": "f953354936",
+            "by": "ai"
+        },
+        "string:promo.t.ends": {
+            "t": "Finaliza",
+            "s": "f481a5786c",
+            "by": "ai"
+        },
+        "string:promo.t.excluded": {
+            "t": "No válido con",
+            "s": "589e4aa87b",
+            "by": "ai"
+        },
+        "string:promo.t.expiry": {
+            "t": "Úsalo dentro de",
+            "s": "beb7a09d14",
+            "by": "ai"
+        },
+        "string:promo.t.games": {
+            "t": "Válido en",
+            "s": "aa7a0fcde7",
+            "by": "ai"
+        },
+        "string:promo.t.max_bet": {
+            "t": "Apuesta máxima",
+            "s": "6734f1cd22",
+            "by": "ai"
+        },
+        "string:promo.t.min_deposit": {
+            "t": "Depósito mínimo",
+            "s": "80a63392ed",
+            "by": "ai"
+        },
+        "string:promo.t.min_odds": {
+            "t": "Momio mínimo",
+            "s": "5e289202d5",
+            "by": "ai"
+        },
+        "string:promo.t.wagering": {
+            "t": "Requisito de apuesta",
+            "s": "7b95f1de0f",
+            "by": "ai"
+        },
+        "string:promo.t.wagering_v": {
+            "t": "{n}× el bono",
+            "s": "e28f810b2e",
+            "by": "ai"
+        },
+        "string:promo.type.cashback": {
+            "t": "Reembolso",
+            "s": "08dd733c4d",
+            "by": "ai"
+        },
+        "string:promo.type.deposit_bonus": {
+            "t": "Bono por depósito",
+            "s": "9091ab60be",
+            "by": "ai"
+        },
+        "string:promo.type.free_bets": {
+            "t": "Apuestas gratis",
+            "s": "034f03fadd",
+            "by": "ai"
+        },
+        "string:promo.type.loyalty": {
+            "t": "Lealtad",
+            "s": "7daa03b8d1",
+            "by": "ai"
+        },
+        "string:promo.type.odds_boost": {
+            "t": "Momios mejorados",
+            "s": "759eef3901",
+            "by": "ai"
+        },
+        "string:promo.type.promo_code": {
+            "t": "Código promocional",
+            "s": "0ab608f7e0",
+            "by": "ai"
+        },
+        "string:promo.type.tournaments": {
+            "t": "Torneo",
+            "s": "4f4dc29df9",
+            "by": "ai"
+        },
+        "string:promo.type.welcome_bonus": {
+            "t": "Oferta de bienvenida",
+            "s": "8514d2f3f5",
+            "by": "ai"
+        },
+        "string:promo.v.boost": {
+            "t": "+{percent}% en momios",
+            "s": "ff758c3978",
+            "by": "ai"
+        },
+        "string:promo.v.cashback": {
+            "t": "{percent}% de reembolso, hasta {max}",
+            "s": "f195fdad43",
+            "by": "ai"
+        },
+        "string:promo.v.free_bets": {
+            "t": "{amount} en apuestas gratis",
+            "s": "6d650b9a70",
+            "by": "ai"
+        },
+        "string:promo.v.free_spins": {
+            "t": "{n} giros gratis",
+            "s": "0188cfeede",
+            "by": "ai"
+        },
+        "string:promo.v.match": {
+            "t": "{percent}% hasta {max}",
+            "s": "cf2d83c8b0",
+            "by": "ai"
+        },
+        "string:promo.v.prize_pool": {
+            "t": "Bolsa de premios de {amount}",
+            "s": "3c8f4e4a86",
+            "by": "ai"
+        },
+        "string:promo.verified": {
+            "t": "Verificado el {date}",
+            "s": "45a4884a15",
+            "by": "ai"
+        },
+        "string:reviews.all": {
+            "t": "Todas las reseñas",
+            "s": "b4f3a7d0c0",
+            "by": "ai"
+        },
+        "string:reviews.all_n": {
+            "t": "Todas las reseñas ({n})",
+            "s": "4aba18e004",
+            "by": "ai"
+        },
+        "string:reviews.any_rating": {
+            "t": "Todas las calificaciones",
+            "s": "23709134b0",
+            "by": "ai"
+        },
+        "string:reviews.any_topic": {
+            "t": "Todos los temas",
+            "s": "b260c3337a",
+            "by": "ai"
+        },
+        "string:reviews.count": {
+            "t": "{n} reseñas",
+            "s": "ff0861aec3",
+            "by": "ai"
+        },
+        "string:reviews.count.few": {
+            "t": "{n} reseñas",
+            "s": "ff0861aec3",
+            "by": "ai"
+        },
+        "string:reviews.count.one": {
+            "t": "{n} reseña",
+            "s": "55d33ac690",
+            "by": "ai"
+        },
+        "string:reviews.disclosure": {
+            "t": "Ganamos una comisión si te registras en {brand} a través de nuestros enlaces. Esto nunca influye en qué reseñas publicamos.",
+            "s": "51ebc481d3",
+            "by": "ai"
+        },
+        "string:reviews.distribution": {
+            "t": "Reseñas por calificación",
+            "s": "dd2e256d08",
+            "by": "ai"
+        },
+        "string:reviews.filter_rating": {
+            "t": "Calificación",
+            "s": "dda9c06f33",
+            "by": "ai"
+        },
+        "string:reviews.filter_topic": {
+            "t": "Tema",
+            "s": "25812bf456",
+            "by": "ai"
+        },
+        "string:reviews.form.city": {
+            "t": "Ciudad (opcional)",
+            "s": "cd2c88d7bf",
+            "by": "ai"
+        },
+        "string:reviews.form.consent": {
+            "t": "Tengo {age} años o más y acepto las reglas de moderación",
+            "s": "572c32fea4",
+            "by": "ai"
+        },
+        "string:reviews.form.name": {
+            "t": "Tu nombre",
+            "s": "221e705c06",
+            "by": "ai"
+        },
+        "string:reviews.form.name_help": {
+            "t": "Se muestra como nombre e inicial",
+            "s": "d5407782a5",
+            "by": "ai"
+        },
+        "string:reviews.form.off": {
+            "t": "El envío de reseñas está desactivado en esta demo.",
+            "s": "3698435c50",
+            "by": "ai"
+        },
+        "string:reviews.form.rating": {
+            "t": "Tu calificación",
+            "s": "d9f8add11c",
+            "by": "ai"
+        },
+        "string:reviews.form.submit": {
+            "t": "Enviar reseña",
+            "s": "c566d99a68",
+            "by": "ai"
+        },
+        "string:reviews.form.text": {
+            "t": "Tu reseña",
+            "s": "3421ad0097",
+            "by": "ai"
+        },
+        "string:reviews.form.text_help": {
+            "t": "Describe lo que pasó. Sin datos personales, números de cuenta ni enlaces.",
+            "s": "5584ae82c1",
+            "by": "ai"
+        },
+        "string:reviews.form.thanks": {
+            "t": "¡Gracias! Tu reseña aparecerá después de la moderación, por lo general en un plazo de 24 horas.",
+            "s": "7e4dfb39c4",
+            "by": "ai"
+        },
+        "string:reviews.form.title": {
+            "t": "Título",
+            "s": "c6568e77f6",
+            "by": "ai"
+        },
+        "string:reviews.form.topics": {
+            "t": "¿De qué trata tu reseña?",
+            "s": "4f8a6b745e",
+            "by": "ai"
+        },
+        "string:reviews.latest": {
+            "t": "Últimas reseñas",
+            "s": "52940abd86",
+            "by": "ai"
+        },
+        "string:reviews.mid_cta": {
+            "t": "¿Leíste suficiente? Conoce {brand} por ti mismo.",
+            "s": "aa3d5003a3",
+            "by": "ai"
+        },
+        "string:reviews.policy_link": {
+            "t": "Cómo moderamos",
+            "s": "7c7cb1d6de",
+            "by": "ai"
+        },
+        "string:reviews.recent_bad": {
+            "t": "Queja reciente",
+            "s": "f60a086a16",
+            "by": "ai"
+        },
+        "string:reviews.recent_good": {
+            "t": "Elogio reciente",
+            "s": "7be2f407bf",
+            "by": "ai"
+        },
+        "string:reviews.reply": {
+            "t": "Respuesta de {brand}",
+            "s": "842c631b01",
+            "by": "ai"
+        },
+        "string:reviews.sample_banner": {
+            "t": "Reseñas de muestra escritas para una demo de diseño. No son reseñas reales de jugadores.",
+            "s": "bc3629a35c",
+            "by": "ai"
+        },
+        "string:reviews.score_of": {
+            "t": "{v} de 5",
+            "s": "a83553b3d2",
+            "by": "ai"
+        },
+        "string:reviews.stars_aria": {
+            "t": "Calificación: {v} de 5",
+            "s": "34a984b5da",
+            "by": "ai"
+        },
+        "string:reviews.topic.app": {
+            "t": "App",
+            "s": "ac863f346e",
+            "by": "ai"
+        },
+        "string:reviews.topic.deposits": {
+            "t": "Depósitos",
+            "s": "b14b4095cf",
+            "by": "ai"
+        },
+        "string:reviews.topic.live": {
+            "t": "Casino en vivo",
+            "s": "1d6d242fc3",
+            "by": "ai"
+        },
+        "string:reviews.topic.odds": {
+            "t": "Momios y mercados",
+            "s": "b05cedfacc",
+            "by": "ai"
+        },
+        "string:reviews.topic.payouts": {
+            "t": "Pagos",
+            "s": "43762ae689",
+            "by": "ai"
+        },
+        "string:reviews.topic.slots": {
+            "t": "Tragamonedas y juegos",
+            "s": "b0884f2629",
+            "by": "ai"
+        },
+        "string:reviews.topic.support": {
+            "t": "Soporte",
+            "s": "db5eb84117",
+            "by": "ai"
+        },
+        "string:reviews.topic.verification": {
+            "t": "Verificación",
+            "s": "52b8ffce11",
+            "by": "ai"
+        },
+        "string:reviews.topics_title": {
+            "t": "Calificaciones por tema",
+            "s": "cd6acaa3cb",
+            "by": "ai"
+        },
+        "string:reviews.verified": {
+            "t": "Jugador verificado",
+            "s": "7b53a1bf2a",
+            "by": "ai"
+        },
+        "string:share.copied": {
+            "t": "Enlace copiado",
+            "s": "acf84eea1e",
+            "by": "ai"
+        },
+        "string:share.copy": {
+            "t": "Copiar enlace",
+            "s": "b758336699",
+            "by": "ai"
+        },
+        "string:share.on": {
+            "t": "Compartir en {net}",
+            "s": "f8fa7572b4",
+            "by": "ai"
+        },
+        "string:share.title": {
+            "t": "Compartir",
+            "s": "5a95a425f7",
+            "by": "ai"
+        },
+        "string:showcase.slots_eyebrow": {
+            "t": "Tragamonedas",
+            "s": "f573ad6f99",
+            "by": "ai"
+        },
+        "string:showcase.slots_note": {
+            "t": "La selección varía; consulta el lobby para ver los juegos disponibles.",
+            "s": "fa3369724f",
+            "by": "ai"
+        },
+        "string:showcase.slots_title": {
+            "t": "Tragamonedas populares",
+            "s": "b9d782b1b3",
+            "by": "ai"
+        },
+        "string:sidenav.links": {
+            "t": "En el sitio de la marca",
+            "s": "26cb248eb1",
+            "by": "ai"
+        },
+        "string:sidenav.title": {
+            "t": "En esta guía",
+            "s": "8cccf0eee5",
+            "by": "ai"
+        },
+        "string:sidenav.top": {
+            "t": "Mejores casinos",
+            "s": "7a891f2973",
+            "by": "ai"
+        },
+        "string:skip_link": {
+            "t": "Saltar al contenido",
+            "s": "b58273f254",
+            "by": "ai"
+        },
+        "string:sticky.label": {
+            "t": "Acceso rápido",
+            "s": "b8d92e11cb",
+            "by": "ai"
+        },
+        "string:store.about": {
+            "t": "Acerca de esta app",
+            "s": "e25eb913a1",
+            "by": "ai"
+        },
+        "string:store.cat.casino": {
+            "t": "Casino",
+            "s": "07032f64d3",
+            "by": "ai"
+        },
+        "string:store.cat.sports": {
+            "t": "Deportes",
+            "s": "918e180e06",
+            "by": "ai"
+        },
+        "string:store.category": {
+            "t": "Categoría",
+            "s": "3adbdb3ac0",
+            "by": "ai"
+        },
+        "string:store.collects": {
+            "t": "Esta app puede recopilar estos tipos de datos",
+            "s": "505c0c9257",
+            "by": "ai"
+        },
+        "string:store.data.contact": {
+            "t": "Información de contacto",
+            "s": "620b64a867",
+            "by": "ai"
+        },
+        "string:store.data.diagnostics": {
+            "t": "Diagnóstico",
+            "s": "36b64aad8a",
+            "by": "ai"
+        },
+        "string:store.data.financial": {
+            "t": "Información financiera",
+            "s": "2fd788539f",
+            "by": "ai"
+        },
+        "string:store.data.identifiers": {
+            "t": "Identificadores",
+            "s": "e2da36de4f",
+            "by": "ai"
+        },
+        "string:store.data.location": {
+            "t": "Ubicación",
+            "s": "ce5bf55137",
+            "by": "ai"
+        },
+        "string:store.data.usage": {
+            "t": "Datos de uso",
+            "s": "b82571331f",
+            "by": "ai"
+        },
+        "string:store.deletion": {
+            "t": "Puedes solicitar que se eliminen tus datos",
+            "s": "616095ed19",
+            "by": "ai"
+        },
+        "string:store.description": {
+            "t": "Descripción",
+            "s": "b5a7adde1a",
+            "by": "ai"
+        },
+        "string:store.dev_response": {
+            "t": "Respuesta del desarrollador",
+            "s": "b3ad8d3191",
+            "by": "ai"
+        },
+        "string:store.downloads": {
+            "t": "Descargas",
+            "s": "c20c35ef53",
+            "by": "ai"
+        },
+        "string:store.encrypted": {
+            "t": "Los datos se cifran en tránsito",
+            "s": "8b38045b5d",
+            "by": "ai"
+        },
+        "string:store.linked": {
+            "t": "Datos vinculados a ti",
+            "s": "4a6c494765",
+            "by": "ai"
+        },
+        "string:store.linked_note": {
+            "t": "Pueden recopilarse y vincularse a tu identidad:",
+            "s": "b7298fcce4",
+            "by": "ai"
+        },
+        "string:store.no_share": {
+            "t": "No se comparten datos con terceros",
+            "s": "26a190d0d7",
+            "by": "ai"
+        },
+        "string:store.not_linked": {
+            "t": "Datos no vinculados a ti",
+            "s": "b63d075357",
+            "by": "ai"
+        },
+        "string:store.not_linked_note": {
+            "t": "Pueden recopilarse, pero no vincularse a tu identidad:",
+            "s": "8a574d5251",
+            "by": "ai"
+        },
+        "string:store.out_of_5": {
+            "t": "de 5",
+            "s": "fada9acff9",
+            "by": "ai"
+        },
+        "string:store.privacy": {
+            "t": "Privacidad de la app",
+            "s": "cb0eea334b",
+            "by": "ai"
+        },
+        "string:store.privacy_intro": {
+            "t": "{dev} declara que la app puede procesar los siguientes datos.",
+            "s": "3fdac8860e",
+            "by": "ai"
+        },
+        "string:store.rated_for": {
+            "t": "Apto para {age}",
+            "s": "ef32f4f3cb",
+            "by": "ai"
+        },
+        "string:store.ratings_n": {
+            "t": "{n} calificaciones",
+            "s": "b43ab1bacd",
+            "by": "ai"
+        },
+        "string:store.ratings_reviews": {
+            "t": "Calificaciones y reseñas",
+            "s": "bf8b3ca445",
+            "by": "ai"
+        },
+        "string:store.ratings_reviews_as": {
+            "t": "Calificaciones y reseñas",
+            "s": "294472efe0",
+            "by": "ai"
+        },
+        "string:store.released_by": {
+            "t": "Publicada por",
+            "s": "15d8ce4af1",
+            "by": "ai"
+        },
+        "string:store.reviews_n": {
+            "t": "{n} reseñas",
+            "s": "ff0861aec3",
+            "by": "ai"
+        },
+        "string:store.safety": {
+            "t": "Seguridad de los datos",
+            "s": "6d6f1887bc",
+            "by": "ai"
+        },
+        "string:store.safety_intro": {
+            "t": "Los datos que la app recopila y comparte, según lo declarado por el desarrollador en la tienda.",
+            "s": "d60800a894",
+            "by": "ai"
+        },
+        "string:store.sample_reviews": {
+            "t": "Reseñas de muestra escritas para una demostración de diseño.",
+            "s": "0842f5b71b",
+            "by": "ai"
+        },
+        "string:store.shares": {
+            "t": "Datos compartidos con terceros",
+            "s": "db42917ae7",
+            "by": "ai"
+        },
+        "string:store.years": {
+            "t": "Años",
+            "s": "f6035a9361",
+            "by": "ai"
+        },
+        "string:terms_apply": {
+            "t": "Aplican T&C",
+            "s": "3be35bec80",
+            "by": "ai"
+        },
+        "string:toc": {
+            "t": "En esta página",
+            "s": "23bc9bf368",
+            "by": "ai"
+        },
+        "string:trust.hours": {
+            "t": "~{n} h",
+            "s": "5286e1d08e",
+            "by": "ai"
+        },
+        "string:trust.licensed": {
+            "t": "Con licencia",
+            "s": "82e3d40750",
+            "by": "ai"
+        },
+        "string:trust.licensed_any": {
+            "t": "Operador con licencia",
+            "s": "5da553e325",
+            "by": "ai"
+        },
+        "string:trust.minutes": {
+            "t": "~{n} min",
+            "s": "8399575489",
+            "by": "ai"
+        },
+        "string:trust.payout": {
+            "t": "Pagos",
+            "s": "43762ae689",
+            "by": "ai"
+        },
+        "string:trust.rating": {
+            "t": "Calificación",
+            "s": "dda9c06f33",
+            "by": "ai"
+        },
+        "string:trust.reviews": {
+            "t": "{n} reseñas",
+            "s": "ff0861aec3",
+            "by": "ai"
+        },
+        "string:trust.since": {
+            "t": "Operando desde",
+            "s": "c23c95fe92",
+            "by": "ai"
+        },
+        "string:vendor.added": {
+            "t": "Agregado el {date}",
+            "s": "716febde24",
+            "by": "ai"
+        },
+        "string:vendor.avg_rtp": {
+            "t": "RTP promedio en {brand}, {market}",
+            "s": "57589e5e24",
+            "by": "ai"
+        },
+        "string:vendor.explain.max": {
+            "t": "El premio máximo es el tope teórico de una sola ronda, multiplicado por tu apuesta. Se alcanza muy rara vez.",
+            "s": "860676f71b",
+            "by": "ai"
+        },
+        "string:vendor.explain.rtp": {
+            "t": "El RTP (retorno al jugador) es el porcentaje de todo el dinero apostado en un juego que se devuelve a lo largo de millones de rondas entre todos los jugadores. No predice lo que va a pasar en tu sesión.",
+            "s": "31796457d5",
+            "by": "ai"
+        },
+        "string:vendor.explain.title": {
+            "t": "Cómo interpretar el RTP y la volatilidad",
+            "s": "e8e24151f3",
+            "by": "ai"
+        },
+        "string:vendor.explain.vol": {
+            "t": "La volatilidad describe cómo se distribuyen las ganancias: baja significa premios pequeños y frecuentes; muy alta, periodos largos sin premios y ganancias grandes poco comunes. Una mayor volatilidad significa que tu saldo puede bajar más rápido.",
+            "s": "7ca1460e3c",
+            "by": "ai"
+        },
+        "string:vendor.explain.vol_high": {
+            "t": "Premios grandes poco frecuentes",
+            "s": "6da2a43636",
+            "by": "ai"
+        },
+        "string:vendor.explain.vol_low": {
+            "t": "Premios pequeños y frecuentes",
+            "s": "073dcc07fe",
+            "by": "ai"
+        },
+        "string:vendor.founded": {
+            "t": "Fundación",
+            "s": "19b59153dc",
+            "by": "ai"
+        },
+        "string:vendor.game": {
+            "t": "Juego",
+            "s": "63d72051e9",
+            "by": "ai"
+        },
+        "string:vendor.games": {
+            "t": "Juegos de {provider} en {brand}",
+            "s": "dc314bf84e",
+            "by": "ai"
+        },
+        "string:vendor.games_at": {
+            "t": "Juegos en {brand}",
+            "s": "dcbd8a541a",
+            "by": "ai"
+        },
+        "string:vendor.games_count": {
+            "t": "{n} juegos en {brand}",
+            "s": "c80b997890",
+            "by": "ai"
+        },
+        "string:vendor.lobby": {
+            "t": "Juega {provider} en {brand}",
+            "s": "a770e4384a",
+            "by": "ai"
+        },
+        "string:vendor.max_win": {
+            "t": "Ganancia máxima",
+            "s": "56e7036cd5",
+            "by": "ai"
+        },
+        "string:vendor.max_win_v": {
+            "t": "{n}× la apuesta",
+            "s": "7383da96df",
+            "by": "ai"
+        },
+        "string:vendor.more": {
+            "t": "Más proveedores en {brand}",
+            "s": "c405147f4a",
+            "by": "ai"
+        },
+        "string:vendor.n_games": {
+            "t": "{n} juegos",
+            "s": "483705522c",
+            "by": "ai"
+        },
+        "string:vendor.n_games.few": {
+            "t": "{n} juegos",
+            "s": "483705522c",
+            "by": "ai"
+        },
+        "string:vendor.n_games.one": {
+            "t": "{n} juego",
+            "s": "33f78ca8e3",
+            "by": "ai"
+        },
+        "string:vendor.new": {
+            "t": "Nuevo",
+            "s": "03c2e7e41f",
+            "by": "ai"
+        },
+        "string:vendor.new_60": {
+            "t": "Novedades de los últimos 60 días",
+            "s": "04b3d9388f",
+            "by": "ai"
+        },
+        "string:vendor.new_on": {
+            "t": "Nuevo en {brand}",
+            "s": "e5e60d1f9d",
+            "by": "ai"
+        },
+        "string:vendor.newest": {
+            "t": "Más reciente",
+            "s": "ac71d8452c",
+            "by": "ai"
+        },
+        "string:vendor.play": {
+            "t": "Juega",
+            "s": "de3c731be5",
+            "by": "ai"
+        },
+        "string:vendor.popular": {
+            "t": "Popular en {brand}",
+            "s": "e81591da23",
+            "by": "ai"
+        },
+        "string:vendor.rtp": {
+            "t": "RTP",
+            "s": "f82a692bd3",
+            "by": "ai"
+        },
+        "string:vendor.rtp_unknown": {
+            "t": "Establecido por {brand}",
+            "s": "a483949c60",
+            "by": "ai"
+        },
+        "string:vendor.rtp_v": {
+            "t": "{rtp}% ({brand}, {market})",
+            "s": "72b100418e",
+            "by": "ai"
+        },
+        "string:vendor.signature": {
+            "t": "Conocido por",
+            "s": "d323f5a71b",
+            "by": "ai"
+        },
+        "string:vendor.since": {
+            "t": "Estudio desde {year}",
+            "s": "9f24df01a7",
+            "by": "ai"
+        },
+        "string:vendor.studios": {
+            "t": "Estudios",
+            "s": "c8a81a4606",
+            "by": "ai"
+        },
+        "string:vendor.vol.high": {
+            "t": "Alta",
+            "s": "655d20c1ca",
+            "by": "ai"
+        },
+        "string:vendor.vol.low": {
+            "t": "Baja",
+            "s": "28d0edd045",
+            "by": "ai"
+        },
+        "string:vendor.vol.medium": {
+            "t": "Media",
+            "s": "87f8a6ab85",
+            "by": "ai"
+        },
+        "string:vendor.vol.very-high": {
+            "t": "Muy alta",
+            "s": "3069a5522d",
+            "by": "ai"
+        },
+        "string:vendor.volatility": {
+            "t": "Volatilidad",
+            "s": "d4192ca967",
+            "by": "ai"
+        },
+        "tagline:aovivo": {
+            "t": "Reseñas de casino en vivo para Brasil. Cobramos comisión; nunca define nuestras calificaciones.",
+            "s": "e0496de488",
+            "by": "ai"
+        },
+        "tagline:casinoscout": {
+            "t": "Comparativas de casino con cada calificación explicada.",
+            "s": "9c7fce3051",
+            "by": "ai"
+        },
+        "tagline:comparatifrecompenses": {
+            "t": "Programas de fidelidad, rakeback y VIP comparados. Cobramos comisión; nunca define nuestras calificaciones.",
+            "s": "428367cc02",
+            "by": "ai"
+        },
+        "tagline:emfoco": {
+            "t": "Reseñas de casino independientes. Cobramos comisión; nunca define nuestras calificaciones.",
+            "s": "c3a19b888f",
+            "by": "ai"
+        },
+        "tagline:guideappli": {
+            "t": "Apps de casino y apuestas probadas en iPhone y Android. Enlaces de afiliados identificados.",
+            "s": "840923e1a4",
+            "by": "ai"
+        },
+        "tagline:jeuverifiable": {
+            "t": "Transparencia, licencias y juegos verificables analizados a fondo. Enlaces de afiliados identificados.",
+            "s": "cef31bf306",
+            "by": "ai"
+        },
+        "tagline:octogone": {
+            "t": "Apuestas de MMA, deportes y criptocasinos comparados sin rodeos. Cobramos comisión; nunca define nuestras calificaciones.",
+            "s": "d6af9d3239",
+            "by": "ai"
+        },
+        "tagline:paddockwire": {
+            "t": "Noticias de apuestas de Australia, guías y contenido patrocinado identificado.",
+            "s": "6f2609243d",
+            "by": "ai"
+        },
+        "tagline:placaraberto": {
+            "t": "Noticias de apuestas de Brasil.",
+            "s": "fb1b99e737",
+            "by": "ai"
+        },
+        "tagline:radarcasino": {
+            "t": "Criptocasinos clasificados por tiempo de retiro. Enlaces de afiliados identificados.",
+            "s": "cfe83b6582",
+            "by": "ai"
+        },
+        "tagline:stavkidnya": {
+            "t": "Noticias de apuestas de Kazajistán.",
+            "s": "4ddb30c73f",
+            "by": "ai"
+        },
+        "tagline:zhivoystol": {
+            "t": "Reseñas de casino en vivo.",
+            "s": "325c3ee29d",
+            "by": "ai"
+        }
+    },
+    "glossary": {
+        "bet (noun)": "apuesta",
+        "sports betting": "apuestas deportivas",
+        "odds": "momios",
+        "live betting": "apuestas en vivo",
+        "casino": "casino",
+        "online casino": "casino en línea",
+        "slots": "tragamonedas",
+        "live casino": "casino en vivo",
+        "table games": "juegos de mesa",
+        "sign up": "regístrate",
+        "log in": "iniciar sesión",
+        "account": "cuenta",
+        "deposit": "depósito",
+        "withdrawal": "retiro",
+        "payout": "pago",
+        "bonus": "bono",
+        "welcome bonus": "bono de bienvenida",
+        "free bets": "apuestas gratis",
+        "free spins": "giros gratis",
+        "wagering requirement": "requisito de apuesta",
+        "promo code": "código promocional",
+        "terms and conditions": "términos y condiciones",
+        "download the app": "descarga la app",
+        "review": "reseña",
+        "rating": "calificación",
+        "licence": "licencia",
+        "player": "jugador",
+        "play responsibly": "juega con responsabilidad",
+        "game provider": "proveedor de juegos",
+        "verification": "verificación"
+    },
+    "base": "es",
+    "code": "es-mx",
+    "name": "Spanish (Mexico)",
+    "native": "Español (México)",
+    "note": "Mexican Spanish. Address the reader as «tú» (apuesta, crea, juega), never «vos» or «vosotros». Slots = tragamonedas, withdrawal = retiro, bonus = bono, mobile phone = celular. No words used only in Argentina or Spain.",
+    "added": "2026-12-30 08:04:06"
+}

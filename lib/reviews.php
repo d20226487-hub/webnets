@@ -7,8 +7,23 @@
  * name, city, date, rating 1-5, topics[], title, text, optional reply {date, text} supplied by the operator.
  */
 
-const SX_REVIEW_TOPICS = ['payouts', 'verification', 'support', 'app', 'odds', 'deposits'];
+const SX_REVIEW_TOPICS = ['payouts', 'verification', 'support', 'app', 'odds', 'slots', 'live', 'deposits'];
 const SX_REVIEW_MIN_LOW_SHARE = 0.2; // demo seeds: at least 20% of reviews at 1-3 stars
+
+/** The topics a brand with these verticals can be reviewed on: odds need sports, slots and live tables a casino. */
+function sx_review_topics_for(?array $verticals): array
+{
+    if (!$verticals) {
+        return SX_REVIEW_TOPICS;
+    }
+    $casino = (bool)array_intersect(['casino', 'live-casino'], $verticals);
+    $sports = in_array('sports', $verticals, true);
+    return array_values(array_filter(SX_REVIEW_TOPICS, fn($t) => match ($t) {
+        'odds' => $sports,
+        'slots', 'live' => $casino,
+        default => true,
+    }));
+}
 
 /** Published reviews for this site's brand and market, newest first. */
 function sx_reviews(): array
@@ -59,7 +74,7 @@ function sx_review_pick(array $reviews, int $n, array $shares, string $seed): ar
     if ($n >= count($reviews) || $n < 1) {
         return $reviews;
     }
-    $key = fn($r) => crc32($seed . '|' . preg_replace('/-[a-z]{2,3}$/', '', (string)($r['id'] ?? '')));
+    $key = fn($r) => crc32($seed . '|' . preg_replace('/-' . SX_LANG_RE . '$/', '', (string)($r['id'] ?? '')));
     usort($reviews, fn($a, $b) => $key($a) <=> $key($b));
     $by = [];
     foreach ($reviews as $r) {

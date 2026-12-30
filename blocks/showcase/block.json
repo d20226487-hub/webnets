@@ -24,6 +24,10 @@
             "match-list": "sports",
             "game-strip": "casino"
         },
+        "variant_shows": {
+            "odds-board": "rows",
+            "game-strip": "tiles"
+        },
         "default_variant": "odds-board",
         "guardrails": [
             "Odds and fixtures are illustrations; the note saying so is required.",

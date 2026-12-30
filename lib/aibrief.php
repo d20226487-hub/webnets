@@ -187,7 +187,7 @@ function sx_ai_market_facts(array $m, string $loc, array $licence = []): string
         if (!is_array($v)) {
             return $v;
         }
-        return $v[$loc] ?? $v[$m['default_locale'] ?? ''] ?? reset($v);
+        return sx_lang_of($v, $loc) ?? $v[$m['default_locale'] ?? ''] ?? reset($v);
     };
     $pay = fn(string $id) => function_exists('sx_payment_name') ? sx_payment_name($id) : $id;
     $age = (int)$m['min_age'];
@@ -259,7 +259,7 @@ function sx_ai_system(array $pages, ?string $only = null): string
 
 function sx_brief_lang(string $loc): string
 {
-    return ['en' => 'English', 'ru' => 'Russian', 'pt' => 'Portuguese', 'kk' => 'Kazakh'][$loc] ?? $loc;
+    return sx_lang_name($loc);
 }
 
 function sx_brief_value($v): string

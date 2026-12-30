@@ -171,7 +171,7 @@ function gen_site_brief_langs(string $siteId): array
     $out = [];
     foreach (glob("$GEN_ROOT/dist/generated/$siteId/*/ai-brief.txt") ?: [] as $f) {
         $code = basename(dirname($f));
-        if (preg_match('/^[a-z]{2,3}$/', $code)) {
+        if (preg_match('/^' . SX_LANG_RE . '$/', $code)) {
             $out[$code] = (string)file_get_contents($f);
         }
     }

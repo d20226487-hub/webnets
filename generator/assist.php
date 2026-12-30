@@ -47,7 +47,7 @@ function gen_assist_system(PDO $db, array $site, array $cfg, array $job): string
         'brand' => $brand['name'] ?? '', 'figures' => implode("\n", array_map(fn($k, $v) => "- $k: $v", array_keys($facts), $facts)),
         'products' => $sports && $casino ? 'sports betting and casino' : ($sports ? 'sports betting only (no casino)' : ($casino ? 'casino and live casino only (no sports betting)' : '')),
         'multi' => $multi, 'operators' => implode(', ', $names), 'site' => $cfg['site']['name'] ?? $site['id'], 'type' => $cfg['type'],
-        'language' => sx_brief_lang($loc), 'locale' => $loc,
+        'language' => sx_lang_for_ai($loc), 'locale' => $loc,
     ]);
 }
 

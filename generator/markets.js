@@ -92,7 +92,7 @@
         + '<div class="card mkt-table" style="padding:0;overflow-x:auto"><table><thead><tr><th>' + L('Market') + '</th><th>' + L('Languages') + '</th><th>' + L('Age') + '</th><th>' + L('Verticals') + '</th><th>' + L('Promotions') + '</th><th>' + L('Currency') + '</th><th>' + L('Used by') + '</th><th>' + L('Last change') + '</th></tr></thead><tbody>'
         + d.markets.map(function (m) {
           return '<tr><td><a href="#/markets/' + m.id + '"><b>' + esc(m.name) + '</b></a> ' + chip(esc(m.id.toUpperCase())) + (m.demo_only ? ' ' + chip(L('demo only'), 'auto') : '') + '</td>'
-            + '<td>' + m.locales.map(function (l) { return chip(esc(l)); }).join(' ') + '</td><td>' + esc(m.min_age) + '+</td>'
+            + '<td>' + m.locales.map(function (l) { return chip(esc(l)); }).join(' ') + (m.tag_warn.length ? ' <span class="chip warn" title="' + esc(m.tag_warn.map(G.tagMsg).join(' ')) + '">⚠ ' + L('Language tag not recognized') + '</span>' : '') + '</td><td>' + esc(m.min_age) + '+</td>'
             + '<td>' + ['sports', 'casino'].map(function (v) { return chip(L(v === 'sports' ? 'Sports betting' : 'Casino'), m.verticals[v] ? 'ok' : 'bad'); }).join(' ') + '</td>'
             + '<td>' + L('{0} of {1} allowed', m.promos_allowed, 8) + '</td><td>' + esc(m.currency) + '</td>'
             + '<td>' + L('{0} jobs · {1} sites', m.jobs, m.sites) + (m.demos ? '<br><span class="muted">' + L('{0} demos', m.demos) + '</span>' : '') + '</td><td class="muted">' + esc(m.changed) + '</td></tr>';
@@ -167,6 +167,18 @@
       return '<div><b>' + esc(l) + '</b> ' + esc(money(12345.5, f)) + ' · ' + esc(date(f.date_format || M.date_format)) + '</div>';
     }).join('');
   }
+  var tagTimer = null;
+  main.addEventListener('input', function (e) { // a page language tag is checked while it is typed
+    if (!e.target.closest('.mtag')) return;
+    clearTimeout(tagTimer);
+    tagTimer = setTimeout(function () {
+      var rows = [].map.call(document.querySelectorAll('.mtag input'), function (i) { return i.value.trim() || i.placeholder; }).filter(Boolean);
+      Promise.all(rows.map(function (t) { return api('languages/check?tag=' + encodeURIComponent(t)); })).then(function (r) {
+        var box = document.getElementById('mtagwarn');
+        if (box) box.innerHTML = G.tagWarn(r.map(function (x) { return x.problem; }).filter(Boolean), true);
+      }).catch(function () {});
+    }, 300);
+  });
   function list3(xs) { return xs.length ? esc(xs.join(', ')) : '—'; }
 
   function form() {
@@ -232,7 +244,7 @@
       + field(L('Share buttons'), '<ol class="mshare">' + allShare.map(function (n) {
         return '<li><label class="inl"><input type="checkbox" data-share="' + n + '"' + (share.indexOf(n) >= 0 ? ' checked' : '') + '> ' + n + '</label><span class="sp"></span><button type="button" data-up="' + n + '" aria-label="' + L('Move up') + '">↑</button><button type="button" data-down="' + n + '" aria-label="' + L('Move down') + '">↓</button></li>';
       }).join('') + '</ol>', L('News and review pages show share buttons in this order. Untick a network to leave it out.'), 'share_networks')
-      + field(L('Page language tags'), '<div class="mgrid">' + locs.map(function (l) { return '<label class="mloc"><span>' + l + '</span>' + inp('html_lang.' + l, 'opt', ' style="width:110px"') + '</label>'; }).join('') + '</div>', L('The lang attribute of every page, per language (search engines and screen readers read it).'), 'html_lang');
+      + field(L('Page language tags'), '<div class="mgrid">' + locs.map(function (l) { return '<label class="mloc mtag"><span>' + l + '</span>' + inp('html_lang.' + l, 'opt', ' style="width:110px" placeholder="' + esc((D.tags || {})[l] || '') + '"') + '</label>'; }).join('') + '</div><div id="mtagwarn">' + G.tagWarn(D.tag_warn, true) + '</div>', L('The lang attribute of every page, per language (search engines and screen readers read it).'), 'html_lang');
     var ai = '<p class="muted mhelp">' + L('Written from the settings above into every AI brief (after saving, it follows your changes):') + '</p><pre style="white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);padding:10px;border-radius:8px;max-height:260px;overflow:auto">' + esc(D.ai_facts || '') + '</pre>'
       + '<p class="muted mhelp">' + L('Your extra rules, added after it: only what the settings cannot say (e.g. identification, self-exclusion services, domains).') + '</p><textarea id="mnotes" rows="14" style="width:100%;font:13px/1.5 ui-monospace,monospace">' + esc(D.notes) + '</textarea>';
     var raw = '<p class="muted mhelp">' + L('Every field of the market file. Edit here for anything the form does not cover, then use this JSON and save.') + '</p><textarea id="mraw" rows="18" style="width:100%;font:12px/1.5 ui-monospace,monospace"></textarea><div class="row"><button type="button" id="mrawuse">' + L('Use this JSON') + '</button><span class="muted" id="mrawmsg"></span></div>';

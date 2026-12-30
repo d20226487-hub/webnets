@@ -147,14 +147,14 @@ try {
         $markets = [];
         foreach (glob("$GEN_ROOT/markets/*.json") as $f) {
             $m = sx_json($f);
-            $markets[] = ['id' => $m['id'], 'name' => is_array($m['name'] ?? null) ? ($m['name']['en'] ?? reset($m['name'])) : ($m['name'] ?? $m['id']), 'locales' => $m['locales'], 'default_locale' => $m['default_locale']];
+            $markets[] = ['id' => $m['id'], 'name' => is_array($m['name'] ?? null) ? ($m['name']['en'] ?? reset($m['name'])) : ($m['name'] ?? $m['id']), 'locales' => $m['locales'], 'default_locale' => $m['default_locale'], 'tag_warn' => sx_lang_tag_warnings($m)];
         }
         $presets = [];
         foreach (glob("$GEN_ROOT/tokens/presets/*.json") as $f) {
             $p = sx_json($f);
             $presets[$p['id']] = ['name' => $p['name'], 'accent' => $p['color']['accent'], 'accent2' => $p['color']['accent2'], 'bg' => $p['color']['bg']];
         }
-        gen_json(['types' => gen_catalog_full(), 'markets' => $markets, 'presets' => $presets, 'languages' => GEN_LANG_NAMES]);
+        gen_json(['types' => gen_catalog_full(), 'markets' => $markets, 'presets' => $presets, 'languages' => array_map(fn($l) => $l['name'], sx_languages())]);
         gen_warm_availability(); // the job form opens next: every market's checks are ready by the time it is switched
     } elseif ($seg[0] === 'sites' && ($seg[2] ?? '') === 'download' && $method === 'GET') { // one site as a zip, ready for its host
         gen_send_site_zip($db, $seg[1]);
@@ -264,6 +264,9 @@ try {
         gen_send_job_briefs($db, (int)$seg[1], array_values(array_filter(explode(',', (string)($_GET['types'] ?? '')))));
     } elseif ($seg[0] === 'types') { // site types: list, copy, edit, hide, delete, history (generator/types.php)
         gen_types_api($db, $seg, $method);
+    } elseif ($seg[0] === 'languages') { // languages: list, add, translate, edit, delete (generator/languages.php)
+        require_once __DIR__ . '/languages.php';
+        gen_languages_api($db, $seg, $method);
     } elseif ($seg[0] === 'markets') { // markets: list, add, edit, delete, history (generator/markets.php)
         gen_markets_api($db, $seg, $method);
     } elseif ($path === 'vertex' && $method === 'GET') { // Vertex AI connection (secrets are never sent back)
@@ -649,7 +652,7 @@ try {
         $job['usage'] = gen_usage_summary('job_id = ' . (int)$job['id']); // Vertex AI calls and their cost
         gen_content_heal($db, (int)$job['id']); // a text run that died: start it again
         gen_tr_heal($db, (int)$job['id']); // a translation run that died too
-        gen_json(['job' => $job, 'types' => array_map(fn($t) => $t['label'], $cat), 'sites' => array_map(fn($s) => gen_site_row($s, $cat), $rows->fetchAll())]);
+        gen_json(['job' => $job, 'tag_warn' => gen_job_tag_warnings($job), 'types' => array_map(fn($t) => $t['label'], $cat), 'sites' => array_map(fn($s) => gen_site_row($s, $cat), $rows->fetchAll())]);
     } elseif ($seg[0] === 'jobs' && ($seg[2] ?? '') === 'diff') {
         // worked out in the background (seconds to a minute on a big network); the page asks again until it is ready
         $r = gen_job_diff((int)$seg[1], false);

@@ -16,7 +16,7 @@ $age = sx_ctx('market')['min_age'] ?? 18;
         <?php endfor; ?>
       </div></fieldset>
       <fieldset class="<?= $c('topics') ?>"><legend><?= e(t('reviews.form.topics')) ?></legend>
-        <?php foreach (SX_REVIEW_TOPICS as $t): ?>
+        <?php foreach (sx_review_topics_for(sx_ctx('brand')['verticals'] ?? null) as $t): ?>
           <label><input type="checkbox" name="topics[]" value="<?= e($t) ?>"><span><?= e(sx_topic_label($t)) ?></span></label>
         <?php endforeach; ?>
       </fieldset>

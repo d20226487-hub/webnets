@@ -99,9 +99,30 @@ function sx_allowed_variants(string $block, ?array $list): array
     return $ok;
 }
 
-function sx_choose_variant(string $id, string $block, ?array $list, ?string $pinned, ?string $salt = null): string
+/**
+ * Designs of a block that can show the section's own content (block.json sx.variant_shows: {design: the list it draws}):
+ * an odds board draws match rows, a game strip draws tiles. Given the other kind, a design would render an empty box.
+ * null when the block has no such rule or the content names none of the lists; [] when no design fits.
+ */
+function sx_fitting_variants(string $block, array $props): ?array
+{
+    $shows = sx_block_meta($block)['block']['sx']['variant_shows'] ?? [];
+    if (!$shows || !array_intersect_key($props, array_flip($shows))) {
+        return null;
+    }
+    return array_keys(array_filter($shows, fn($list) => !empty($props[$list])));
+}
+
+function sx_choose_variant(string $id, string $block, ?array $list, ?string $pinned, ?string $salt = null, array $props = []): string
 {
     $allowed = sx_allowed_variants($block, $list);
+    $fit = sx_fitting_variants($block, $props);
+    if ($fit) { // what the section holds decides first: a list, a pin or a pick for the other kind of content gives way
+        $allowed = array_values(array_intersect($allowed, $fit)) ?: array_values(array_intersect(sx_market_variants($block), $fit)) ?: $fit;
+        if ($pinned && !in_array($pinned, $fit, true)) {
+            $pinned = null;
+        }
+    }
     if ($avoid = SX::$ctx['avoid_variants'] ?? []) { // layouts the generator's layout check found broken on this site: another one, if there is
         $keep = array_values(array_filter($allowed, fn($v) => !in_array("$block:$v", $avoid, true)));
         if ($keep) {
@@ -271,6 +292,11 @@ function sx_expand_blueprint(array $cfg, string $root, ?array $bp = null, string
         if (!is_dir("$root/blocks/{$s['block']}")) {
             $why = 'block not built yet';
         }
+        $fit = $on ? sx_fitting_variants($s['block'], $cfg['content'][$s['id']] ?? []) : null;
+        if ($fit !== null && !array_intersect($fit, sx_market_variants($s['block']))) { // nothing to show here: no matches or slots given, or the brand does not offer them
+            $on = false;
+            $why = 'off: no design can show its content on this site';
+        }
         SX::$trace[$pageId]['sections'][$s['id']] = ['block' => $s['block'], 'zone' => $s['zone'], 'rule' => $s['rule'], 'on' => $on, 'why' => $why];
         if ($on) {
             $sections[$s['id']] = $s;
@@ -294,7 +320,7 @@ function sx_expand_blueprint(array $cfg, string $root, ?array $bp = null, string
     $variantOf = [];
     foreach ($sections as $id => $s) {
         $variantOf[$id] = sx_choose_variant($pageId ? "$pageId.$id" : $id, $s['block'], $angle['variants'][$id] ?? $s['variants'] ?? null, $pins[$id] ?? null,
-            $s['zone'] === 'top' ? null : "site:$id:{$s['block']}"); // a section (FAQ, related links...) looks the same on every page
+            $s['zone'] === 'top' ? null : "site:$id:{$s['block']}", $cfg['content'][$id] ?? []); // a section (FAQ, related links...) looks the same on every page
     }
     if (empty($order)) {
         $valid = array_values(array_filter(sx_permutations($middle), fn($o) => sx_order_ok($o, $bp['order_rules'])));
@@ -331,6 +357,12 @@ function sx_expand_blueprint(array $cfg, string $root, ?array $bp = null, string
 
     // Blocks
     $content = $cfg['content'] ?? [];
+    // the first screen's second button jumps to a section of this page: without that section (a short layout) it has nowhere to go
+    $jump = ['#payments' => 'payments', '#promotions' => 'offers', '#games' => 'games', '#how' => 'steps', '#faq' => 'faq'];
+    $to = $jump[$content['hero']['secondary']['url'] ?? ''] ?? null;
+    if ($to !== null && !isset($sections[$to])) {
+        $content['hero']['secondary'] = null;
+    }
     $blocks = [];
     $summary = ['angle' => $angleId, 'sections' => []];
 
@@ -427,7 +459,13 @@ function sx_expand_blueprint(array $cfg, string $root, ?array $bp = null, string
 function sx_expand_site(array $cfg, string $root): array
 {
     $bp = sx_blueprint($cfg['type'], $root);
-    $locSlugs = $bp['slug_locales'][$cfg['locale'] ?? ''] ?? $bp['slug_locales']['en'] ?? [];
+    $locSlugs = $bp['slug_locales'][$cfg['locale'] ?? ''] ?? null; // a variation: its own slugs, else its parent language's
+    if ($locSlugs === null) {
+        $locSlugs = sx_lang_of($bp['slug_locales'] ?? [], (string)($cfg['locale'] ?? '')) ?? $bp['slug_locales']['en'] ?? [];
+        foreach ($locSlugs as $pid => $sl) { // a language added in the generator
+            $locSlugs[$pid] = sx_lang_text("slug:$pid", (string)($cfg['locale'] ?? '')) ?? $sl;
+        }
+    }
     foreach (($cfg['slugs'] ?? []) + $locSlugs as $pid => $slug) { // per-site slugs win, then the blueprint's slugs for the site's language
         if (!isset($bp['pages'][$pid])) {
             throw new RuntimeException("slugs: unknown page '$pid' for type '{$cfg['type']}'.");

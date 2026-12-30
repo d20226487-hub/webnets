@@ -2507,5 +2507,7 @@
     "ru": "Вывод за {t}",
     "kk": "Шығару: {t}",
     "pt": "Saques em {t}"
-  }
+  },
+  "reviews.topic.slots": {"en": "Slots and games", "ru": "Слоты и игры", "kk": "Слоттар мен ойындар", "pt": "Slots e jogos"},
+  "reviews.topic.live": {"en": "Live casino", "ru": "Live-казино", "kk": "Live-казино", "pt": "Cassino ao vivo"}
 }

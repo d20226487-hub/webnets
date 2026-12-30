@@ -12,7 +12,7 @@ const GEN_VERTEX_MODELS = ['gemini-2.5-flash', 'gemini-2.5-pro', 'claude-sonnet-
 
 /** The tasks that can have their own model (Settings → Vertex AI → «Model per task»): the calls' meta kind => its name. Others use the main model. */
 const GEN_VERTEX_TASKS = ['text' => 'Site texts', 'facts' => 'Brand facts and texts', 'offers' => '«Fill from the project» (offers)',
-    'translate' => 'Translations', 'colors' => 'Brand colours', 'assist' => 'AI assistant'];
+    'translate' => 'Translations', 'language' => 'New languages', 'colors' => 'Brand colours', 'assist' => 'AI assistant'];
 
 /** The model for a task: its own when set in Settings, else the main one. */
 function gen_vertex_model(array $s, ?string $kind = null): string
@@ -266,9 +266,9 @@ function gen_vertex_parse(int $code, string $out, array $prep, array $meta): arr
  * Several generations at once, within the limits (Settings → Vertex AI → Limits): at most «concurrency» requests in
  * flight, starts spaced by the requests-per-minute rate and the delay, and a rate limit (429), a server error (5xx)
  * or a network error retried up to «retries» times after backoff × 2^(try−1) plus a random spread (or the server's
- * Retry-After). $calls: [key => ['prompt', 'system', 'json', 'max', 'meta']]. Returns [key => result array | Throwable].
+ * Retry-After). $each(key, result) is called as each answer arrives. $calls: [key => ['prompt', 'system', 'json', 'max', 'meta']]. Returns [key => result array | Throwable].
  */
-function gen_vertex_many(array $calls, ?array $s = null, ?array $lim = null): array
+function gen_vertex_many(array $calls, ?array $s = null, ?array $lim = null, ?callable $each = null): array
 {
     $s ??= gen_vertex_settings();
     $lim ??= gen_vertex_limits();
@@ -353,6 +353,9 @@ function gen_vertex_many(array $calls, ?array $s = null, ?array $lim = null): ar
                     $results[$q['key']] = gen_vertex_parse($code, $out, $q['prep'], $q['meta']);
                 } catch (Throwable $e) {
                     $results[$q['key']] = $e;
+                }
+                if ($each) {
+                    $each($q['key'], $results[$q['key']]);
                 }
             }
         } elseif ($queue) { // nothing in flight: wait for the next start the limits allow

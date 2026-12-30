@@ -49,6 +49,9 @@ function gen_is_copy(string $key, $v): bool
     }
     // one word is copy too («Казино», «Регистрация», a placeholder word): unless it is an id, a setting, a code or a
     // figure; a studio's name stays as it is, unless it is placeholder filler
+    if (in_array($key, GEN_WORD_KEYS, true) && preg_match('/^\p{L}{2,}$/u', $t)) {
+        return true;
+    }
     if (!preg_match('/\p{L}/u', $t) || preg_match('/^[ПP][12]$/u', $t) || preg_match('/^[a-z0-9_.-]+$/', $t) || preg_match('/^[A-Z0-9_-]+$/', $t)) {
         return false;
     }
@@ -68,7 +71,7 @@ function gen_copy_fields(array $cfg, array $skipSections): array
             $out[ltrim($path, '/')] = $v;
         }
     };
-    foreach (['content', 'meta', 'page', 'cta_label', 'brand_text'] as $k) {
+    foreach (['content', 'meta', 'page', 'cta_label', 'brand_text', 'editor', 'brand_tagline'] as $k) {
         if (isset($cfg[$k])) {
             $walk($cfg[$k], $k, $k);
         }
@@ -176,7 +179,7 @@ function gen_content_system(array $cfg, array $info, string $projectPart, array 
     $names = $multi ? array_filter(array_map(fn($id) => sx_brand_data($GEN_ROOT, 'operators.json')[$id]['name'] ?? null, (array)($cfg['brands'] ?? []))) : [];
     $facts = gen_content_brand_facts($brand, $cfg['market'], $m);
     return gen_prompt('content.system', [ // the wording: Settings → Prompts (generator/prompts.php)
-        'language' => sx_brief_lang($loc), 'locale' => $loc, 'site' => $cfg['site']['name'] ?? $cfg['id'], 'type' => $cfg['type'], 'angle' => $cfg['angle'] ?? '',
+        'language' => sx_lang_for_ai($loc), 'locale' => $loc, 'site' => $cfg['site']['name'] ?? $cfg['id'], 'type' => $cfg['type'], 'angle' => $cfg['angle'] ?? '',
         'brand' => $bname, 'brand_lower' => mb_strtolower($bname), 'multi' => $multi, 'publisher' => $cfg['site']['name'] ?? 'a publisher', 'operators' => implode(', ', $names),
         'figures' => implode("\n", array_map(fn($k, $v) => "- $k: $v", array_keys($facts), $facts)), 'products' => $offers,
         'market_rules' => sx_ai_market_facts($m, $loc, $cfg['licence'] ?? []), 'project' => $projectPart,
@@ -204,7 +207,8 @@ function gen_content_brand_facts(array $brand, string $market, array $m): array
     $cur = $m['currency']['symbol'] ?? ($m['currency']['code'] ?? '');
     $out = [];
     if (isset($f['min_deposit'])) {
-        $out['Minimum deposit'] = $f['min_deposit'] . " $cur";
+        $gap = !empty($m['currency']['space']) ? "\u{00A0}" : ''; // written as the site writes amounts: $15, 15 ₸
+        $out['Minimum deposit'] = ($m['currency']['position'] ?? 'after') === 'before' ? $cur . $gap . $f['min_deposit'] : $f['min_deposit'] . ($gap ?: ' ') . $cur;
     }
     $pname = fn($p) => function_exists('sx_payment_name') && $p !== 'bank' ? sx_payment_name($p) : $p;
     if (!empty($f['payments'])) {
@@ -214,7 +218,7 @@ function gen_content_brand_facts(array $brand, string $market, array $m): array
         if (!empty($f['payments']) && !in_array($pay, $f['payments'], true)) {
             continue;
         }
-        $out['Withdrawal time, ' . $pname($pay)] = $min >= 1440 ? round($min / 1440) . ' days' : ($min >= 60 ? round($min / 60, 1) . ' hours' : "about $min minutes");
+        $out['Withdrawal time, ' . $pname($pay)] = $min >= 1440 ? round($min / 1440) . ' days' : ($min > 90 ? 'about ' . round($min / 60) . ' hours' : "about $min minutes");
     }
     if (isset($f['games'])) {
         $out['Casino games'] = $f['games'];
@@ -338,7 +342,7 @@ function gen_is_filler(string $s): bool
 {
     static $words = null;
     $words ??= array_flip(explode(' ', mb_strtolower(GEN_PLACEHOLDER)));
-    $w = preg_split('/\s+/u', mb_strtolower(trim(strip_tags($s))), -1, PREG_SPLIT_NO_EMPTY);
+    $w = preg_split('/\s+/u', mb_strtolower(trim(strip_tags(str_replace('<', ' <', $s)))), -1, PREG_SPLIT_NO_EMPTY);
     return $w && !array_diff_key(array_flip($w), $words);
 }
 
@@ -349,6 +353,10 @@ function gen_content_check(string $old, $new): ?string
     }
     $new = trim($new);
     if (gen_is_filler($old)) { // placeholder text has no shape to keep: any plain text of a sensible length beats it staying on the page
+        if ($old !== strip_tags($old)) { // an article section: its own headings, paragraphs and lists, in any order
+            $html = gen_content_after($new);
+            return $html !== '' && $html !== strip_tags($html) && mb_strlen(strip_tags($html)) <= max(6000, 3 * mb_strlen(strip_tags($old))) && !preg_match('/\{[\w-]+\}/', $html) ? $html : null;
+        }
         $plain = trim(preg_replace('/\s+/u', ' ', strip_tags($new)));
         return $plain !== '' && mb_strlen($plain) <= 600 && !preg_match('/\{[\w-]+\}/', $plain) ? $plain : null;
     }
@@ -524,7 +532,7 @@ function gen_content_retry_call(array $prep, array $bad): array
     $fields = $notes = [];
     foreach ($bad as $path => $b) {
         $fields[$path] = $b['new'];
-        $notes[] = "- $path: " . implode('; ', $b['figs']);
+        $notes[] = "- $path: " . ($b['figs'] ? implode('; ', $b['figs']) : 'no figures, but the text is missing: this is placeholder filler. Write the real text for this place (its path says what it is), about as long, with the same kinds of HTML tags if it has any');
     }
     $prompt = gen_prompt('content.retry', ['problems' => implode("\n", $notes), 'fields' => json_encode($fields, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)]);
     return ['prompt' => $prompt, 'system' => $prep['system'], 'json' => true, 'max' => gen_vertex_max('tok_text'), 'meta' => $prep['meta']];
@@ -552,7 +560,7 @@ function gen_content_retry_apply(array $prep, array $out, $reply): array
         }
         $ok = gen_content_allowed_for($prep['allowed'], $path, $b['old']);
         if ($new === null || $new === '' || gen_content_bad_figures($new, $ok)) {
-            $new = $b['after'] ? null : gen_content_drop_figures((string)($new ?: $b['new']), $ok);
+            $new = $b['after'] || !$b['figs'] && ($new === null || $new === '') ? null : gen_content_drop_figures((string)($new ?: $b['new']), $ok);
             $new = $new !== null ? gen_content_check($b['old'], $new) : null;
         }
         if ($new === null || $new === '') {
@@ -590,6 +598,8 @@ function gen_content_assemble(array $prep, array $replies): array
             $new = $new === null ? null : gen_content_brand($path, $new, $prep['brand']);
             if ($new !== null && $allowed !== null && ($figs = gen_content_bad_figures($new, gen_content_allowed_for($allowed, $path, $old)))) { // asked again with the figures named
                 $out['bad'][$path] = ['old' => $old, 'new' => $new, 'figs' => $figs, 'after' => false];
+            } elseif ($new === null && gen_is_filler($old)) { // left out, or not usable: asked once more, or the filler would stay on the page
+                $out['bad'][$path] = ['old' => $old, 'new' => $old, 'figs' => [], 'after' => false];
             } elseif ($new === null) {
                 $out['skipped']++;
             } elseif ($new !== $old) {

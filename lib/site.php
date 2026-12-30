@@ -83,6 +83,13 @@ function sx_brand_data(string $root, string $rel): array
             $data[$k] = $k === 'brands' && is_array($data[$k] ?? null) ? array_replace($data[$k], $v) : $v;
         }
     }
+    if ($rel === 'publishers.json') { // their taglines in the languages added in the generator
+        foreach ($data as $id => $p) {
+            if (isset($p['tagline']) && is_array($p['tagline'])) {
+                $data[$id]['tagline'] = sx_lang_fill($p['tagline'], "tagline:$id");
+            }
+        }
+    }
     return $data;
 }
 
@@ -121,7 +128,11 @@ function sx_html_lang(string $locale, string $market, ?array $data = null): stri
     if (isset($data['html_lang'][$locale])) {
         return $data['html_lang'][$locale];
     }
-    return ['en' => 'en-' . strtoupper($market), 'pt' => 'pt-BR', 'ru' => $market === 'kz' ? 'ru-KZ' : 'ru', 'kk' => 'kk-KZ'][$locale] ?? $locale;
+    if (sx_lang_base($locale) !== $locale) { // a variation names its country itself: es-mx is es-MX in every market
+        return sx_lang_base($locale) . '-' . strtoupper(substr($locale, strlen(sx_lang_base($locale)) + 1));
+    }
+    $market = $market === 'uk' ? 'gb' : $market;
+    return ['en' => strlen($market) === 2 ? 'en-' . strtoupper($market) : 'en', 'pt' => $market === 'pt' ? 'pt-PT' : 'pt-BR', 'ru' => $market === 'kz' ? 'ru-KZ' : 'ru', 'kk' => 'kk-KZ'][$locale] ?? (strlen($market) === 2 && $market !== 'xx' ? "$locale-" . strtoupper($market) : $locale);
 }
 
 /**
@@ -164,6 +175,9 @@ function sx_site_context(array $cfg, string $root): array
     if (!in_array($locale, $market['locales'], true)) {
         $warn[] = "Locale '$locale' is not a locale of market '{$market['id']}'.";
     }
+    if (is_string($cfg['brand_tagline'] ?? null)) { // this site's own line under the brand's name (generated sites)
+        $brand['tagline'] = [$locale => $cfg['brand_tagline']];
+    }
     $allowed = array_filter($brand['verticals'], function ($v) use ($market) {
         $gate = ['live' => 'sports', 'live-casino' => 'casino'][$v] ?? $v;
         return !empty($market['verticals'][$gate]);
@@ -181,6 +195,9 @@ function sx_site_context(array $cfg, string $root): array
     // Game providers (vendor pages): all known studios, plus the one this site is about.
     $providers = [];
     foreach (array_diff_key(sx_json("$root/brands/providers.json"), ['_note' => 1]) as $pid => $p) {
+        if (isset($p['signature'])) {
+            $p['signature'] = sx_lang_fill($p['signature'], "signature:$pid");
+        }
         $providers[$pid] = $p + ['id' => $pid];
     }
     $provider = null;

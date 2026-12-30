@@ -110,15 +110,17 @@ function gen_sreviews_write(PDO $db, int $jobId, string $projectPart): void
         $flines = implode("\n", array_map(fn($k, $x) => "- $k: $x", array_keys($facts), $facts));
         $set = gen_sreviews_settings($spec);
         $counts = sx_review_split($set['max'], $set['stars']); // the brand's set: as many as the most a site shows, in the job's shares
-        $src = md5($lang . "\n" . json_encode($counts) . "\n" . $flines . "\n" . $projectPart);
+        $topics = sx_review_topics_for($ops[$id]['verticals'] ?? null);
+        $src = md5(implode(',', $topics) . $lang . "\n" . json_encode($counts) . "\n" . $flines . "\n" . $projectPart);
         $have = gen_sreviews_saved($db, $id);
         if ($have && $have['src'] === $src && $have['lang'] === $lang) {
             continue;
         }
         $country = is_array($m['name'] ?? null) ? ($m['name']['en'] ?? reset($m['name'])) : ($m['name'] ?? strtoupper($m['id']));
         $prompt = gen_prompt('reviews.prompt', [ // the wording: Settings → Prompts (generator/prompts.php)
-            'count' => $set['max'], 'brand' => $name, 'country' => $country, 'language' => sx_brief_lang($lang), 'lang' => $lang,
+            'count' => $set['max'], 'brand' => $name, 'country' => $country, 'language' => sx_lang_for_ai($lang), 'lang' => $lang,
             'ratings' => implode(', ', array_map(fn($s, $n) => "$n at $s stars", array_keys($counts), $counts)), 'replies' => max(1, (int)round($set['max'] * .4)),
+            'topics' => implode(', ', $topics), 'both' => in_array('odds', $topics, true) && in_array('slots', $topics, true) ? '1' : '',
             'figures' => $flines, 'market_rules' => sx_ai_market_facts($m, $lang, []), 'project' => $projectPart,
         ]);
         $allowed = gen_content_numbers($flines . "\n" . $projectPart);
@@ -148,7 +150,7 @@ function gen_sreviews_write(PDO $db, int $jobId, string $projectPart): void
                     'name' => mb_substr(trim((string)($x['name'] ?? '')), 0, 40) ?: '—',
                     'city' => mb_substr(trim((string)($x['city'] ?? '')), 0, 40),
                     'rating' => max(1, min(5, (int)($x['rating'] ?? 3))),
-                    'topics' => array_values(array_intersect((array)($x['topics'] ?? []), SX_REVIEW_TOPICS)) ?: ['support'],
+                    'topics' => array_values(array_intersect((array)($x['topics'] ?? []), $topics)) ?: ['support'],
                     'title' => gen_content_brand('', $title, $name),
                     'text' => gen_content_brand('', $text, $name),
                     'reply' => $reply !== '' ? $reply : null,

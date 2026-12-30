@@ -21,7 +21,7 @@ function sx_review_devspec(array $page, array $pages, string $locale, string $pr
     require_once __DIR__ . '/aibrief.php';
     static $names = null;
     $names ??= json_decode(file_get_contents(__DIR__ . '/devspec-names.json'), true);
-    $li = ['en' => 0, 'ru' => 1, 'pt' => 2][$locale] ?? 0;
+    $li = ['en' => 0, 'ru' => 1, 'pt' => 2][sx_lang_base((string)$locale)] ?? 0;
     $blocks = [];
     foreach ($pages as $p) {
         foreach ($p['dev'] ?? [] as $d) {
@@ -59,7 +59,7 @@ function sx_review_devspec(array $page, array $pages, string $locale, string $pr
         ], array_values($pages)),
     ];
     $dir = __DIR__;
-    $label = ['ru' => 'Каркас для разработчика', 'pt' => 'Esqueleto para devs', 'kk' => 'Әзірлеуші қаңқасы'][$locale] ?? 'Developer skeleton';
+    $label = ['ru' => 'Каркас для разработчика', 'pt' => 'Esqueleto para devs', 'kk' => 'Әзірлеуші қаңқасы'][sx_lang_base((string)$locale)] ?? 'Developer skeleton';
     return '<style>' . file_get_contents("$dir/devspec.css") . '</style>'
         . '<button type="button" id="sx-skeltoggle" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>'
         . htmlspecialchars($label) . '</button>'

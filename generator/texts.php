@@ -75,7 +75,7 @@ function gen_txt_string_fields(array $cfg, array $edits): array
 {
     global $GEN_ROOT;
     static $all = null;
-    $all ??= json_decode(file_get_contents("$GEN_ROOT/i18n/strings.json"), true);
+    $all ??= sx_strings($GEN_ROOT);
     $loc = $cfg['locale'] ?? 'en';
     $prod = $cfg['product'] ?? null;
     $out = [];
@@ -95,7 +95,7 @@ function gen_txt_string_fields(array $cfg, array $edits): array
             continue;
         }
         $row = ($prod ? $all["$k@$prod"] ?? null : null) ?? $all[$k] ?? null;
-        $text = is_array($row) ? ($row[$loc] ?? $row['en'] ?? null) : null;
+        $text = is_array($row) ? (sx_lang_of($row, (string)$loc) ?? $row['en'] ?? null) : null;
         if (!is_string($text) || !preg_match('/\pL/u', $text) || !gen_txt_string_ok($k)) {
             continue;
         }

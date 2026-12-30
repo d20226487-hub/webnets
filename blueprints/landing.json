@@ -202,10 +202,22 @@
         "rule": "required"
       },
       {
+        "id": "showcase",
+        "block": "showcase",
+        "zone": "middle",
+        "rule": "optional"
+      },
+      {
         "id": "features",
         "block": "features",
         "zone": "middle",
         "rule": "required"
+      },
+      {
+        "id": "games",
+        "block": "showcase",
+        "zone": "middle",
+        "rule": "optional"
       },
       {
         "id": "final",

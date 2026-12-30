@@ -728,7 +728,7 @@ function gen_btexts_write(PDO $db, int $jobId, string $projectPart): void
             'brand' => $name, 'products' => $offers, 'wanted' => implode(', ', $want), 'figures' => $flines,
             'market_rules' => sx_ai_market_facts($m, $m['default_locale'] ?? 'en', []), 'project' => $projectPart,
             'current' => json_encode($cur, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT),
-            'languages' => implode(', ', array_map(fn($l) => sx_brief_lang($l) . " ($l)", array_keys($cur))),
+            'languages' => implode(', ', array_map(fn($l) => sx_lang_for_ai($l) . " ($l)", array_keys($cur))),
         ]);
         $allowed = gen_content_numbers($flines . "\n" . $projectPart);
         foreach ([24, 7, 365, (int)date('Y')] as $n) {
@@ -789,12 +789,13 @@ function gen_market_money(array $m, $n): string
 /** A time in a review's words, to read after "за" / "in": "10 минут", "2 часа". */
 function gen_review_time(int $min, string $l): string
 {
+    $l = sx_lang_text('phrase:review.min', $l) !== null ? $l : sx_lang_base($l); // a variation without its own words: its parent language's
     $ru = fn($n, $a, $b, $c) => $n % 10 === 1 && $n % 100 !== 11 ? $a : ($n % 10 >= 2 && $n % 10 <= 4 && ($n % 100 < 10 || $n % 100 >= 20) ? $b : $c);
     if ($min < 90) {
-        return ['ru' => "$min " . $ru($min, 'минуту', 'минуты', 'минут'), 'pt' => "$min minutos", 'kk' => "$min минут"][$l] ?? "$min minutes";
+        return ['ru' => "$min " . $ru($min, 'минуту', 'минуты', 'минут'), 'pt' => "$min minutos", 'kk' => "$min минут"][$l] ?? gen_time_phrase('review.min', $min, $l) ?? "$min minutes";
     }
     $h = (int)round($min / 60);
-    return ['ru' => "$h " . $ru($h, 'час', 'часа', 'часов'), 'pt' => "$h horas", 'kk' => "$h сағат"][$l] ?? "$h hours";
+    return ['ru' => "$h " . $ru($h, 'час', 'часа', 'часов'), 'pt' => "$h horas", 'kk' => "$h сағат"][$l] ?? gen_time_phrase('review.hour', $h, $l) ?? "$h hours";
 }
 
 /**

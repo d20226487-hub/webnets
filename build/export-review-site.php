@@ -42,7 +42,7 @@ foreach (glob("$dir/*.{html,txt}", GLOB_BRACE) as $old) {
     unlink($old);
 }
 foreach (glob("$dir/*", GLOB_ONLYDIR) as $old) { // language folders of an earlier build
-    if (preg_match('/^[a-z]{2,3}$/', basename($old))) {
+    if (preg_match('/^[a-z]{2,3}(-[a-z]{2})?$/', basename($old))) {
         foreach (glob("$old/*.{html,txt}", GLOB_BRACE) as $f) {
             unlink($f);
         }

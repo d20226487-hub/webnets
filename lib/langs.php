@@ -6,7 +6,6 @@
  * as sxlang:<code> (sxlangabs:<code> for hreflang); the exporter turns them into the same page in that language.
  */
 
-const SX_LANG_NAMES = ['en' => 'English', 'ru' => 'Русский', 'kk' => 'Қазақша', 'pt' => 'Português'];
 const SX_LANG_LOOKS = ['header' => ['dropdown', 'codes', 'pills'], 'top' => ['names', 'codes', 'dropdown'], 'footer' => ['names', 'pills', 'dropdown'], 'float' => ['dropdown', 'pills']];
 
 function sx_langs(): array
@@ -99,7 +98,7 @@ function sx_lang_place(array $slots): array
 function sx_lang_links(string $html, string $pageKey, string $from, string $main, array $files, string $siteUrl): string
 {
     $dir = fn(string $c) => $c === $main ? '' : "$c/";
-    return preg_replace_callback('/(href=")sxlang(abs)?:([a-z]{2,3})"/', function ($m) use ($pageKey, $from, $main, $files, $siteUrl, $dir) {
+    return preg_replace_callback('/(href=")sxlang(abs)?:(' . SX_LANG_RE . ')"/', function ($m) use ($pageKey, $from, $main, $files, $siteUrl, $dir) {
         $c = $m[3];
         $file = $files[$c][$pageKey] ?? 'index.html';
         if ($m[2] !== '') {
