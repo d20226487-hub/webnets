@@ -5,6 +5,7 @@
  */
 
 require_once __DIR__ . '/brandfacts.php'; // the project's brand facts list
+require_once __DIR__ . '/sports.php'; // the project's sports
 
 /** Project information fields: the AI briefs of the project's sites use them to write relevant text. */
 const GEN_PROJECT_INFO = ['about', 'audience', 'tone', 'facts', 'keywords', 'avoid', 'below', 'product'];
@@ -27,6 +28,7 @@ function gen_project_info($in): array
     $out['brand_facts'] = gen_pfacts_clean($facts);
     $out['colors'] = gen_colors_clean(is_array($in) ? ($in['colors'] ?? null) : null); // brand colours, e.g. read from a screenshot of the site
     $out['logo'] = gen_logo_clean(is_array($in) ? ($in['logo'] ?? null) : null); // the brand's uploaded logo (generator/logos.php)
+    $out['sports'] = gen_sports_clean(is_array($in) ? ($in['sports'] ?? null) : null); // the sports of its sites' betting sections; null: not set
     $out['product'] = in_array($out['product'], ['casino', 'sports'], true) ? $out['product'] : 'both'; // what the project's sites are about
     $out['below'] = in_array($out['below'], ['useful', 'every'], true) ? $out['below'] : 'none';
     return $out;
@@ -68,7 +70,8 @@ function gen_project_brief(array $info, string $docs = ''): string
         'avoid' => 'Avoid',
     ];
     $filled = array_filter(array_intersect_key($info, $fields), fn($v) => $v !== '');
-    if (!$filled && $info['below'] === 'none' && $docs === '' && ($info['product'] ?? 'both') === 'both' && !array_filter($info['brand_facts'] ?? [], fn($f) => trim((string)($f['value'] ?? '')) !== '')) {
+    $sports = ($info['product'] ?? 'both') === 'casino' ? [] : ($info['sports']['pins'] ?? []);
+    if (!$filled && !$sports && $info['below'] === 'none' && $docs === '' && ($info['product'] ?? 'both') === 'both' && !array_filter($info['brand_facts'] ?? [], fn($f) => trim((string)($f['value'] ?? '')) !== '')) {
         return '';
     }
     $L = ['## Project information', ''];
@@ -100,6 +103,9 @@ function gen_project_brief(array $info, string $docs = ''): string
     }
     if (($info['product'] ?? 'both') !== 'both') {
         $L[] = '- Products: ' . ($info['product'] === 'casino' ? 'casino only (no sports betting)' : 'sports betting only (no casino)');
+    }
+    if ($sports) {
+        $L[] = '- Main sports, the most important first: ' . implode(', ', array_map(fn($s) => sx_sport_name($s, 'en'), $sports)) . '. Where a text names sports, name these first.';
     }
     if ($docs !== '') {
         if (end($L) !== '') {
@@ -138,7 +144,7 @@ function gen_job_project_brief(PDO $db, int $jobId): string
     $q = $db->prepare('SELECT p.id, p.info FROM projects p JOIN jobs j ON j.project_id = p.id WHERE j.id = ?');
     $q->execute([$jobId]);
     $p = $q->fetch() ?: ['id' => 0, 'info' => '{}'];
-    return gen_project_brief(gen_project_info(json_decode((string)$p['info'], true) ?: []), gen_pfiles_brief($db, (int)$p['id']));
+    return gen_project_brief(['sports' => gen_job_sports($db, $jobId)] + gen_project_info(json_decode((string)$p['info'], true) ?: []), gen_pfiles_brief($db, (int)$p['id']));
 }
 
 /** A built site's whole-site AI brief (system prompt and rebuild brief in one document), or null when it is not built. */

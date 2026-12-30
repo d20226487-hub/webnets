@@ -9,7 +9,7 @@ function gen_ui_version(): string
     static $v = null;
     if ($v === null) {
         $sig = '';
-        foreach (['index.php', 'docs.html', 'markets.js', 'languages.js', 'slots.js', 'types.js', 'docs.js'] as $f) {
+        foreach (['index.php', 'docs.html', 'markets.js', 'languages.js', 'slots.js', 'sports.js', 'types.js', 'docs.js'] as $f) {
             $p = __DIR__ . "/$f";
             $sig .= $f . (is_file($p) ? filemtime($p) . ':' . filesize($p) : '-') . '|';
         }

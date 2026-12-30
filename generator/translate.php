@@ -172,13 +172,16 @@ function gen_tr_apply(array $cfg, array $tr): array
 function gen_site_lang_configs(array $site, array $cfg, array $langs): array
 {
     $plan = is_array($site['plan']) ? $site['plan'] : (json_decode($site['plan'], true) ?: []);
+    require_once __DIR__ . '/sports.php';
     $out = $warn = [];
     foreach (array_slice($langs, 1, null, true) as $c => $mk) {
         $tr = $plan['tr'][$c] ?? null;
         if (!$tr) {
             continue;
         }
-        [$a, $miss] = gen_tr_apply($cfg, $tr);
+        [$bare, $words] = gen_sports_lang($cfg, $c); // the sports sections' own wording is there in every language
+        [$a, $miss] = gen_tr_apply($bare, $tr);
+        $a = gen_sports_put($a, $words);
         $a['locale'] = $c;
         $a['rules_market'] = $mk;
         if (sx_lang_base($c) !== 'ru' && isset($a['content'])) { // odds columns: «П1 / П2» is Russian notation

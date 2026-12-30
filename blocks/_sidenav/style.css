@@ -44,6 +44,9 @@
 .sx-sidenav--cards nav a[aria-current] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
 
 .sx-sidenav__page > main .sx-container { max-width: none; padding-inline: clamp(16px, 3vw, 36px); } /* text never touches the edge of a coloured section */
+@media (max-width: 640px) { /* card rows run to the screen edges: as far as this padding, not further */
+  .sx-sidenav__page > main .sx-swipe { margin-inline: calc(-1 * clamp(16px, 3vw, 36px)); padding-inline: clamp(16px, 3vw, 36px); scroll-padding-inline: clamp(16px, 3vw, 36px); }
+}
 .sx-sidenav__page > main > section:first-child, .sx-sidenav__page > main > section:first-child > * { border-radius: var(--r-lg); }
 /* phones: the header's menu (☰) holds the sidebar, so the content gets the full width; a one-page site without a
    phone menu (--inline) shows the sidebar as a panel under the content instead, links in two columns */

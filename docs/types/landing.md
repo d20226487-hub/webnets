@@ -65,7 +65,7 @@ Order: frame top → header → **top zone** → **middle zone** (seeded order) 
 | hero | hero | required, first | split, centered, scoreboard\*, stat-led, full-bleed | \*sports markets only |
 | trust | trust-bar | required | strip, badges | Values from brand + market only |
 | features | features | required, middle | grid, rows, bento | 3–4 items |
-| showcase | showcase | optional, middle | odds-board\*, game-strip† | \*sports, †casino markets only; never right after hero |
+| showcase | showcase | optional, middle | odds-board\*, sport-tiles / mosaic / rail / index / split / tabs / rows / icons\*, game-strip† | \*sports, †casino markets only; never right after hero |
 | steps | steps | required, middle | row, timeline | Exactly 3 steps; carries the mid CTA |
 | payments | payments | optional, middle | table, tiles | Always after features; methods must exist in the market |
 | faq | faq | required, bottom | accordion, columns | 4–6 Q&As; emits FAQPage JSON-LD |

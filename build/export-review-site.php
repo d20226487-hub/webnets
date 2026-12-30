@@ -254,6 +254,7 @@ foreach ($langPages as $code => $pages) {
         echo "dist/review/{$base['id']}/$code/{$p['file']}\n";
     }
 }
+sx_sport_files_copy($dir); // the sport pictures its pages show, in its img/ folder
 if ($out) {
     exit(0);
 }

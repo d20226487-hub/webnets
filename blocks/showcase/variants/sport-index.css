@@ -1,0 +1,15 @@
+.sx-showcase--sport-index { container-type: inline-size; }
+.sx-showcase__sindex { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-5); }
+.sx-showcase__sindex > li { grid-column: span var(--w); min-width: 0; padding-block-start: var(--sp-3); border-block-start: 2px solid var(--c-accent); }
+.sx-showcase__sindex h3 { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-2); }
+.sx-showcase__sindex h3 .sx-icon { color: var(--c-accent); }
+.sx-showcase__sindex ul { display: grid; gap: 6px; margin-block-start: var(--sp-3); font-size: var(--fs-0); color: var(--c-muted); }
+@container (max-width: 960px) {
+  .sx-showcase__sindex { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sx-showcase__sindex > li { grid-column: span 1; }
+  .sx-showcase__sindex > li:first-child:nth-last-child(odd) { grid-column: span 2; }
+}
+@container (max-width: 640px) {
+  .sx-showcase__sindex { gap: var(--sp-5) var(--sp-4); }
+  .sx-showcase__sindex h3 { font-size: var(--fs-1); }
+}

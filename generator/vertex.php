@@ -14,6 +14,10 @@ const GEN_VERTEX_MODELS = ['gemini-2.5-flash', 'gemini-2.5-pro', 'claude-sonnet-
 const GEN_VERTEX_TASKS = ['text' => 'Site texts', 'facts' => 'Brand facts and texts', 'offers' => '«Fill from the project» (offers)',
     'translate' => 'Translations', 'language' => 'New languages', 'colors' => 'Brand colours', 'assist' => 'AI assistant'];
 
+/** The model that draws pictures, and its prices in USD per 1M tokens (Google's list, 2026-12-30; a 1K picture is 1,120 tokens, about $0.034). */
+const GEN_VERTEX_PICTURE_MODEL = 'gemini-nano-banana-3';
+const GEN_VERTEX_PICTURE_PRICE = ['in' => 1.5, 'out' => 30];
+
 /** The model for a task: its own when set in Settings, else the main one. */
 function gen_vertex_model(array $s, ?string $kind = null): string
 {
@@ -220,6 +224,20 @@ function gen_vertex_prepare(string $prompt, string $system, bool $json, int $max
     return ['url' => $url, 'body' => json_encode($body, JSON_UNESCAPED_UNICODE), 'model' => $model, 'claude' => $claude, 'max' => $maxTokens];
 }
 
+/** A picture request, for gen_vertex_many(): $picture = ['ratio' => '3:2', 'size' => '1K'], and 'image' => ['mime', 'data' => base64] for a picture to follow or edit. The answer is ['mime', 'bytes', …]. */
+function gen_vertex_prepare_picture(string $prompt, array $picture, array $s): array
+{
+    if (!gen_vertex_ready($s)) {
+        throw new RuntimeException('Vertex AI is not connected. Add an API key or a service account in Settings → Vertex AI.');
+    }
+    $model = GEN_VERTEX_PICTURE_MODEL;
+    $url = 'https://aiplatform.googleapis.com/v1/' . ($s['mode'] === 'sa' ? "projects/{$s['project_id']}/locations/global/" : '') . "publishers/google/models/$model:generateContent"
+        . ($s['mode'] === 'sa' ? '' : '?key=' . rawurlencode($s['api_key']));
+    $body = ['contents' => [['role' => 'user', 'parts' => array_merge(isset($picture['image']) ? [['inlineData' => ['mimeType' => $picture['image']['mime'], 'data' => $picture['image']['data']]]] : [], [['text' => $prompt]])]],
+        'generationConfig' => ['responseModalities' => ['TEXT', 'IMAGE'], 'imageConfig' => ['aspectRatio' => $picture['ratio'] ?? '3:2', 'imageSize' => $picture['size'] ?? '1K']]];
+    return ['url' => $url, 'body' => json_encode($body, JSON_UNESCAPED_UNICODE), 'model' => $model, 'claude' => false, 'max' => null, 'picture' => true];
+}
+
 /** A finished response as the result, recording its usage; throws for an error or an unusable answer. */
 function gen_vertex_parse(int $code, string $out, array $prep, array $meta): array
 {
@@ -243,6 +261,10 @@ function gen_vertex_parse(int $code, string $out, array $prep, array $meta): arr
         $u = $r['usageMetadata'] ?? [];
         $in = (int)($u['promptTokenCount'] ?? 0);
         $outTok = (int)($u['candidatesTokenCount'] ?? 0) + (int)($u['thoughtsTokenCount'] ?? 0); // thinking is billed as output
+        if (!empty($prep['picture'])) { // the picture has the output price; thinking and text cost a quarter of it, counted here as a quarter of the tokens
+            $pic = array_sum(array_map(fn($x) => ($x['modality'] ?? '') === 'IMAGE' ? (int)($x['tokenCount'] ?? 0) : 0, $u['candidatesTokensDetails'] ?? [])) ?: min($outTok, 1120);
+            $outTok = $pic + (int)round(max(0, $outTok - $pic) / 4);
+        }
         $cached = (int)($u['cachedContentTokenCount'] ?? 0); // input Gemini read from its cache (a repeated start of the request)
         if (!$in && !$outTok && !empty($u['totalTokenCount'])) {
             $in = (int)$u['totalTokenCount'];
@@ -251,6 +273,14 @@ function gen_vertex_parse(int $code, string $out, array $prep, array $meta): arr
         $finish = (string)($c['finishReason'] ?? '');
     }
     gen_usage_record($meta, $model, $in, $outTok, $cached); // billed even when the answer is unusable below
+    if (!empty($prep['picture'])) {
+        foreach ($c['content']['parts'] ?? [] as $p) {
+            if (!empty($p['inlineData']['data']) && empty($p['thought'])) {
+                return ['mime' => $p['inlineData']['mimeType'] ?? 'image/png', 'bytes' => base64_decode($p['inlineData']['data']), 'model' => $model, 'input' => $in, 'output' => $outTok];
+            }
+        }
+        throw new RuntimeException("Vertex AI ($model) returned no picture" . ($finish !== '' ? " (finish reason $finish)" : '') . '.');
+    }
     if ($text === '' && $finish !== '') {
         throw new RuntimeException("Vertex AI ($model) returned no text (finish reason $finish).");
     }
@@ -276,7 +306,7 @@ function gen_vertex_many(array $calls, ?array $s = null, ?array $lim = null, ?ca
     $queue = [];
     foreach ($calls as $key => $c) {
         try {
-            $queue[] = ['key' => $key, 'prep' => gen_vertex_prepare($c['prompt'], $c['system'] ?? '', !empty($c['json']), (int)($c['max'] ?? 16384), $s, $c['image'] ?? null, $c['meta']['kind'] ?? null, !empty($c['meta']['quick'])), 'meta' => $c['meta'] ?? [], 'try' => 1, 'at' => 0.0];
+            $queue[] = ['key' => $key, 'prep' => isset($c['picture']) ? gen_vertex_prepare_picture($c['prompt'], $c['picture'], $s) : gen_vertex_prepare($c['prompt'], $c['system'] ?? '', !empty($c['json']), (int)($c['max'] ?? 16384), $s, $c['image'] ?? null, $c['meta']['kind'] ?? null, !empty($c['meta']['quick'])), 'meta' => $c['meta'] ?? [], 'try' => 1, 'at' => 0.0];
         } catch (Throwable $e) {
             $results[$key] = $e;
         }
@@ -409,7 +439,7 @@ function gen_vertex_prices(): array
 /** The cost of a call in USD, or null when the model has no price. */
 function gen_usage_cost(string $model, int $in, int $out, ?array $prices = null, int $cached = 0): ?float
 {
-    $p = ($prices ?? gen_vertex_prices())[$model] ?? null;
+    $p = ($prices ?? gen_vertex_prices())[$model] ?? ($model === GEN_VERTEX_PICTURE_MODEL ? GEN_VERTEX_PICTURE_PRICE : null);
     if (!$p || (!isset($p['in']) && !isset($p['out']))) {
         return null;
     }

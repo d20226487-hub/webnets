@@ -4,7 +4,7 @@
     "name": "sx/showcase",
     "title": "SX Product Showcase",
     "category": "sx-conversion",
-    "description": "Shows the product instead of describing it: an odds board (sports) or game strip (casino).",
+    "description": "Shows the product instead of describing it: the sports with their leagues (eight designs), an odds board, or a game strip (casino).",
     "acf": {
         "mode": "preview",
         "renderCallback": "sx_acf_render"
@@ -17,20 +17,45 @@
         "role": "content",
         "variants": [
             "odds-board",
-            "game-strip"
+            "game-strip",
+            "sport-tiles",
+            "sport-mosaic",
+            "sport-rail",
+            "sport-index",
+            "sport-split",
+            "sport-tabs",
+            "sport-rows",
+            "sport-icons"
         ],
         "variant_requires": {
             "odds-board": "sports",
             "match-list": "sports",
-            "game-strip": "casino"
+            "game-strip": "casino",
+            "sport-tiles": "sports",
+            "sport-mosaic": "sports",
+            "sport-rail": "sports",
+            "sport-index": "sports",
+            "sport-split": "sports",
+            "sport-tabs": "sports",
+            "sport-rows": "sports",
+            "sport-icons": "sports"
         },
         "variant_shows": {
             "odds-board": "rows",
-            "game-strip": "tiles"
+            "game-strip": "tiles",
+            "sport-tiles": "sports",
+            "sport-mosaic": "sports",
+            "sport-rail": "sports",
+            "sport-index": "sports",
+            "sport-split": "sports",
+            "sport-tabs": "sports",
+            "sport-rows": "sports",
+            "sport-icons": "sports"
         },
         "default_variant": "odds-board",
         "guardrails": [
             "Odds and fixtures are illustrations; the note saying so is required.",
+            "Sport designs show the sports in \"sports\" (library ids, brands/sports/) with their leagues; no matches, prices or counts.",
             "Never placed directly after the hero (blueprint order rule)."
         ]
     }

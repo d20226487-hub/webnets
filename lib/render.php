@@ -16,6 +16,7 @@ require_once __DIR__ . '/art.php';
 require_once __DIR__ . '/reviews.php';
 require_once __DIR__ . '/casinos.php';
 require_once __DIR__ . '/news.php';
+require_once __DIR__ . '/sports.php';
 
 final class SX
 {

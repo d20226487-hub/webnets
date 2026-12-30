@@ -1,5 +1,405 @@
 {
     "texts": {
+        "bet:both_score": {
+            "t": "Ambos equipos marcan",
+            "s": "2081649ef8",
+            "by": "ai"
+        },
+        "bet:corners_cards": {
+            "t": "Córners y tarjetas",
+            "s": "1a945087b2",
+            "by": "ai"
+        },
+        "bet:correct_score": {
+            "t": "Resultado exacto",
+            "s": "75c637f185",
+            "by": "ai"
+        },
+        "bet:double_chance": {
+            "t": "Doble oportunidad",
+            "s": "1978994ba3",
+            "by": "ai"
+        },
+        "bet:exact_order": {
+            "t": "Orden exacto",
+            "s": "1f8b5d9791",
+            "by": "ai"
+        },
+        "bet:fastest_lap": {
+            "t": "Vuelta más rápida",
+            "s": "eb7a3413b9",
+            "by": "ai"
+        },
+        "bet:fight_winner": {
+            "t": "Ganador de la pelea",
+            "s": "f2144cb49e",
+            "by": "ai"
+        },
+        "bet:first_try": {
+            "t": "Anotador del primer try",
+            "s": "5c5162254b",
+            "by": "ai"
+        },
+        "bet:goalscorer": {
+            "t": "Goleador",
+            "s": "61071463f8",
+            "by": "ai"
+        },
+        "bet:half_time": {
+            "t": "Resultado del primer tiempo",
+            "s": "0febb9ed70",
+            "by": "ai"
+        },
+        "bet:handicap": {
+            "t": "Hándicap",
+            "s": "7cafc74d0d",
+            "by": "ai"
+        },
+        "bet:head_to_head": {
+            "t": "Mano a mano",
+            "s": "a611a8bfbb",
+            "by": "ai"
+        },
+        "bet:map_handicap": {
+            "t": "Hándicap de mapas",
+            "s": "6ca5b1bb85",
+            "by": "ai"
+        },
+        "bet:map_winner": {
+            "t": "Ganador del mapa",
+            "s": "14196b483c",
+            "by": "ai"
+        },
+        "bet:match_result": {
+            "t": "Resultado del partido (1X2)",
+            "s": "6302d44872",
+            "by": "ai"
+        },
+        "bet:match_winner": {
+            "t": "Ganador del partido",
+            "s": "0ac289e4f2",
+            "by": "ai"
+        },
+        "bet:outright": {
+            "t": "Ganador del torneo",
+            "s": "8c8c2c2816",
+            "by": "ai"
+        },
+        "bet:period_winner": {
+            "t": "Resultado del período",
+            "s": "7f88eef9b4",
+            "by": "ai"
+        },
+        "bet:player_points": {
+            "t": "Puntos del jugador",
+            "s": "ca315a1c11",
+            "by": "ai"
+        },
+        "bet:point_spread": {
+            "t": "Hándicap de puntos",
+            "s": "317ac4ed6b",
+            "by": "ai"
+        },
+        "bet:qualifying": {
+            "t": "Ganador de la clasificación",
+            "s": "776bb334e3",
+            "by": "ai"
+        },
+        "bet:quarter_winner": {
+            "t": "Ganador del cuarto",
+            "s": "a33d5a5473",
+            "by": "ai"
+        },
+        "bet:race_winner": {
+            "t": "Ganador de la carrera",
+            "s": "c084de8fb4",
+            "by": "ai"
+        },
+        "bet:round_betting": {
+            "t": "Round ganador",
+            "s": "2a484d7312",
+            "by": "ai"
+        },
+        "bet:run_line": {
+            "t": "Línea de carreras",
+            "s": "a7a99d9297",
+            "by": "ai"
+        },
+        "bet:set_handicap": {
+            "t": "Hándicap de sets",
+            "s": "c36c0063f2",
+            "by": "ai"
+        },
+        "bet:set_score": {
+            "t": "Resultado por sets",
+            "s": "7f1783466a",
+            "by": "ai"
+        },
+        "bet:top_batter": {
+            "t": "Mejor bateador",
+            "s": "752ccd87cc",
+            "by": "ai"
+        },
+        "bet:top_three": {
+            "t": "Entre los 3 primeros",
+            "s": "77ef9fc4f2",
+            "by": "ai"
+        },
+        "bet:total_180s": {
+            "t": "Total de 180s",
+            "s": "a3dd6ff45f",
+            "by": "ai"
+        },
+        "bet:total_games": {
+            "t": "Total de games",
+            "s": "16d2f94a63",
+            "by": "ai"
+        },
+        "bet:total_goals": {
+            "t": "Total de goles",
+            "s": "95e385378a",
+            "by": "ai"
+        },
+        "bet:total_maps": {
+            "t": "Total de mapas",
+            "s": "88d1772069",
+            "by": "ai"
+        },
+        "bet:total_points": {
+            "t": "Total de puntos",
+            "s": "a9b5e6a62c",
+            "by": "ai"
+        },
+        "bet:total_rounds": {
+            "t": "Total de rounds",
+            "s": "221a000e66",
+            "by": "ai"
+        },
+        "bet:total_runs": {
+            "t": "Total de carreras",
+            "s": "2a503af1aa",
+            "by": "ai"
+        },
+        "bet:win_method": {
+            "t": "Método de victoria",
+            "s": "67c558d767",
+            "by": "ai"
+        },
+        "bet:winning_margin": {
+            "t": "Margen de victoria",
+            "s": "226f746767",
+            "by": "ai"
+        },
+        "league:acapulco": {
+            "t": "Abierto Mexicano (Acapulco)",
+            "s": "bd2edd9c45",
+            "by": "ai"
+        },
+        "league:australian-open": {
+            "t": "Abierto de Australia",
+            "s": "49072a096d",
+            "by": "ai"
+        },
+        "league:badminton-worlds": {
+            "t": "Campeonato Mundial de Bádminton",
+            "s": "f8e48c7a1c",
+            "by": "ai"
+        },
+        "league:basketball-world-cup": {
+            "t": "Copa Mundial de Básquetbol FIBA",
+            "s": "0a39596793",
+            "by": "ai"
+        },
+        "league:cev-champions-league": {
+            "t": "Liga de Campeones CEV",
+            "s": "50b371c417",
+            "by": "ai"
+        },
+        "league:champions-league": {
+            "t": "Liga de Campeones de la UEFA",
+            "s": "2bebb389e6",
+            "by": "ai"
+        },
+        "league:cricket-world-cup": {
+            "t": "Copa Mundial de Críquet de la ICC",
+            "s": "38eb89b8ce",
+            "by": "ai"
+        },
+        "league:cs2-major": {
+            "t": "Major de Counter-Strike 2",
+            "s": "ea9d7d3197",
+            "by": "ai"
+        },
+        "league:davis-cup": {
+            "t": "Copa Davis",
+            "s": "bf3fbd875c",
+            "by": "ai"
+        },
+        "league:ehf-champions-league": {
+            "t": "Liga de Campeones de la EHF",
+            "s": "6861c75501",
+            "by": "ai"
+        },
+        "league:euroleague": {
+            "t": "Euroliga",
+            "s": "cabfda2648",
+            "by": "ai"
+        },
+        "league:europa-league": {
+            "t": "Liga Europa de la UEFA",
+            "s": "90a8473ac2",
+            "by": "ai"
+        },
+        "league:f1-constructors": {
+            "t": "Campeonato de Constructores de F1",
+            "s": "bc825829d2",
+            "by": "ai"
+        },
+        "league:f1-drivers": {
+            "t": "Campeonato de Pilotos de F1",
+            "s": "fa3d72da83",
+            "by": "ai"
+        },
+        "league:futsal-champions-league": {
+            "t": "Liga de Campeones de Futsal de la UEFA",
+            "s": "a0c0238c94",
+            "by": "ai"
+        },
+        "league:futsal-kz": {
+            "t": "Campeonato de Futsal de Kazajistán",
+            "s": "e28f476237",
+            "by": "ai"
+        },
+        "league:futsal-world-cup": {
+            "t": "Copa Mundial de Futsal de la FIFA",
+            "s": "ddd21eabcc",
+            "by": "ai"
+        },
+        "league:gp-australia": {
+            "t": "Gran Premio de Australia",
+            "s": "c9d03f0e75",
+            "by": "ai"
+        },
+        "league:gp-mexico": {
+            "t": "Gran Premio de la Ciudad de México",
+            "s": "fc41a1a861",
+            "by": "ai"
+        },
+        "league:gp-monaco": {
+            "t": "Gran Premio de Mónaco",
+            "s": "f92249c692",
+            "by": "ai"
+        },
+        "league:gp-sao-paulo": {
+            "t": "Gran Premio de São Paulo",
+            "s": "8e571d306e",
+            "by": "ai"
+        },
+        "league:handball-worlds": {
+            "t": "Campeonato Mundial de Handball",
+            "s": "7b3022906b",
+            "by": "ai"
+        },
+        "league:ibf": {
+            "t": "Peleas por el título FIB",
+            "s": "0633ed013e",
+            "by": "ai"
+        },
+        "league:ice-hockey-worlds": {
+            "t": "Campeonato Mundial IIHF",
+            "s": "db2e199d76",
+            "by": "ai"
+        },
+        "league:kpl": {
+            "t": "Liga Premier de Kazajistán",
+            "s": "f058ac5107",
+            "by": "ai"
+        },
+        "league:lol-worlds": {
+            "t": "Worlds de League of Legends",
+            "s": "fee4ff844f",
+            "by": "ai"
+        },
+        "league:pdc-worlds": {
+            "t": "Campeonato Mundial de la PDC",
+            "s": "68d0a267dd",
+            "by": "ai"
+        },
+        "league:rpl": {
+            "t": "Liga Premier de Rusia",
+            "s": "291f43b73c",
+            "by": "ai"
+        },
+        "league:rugby-world-cup": {
+            "t": "Copa Mundial de Rugby",
+            "s": "4627a1defd",
+            "by": "ai"
+        },
+        "league:six-nations": {
+            "t": "Torneo de las Seis Naciones",
+            "s": "6c79393530",
+            "by": "ai"
+        },
+        "league:sudamericana": {
+            "t": "Copa Sudamericana",
+            "s": "92527dbd7c",
+            "by": "ai"
+        },
+        "league:superleague-ru": {
+            "t": "Superliga de Rusia",
+            "s": "74d3ba90e8",
+            "by": "ai"
+        },
+        "league:t20-world-cup": {
+            "t": "Copa Mundial T20 de la ICC",
+            "s": "c1938c1068",
+            "by": "ai"
+        },
+        "league:table-tennis-worlds": {
+            "t": "Campeonato Mundial de Tenis de Mesa",
+            "s": "77777ce40d",
+            "by": "ai"
+        },
+        "league:vnl": {
+            "t": "Liga de Naciones de Voleibol",
+            "s": "00ba96da31",
+            "by": "ai"
+        },
+        "league:volleyball-world-cup": {
+            "t": "Copa del Mundo de Voleibol",
+            "s": "f414e2d999",
+            "by": "ai"
+        },
+        "league:wba": {
+            "t": "Peleas por el título AMB",
+            "s": "f6f4b733de",
+            "by": "ai"
+        },
+        "league:wbc": {
+            "t": "Peleas por el título CMB",
+            "s": "cc2f5a361e",
+            "by": "ai"
+        },
+        "league:wbo": {
+            "t": "Peleas por el título OMB",
+            "s": "d75a9915fa",
+            "by": "ai"
+        },
+        "league:world-baseball-classic": {
+            "t": "Clásico Mundial de Béisbol",
+            "s": "02eaac1253",
+            "by": "ai"
+        },
+        "league:world-cup": {
+            "t": "Copa Mundial de la FIFA",
+            "s": "c400c6c244",
+            "by": "ai"
+        },
+        "league:world-series": {
+            "t": "Serie Mundial",
+            "s": "fdae85936c",
+            "by": "ai"
+        },
         "phrase:and": {
             "t": " y ",
             "s": "0060636b44",
@@ -223,6 +623,106 @@
         "slug:review": {
             "t": "resenas/{item}",
             "s": "07c89d6930",
+            "by": "ai"
+        },
+        "sport:american-football": {
+            "t": "Fútbol americano",
+            "s": "1e55a651ed",
+            "by": "ai"
+        },
+        "sport:aussie-rules": {
+            "t": "Fútbol australiano",
+            "s": "86cc1be432",
+            "by": "ai"
+        },
+        "sport:badminton": {
+            "t": "Bádminton",
+            "s": "3d949aba53",
+            "by": "ai"
+        },
+        "sport:baseball": {
+            "t": "Béisbol",
+            "s": "ea94a7ff1f",
+            "by": "ai"
+        },
+        "sport:basketball": {
+            "t": "Básquet",
+            "s": "c71a18083d",
+            "by": "ai"
+        },
+        "sport:boxing": {
+            "t": "Boxeo",
+            "s": "19bf99f6ab",
+            "by": "ai"
+        },
+        "sport:cricket": {
+            "t": "Críquet",
+            "s": "a90edc84fa",
+            "by": "ai"
+        },
+        "sport:darts": {
+            "t": "Dardos",
+            "s": "676ff0cc57",
+            "by": "ai"
+        },
+        "sport:esports": {
+            "t": "Esports",
+            "s": "4465677b82",
+            "by": "ai"
+        },
+        "sport:football": {
+            "t": "Fútbol",
+            "s": "449a5f6d01",
+            "by": "ai"
+        },
+        "sport:formula-1": {
+            "t": "Fórmula 1",
+            "s": "5442cf16fe",
+            "by": "ai"
+        },
+        "sport:futsal": {
+            "t": "Futsal",
+            "s": "24561af4a4",
+            "by": "ai"
+        },
+        "sport:handball": {
+            "t": "Handball",
+            "s": "b49b2084a9",
+            "by": "ai"
+        },
+        "sport:horse-racing": {
+            "t": "Carreras de caballos",
+            "s": "9f16c1ebf1",
+            "by": "ai"
+        },
+        "sport:ice-hockey": {
+            "t": "Hockey sobre hielo",
+            "s": "3d7f6595bc",
+            "by": "ai"
+        },
+        "sport:mma": {
+            "t": "MMA",
+            "s": "0374745b8a",
+            "by": "ai"
+        },
+        "sport:rugby": {
+            "t": "Rugby",
+            "s": "ea9d8d12fe",
+            "by": "ai"
+        },
+        "sport:table-tennis": {
+            "t": "Tenis de mesa",
+            "s": "a60f5b89e1",
+            "by": "ai"
+        },
+        "sport:tennis": {
+            "t": "Tenis",
+            "s": "0c493d20a1",
+            "by": "ai"
+        },
+        "sport:volleyball": {
+            "t": "Vóley",
+            "s": "c26e2589e2",
             "by": "ai"
         },
         "string:age_gate.body": {
@@ -2383,6 +2883,71 @@
         "tagline:zhivoystol": {
             "t": "Reseñas de casino en vivo.",
             "s": "325c3ee29d",
+            "by": "ai"
+        },
+        "string:showcase.sports_leagues": {
+            "t": "Ligas",
+            "s": "adca0dda04",
+            "by": "ai"
+        },
+        "string:showcase.sports_bets": {
+            "t": "Tipos de apuesta",
+            "s": "b13f20a680",
+            "by": "ai"
+        },
+        "string:showcase.sports_eyebrow_1": {
+            "t": "Deportes",
+            "s": "918e180e06",
+            "by": "ai"
+        },
+        "string:showcase.sports_eyebrow_2": {
+            "t": "Apuestas deportivas",
+            "s": "8ccd6196c4",
+            "by": "ai"
+        },
+        "string:showcase.sports_eyebrow_3": {
+            "t": "Ligas y torneos",
+            "s": "6c96180f67",
+            "by": "ai"
+        },
+        "string:showcase.sports_title_1": {
+            "t": "Deportes populares",
+            "s": "cfd94545f2",
+            "by": "ai"
+        },
+        "string:showcase.sports_title_2": {
+            "t": "En qué se puede apostar",
+            "s": "bbeae59414",
+            "by": "ai"
+        },
+        "string:showcase.sports_title_3": {
+            "t": "Deportes y ligas en un solo lugar",
+            "s": "2bb44a7276",
+            "by": "ai"
+        },
+        "string:showcase.sports_title_4": {
+            "t": "Elige tu deporte",
+            "s": "449c323d70",
+            "by": "ai"
+        },
+        "string:showcase.sports_title_5": {
+            "t": "Deportes disponibles para apostar",
+            "s": "9456c644e1",
+            "by": "ai"
+        },
+        "string:showcase.sports_note_1": {
+            "t": "La lista de ligas cambia según la temporada.",
+            "s": "cb84d7b6d7",
+            "by": "ai"
+        },
+        "string:showcase.sports_note_2": {
+            "t": "Esta es una selección; la lista completa está en la sección de apuestas.",
+            "s": "143d9a4c72",
+            "by": "ai"
+        },
+        "string:showcase.sports_note_3": {
+            "t": "Algunas ligas solo están disponibles durante su temporada.",
+            "s": "03a51770e4",
             "by": "ai"
         }
     },

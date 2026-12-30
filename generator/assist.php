@@ -31,7 +31,7 @@ function gen_assist_system(PDO $db, array $site, array $cfg, array $job): string
         $q->execute([(int)$job['project_id']]);
         $info = gen_project_info(json_decode((string)$q->fetchColumn(), true) ?: []);
         $q->closeCursor();
-        $project = gen_project_brief(['below' => 'none'] + $info, gen_pfiles_brief($db, (int)$job['project_id']));
+        $project = gen_project_brief(['below' => 'none'] + (empty($site['job_id']) ? [] : ['sports' => gen_job_sports($db, (int)$site['job_id'])]) + $info, gen_pfiles_brief($db, (int)$job['project_id']));
         $project = preg_replace('/\n### Text below sections.*$/s', '', $project);
     }
     $bid = $site['brand'] ?: (($cfg['promote'] ?? false) ? ($cfg['featured'] ?? null) : null); // a ranking site: the brand it promotes

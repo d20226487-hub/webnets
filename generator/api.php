@@ -377,6 +377,48 @@ try {
         }
         gen_tr_spawn((int)$seg[1]);
         gen_json(['ok' => true, 'sites' => count($todo)]);
+    } elseif ($path === 'sports' && $method === 'GET') { // the sports library (lib/sports.php) as a market's site would show it
+        require_once __DIR__ . '/sports.php';
+        $markets = [];
+        foreach (glob("$GEN_ROOT/markets/*.json") as $f) {
+            $markets[basename($f, '.json')] = json_decode((string)file_get_contents($f), true) ?: [];
+        }
+        $m = isset($markets[$_GET['market'] ?? '']) ? (string)$_GET['market'] : (string)(array_keys($markets)[0] ?? '');
+        $all = sx_languages();
+        $loc = $markets[$m]['locales'] ?? ['en'];
+        $l = isset($all[$_GET['lang'] ?? '']) ? (string)$_GET['lang'] : (string)($markets[$m]['locales'][0] ?? 'en');
+        $sports = [];
+        foreach (sx_sports($m) as $id => $s) {
+            $sports[] = ['id' => $id, 'name' => sx_sport_name($id, $l, $m), 'outcomes' => $s['outcomes'], 'leagues' => sx_sport_leagues($id, $l, $m), 'edit' => gen_sport_leagues_edit($id, $m, $loc), 'bets' => array_values(sx_sport_bets($id, $l)),
+                'pictures' => array_map(fn($n, $p) => ['name' => $n, 'v' => filemtime((string)sx_sport_picture_file($n))] + $p, array_keys($pics = sx_sport_pictures($id)), $pics),
+                'icons' => ['outline' => sx_sport_glyph($id, 'outline'), 'rounded' => sx_sport_glyph($id, 'rounded'), 'filled' => sx_sport_glyph($id, 'filled')]];
+        }
+        gen_json(['market' => $m, 'lang' => $l, 'locales' => array_map(fn($k) => [(string)$k, sx_lang_native((string)$k)], $loc), 'sports' => $sports, 'markets' => array_map(fn($k) => [(string)$k, $markets[$k]['name'] ?? $k], array_keys($markets)),
+            'langs' => array_map(fn($k) => [(string)$k, sx_lang_native((string)$k)], array_keys($all))]);
+    } elseif ($path === 'sports/form') { // the sport settings form: the sports in a market's order; POST: also example draws of the settings
+        require_once __DIR__ . '/sports.php';
+        $in = $method === 'POST' ? gen_body() : $_GET;
+        $m = is_string($in['market'] ?? null) && preg_match('/^[a-z]{2,8}$/', $in['market']) ? $in['market'] : '';
+        $set = gen_sports_clean($in['sports'] ?? null) ?? GEN_SPORTS_DEFAULT;
+        gen_json(['sports' => gen_sports_form($m, ($in['lang'] ?? '') === 'en' ? 'en' : 'ru'), 'default' => GEN_SPORTS_DEFAULT, 'examples' => array_map(fn($k) => gen_sports_draw($set, $m, "example-$k"), [1, 2, 3])]);
+    } elseif ($path === 'sports/leagues' && $method === 'POST') { // a market's leagues of a sport; leagues null: the library's again
+        require_once __DIR__ . '/sports.php';
+        $in = gen_body();
+        try {
+            gen_sport_leagues_save((string)($in['market'] ?? ''), (string)($in['sport'] ?? ''), is_array($in['leagues'] ?? null) ? $in['leagues'] : null);
+            gen_json(['ok' => true]);
+        } catch (InvalidArgumentException $e) {
+            gen_json(['error' => $e->getMessage()], 422);
+        }
+    } elseif ($seg[0] === 'sports' && ($seg[1] ?? '') === 'img' && isset($seg[2]) && $method === 'GET') { // a sport's picture; ?s=1: half size
+        $f = sx_sport_picture_file(preg_replace('/\.webp$/', '', $seg[2]), !empty($_GET['s']));
+        if (!$f) {
+            gen_json(['error' => 'No such picture.'], 404);
+            return;
+        }
+        header('Content-Type: image/webp');
+        header('Cache-Control: public, max-age=604800');
+        readfile($f);
     } elseif ($path === 'slots' && $method === 'GET') { // the slot library (generator/slots.php)
         require_once __DIR__ . '/slots.php';
         $lib = json_decode((string)@file_get_contents(gen_slots_dir() . '/library.json'), true) ?: [];
@@ -838,6 +880,10 @@ function gen_job_input(array $b): array
     [$slots, $slotErr] = gen_slots_input($b['slots'] ?? null); // the slots of casino game strips: how many and which
     if ($slots) {
         $spec['slots'] = $slots;
+    }
+    require_once __DIR__ . '/sports.php';
+    if ($sports = gen_sports_clean($b['sports'] ?? null)) { // the job's own sports; without them, the project's
+        $spec['sports'] = $sports;
     }
     [$langs, $langErr] = gen_job_langs_input((array)($b['langs'] ?? []));
     if ($langs) { // a multi-language job: its market is the main language's

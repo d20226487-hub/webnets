@@ -3,7 +3,7 @@
  * Languages: the built-in ones (i18n/strings.json) and the ones added in the generator (i18n/added/<code>.json, page
  * «Languages»). An added file: {code, name, native, note, glossary, texts: {<id>: {t, s, by, flag}}}, ids being
  * "string:<strings.json key>", "phrase:<key>" (sentences written from brand facts), "tagline:<publisher>",
- * "signature:<provider>" and "slug:<page>". A built-in language may have a file too: its missing or edited texts.
+ * "signature:<provider>", "slug:<page>", "sport:<id>", "league:<id>" and "bet:<id>". A built-in language may have a file too: its missing or edited texts.
  *
  * A variation is a language as one country writes it: code <language>-<country> in lower case (es-mx, tag es-MX). A text
  * it does not have is its parent language's.

@@ -2,7 +2,7 @@
 /**
  * Languages: adding a language and translating every built-in text into it with Vertex AI (Settings → Languages).
  * What is translated: the blocks' texts (i18n/strings.json, one-word labels included), the sentences written from brand
- * facts, the publishers' and studios' lines, the ranking sites' page addresses; and, for each market the language is
+ * facts, the publishers' and studios' lines, the names in the sports library, the ranking sites' page addresses; and, for each market the language is
  * added to, that market's compliance texts. The results: i18n/added/<code>.json (lib/langdata.php) and markets/<id>.json.
  *
  * A run (generator/langjob.php, one at a time): 1. key terms, so every batch uses the same words; 2. the texts in batches,
@@ -119,6 +119,18 @@ function gen_lang_sources(): array
     }
     foreach (sx_json("$GEN_ROOT/brands/providers.json") as $id => $p) {
         $add("signature:$id", is_array($p) ? ($p['signature'] ?? null) : null, 'lines', 'what a game studio is known for');
+    }
+    $lib = sx_sports_data(); // names in the sports library; leagues whose name is the same everywhere are left out
+    foreach ($lib['sports'] as $s) {
+        $add("sport:{$s['id']}", $s['name'], 'sports', 'the name of a sport on a betting site');
+        foreach ($s['leagues'] as $l) {
+            if (!empty($l['translate'])) {
+                $add("league:{$l['id']}", $l['name'], 'sports', "a {$s['name']['en']} league or tournament, by the name the press in this language uses");
+            }
+        }
+    }
+    foreach ($lib['bets'] as $b => $map) {
+        $add("bet:$b", $map, 'sports', 'a bet type on a betting site, the term bookmakers in this language use');
     }
     foreach (glob("$GEN_ROOT/blueprints/*.json") as $f) {
         $sl = sx_json($f)['slug_locales'] ?? [];

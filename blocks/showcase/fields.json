@@ -7,7 +7,15 @@
             "choices": [
                 "auto",
                 "odds-board",
-                "game-strip"
+                "game-strip",
+                "sport-tiles",
+                "sport-mosaic",
+                "sport-rail",
+                "sport-index",
+                "sport-split",
+                "sport-tabs",
+                "sport-rows",
+                "sport-icons"
             ],
             "default": "auto"
         },
@@ -135,6 +143,25 @@
                         "wheel",
                         "cards"
                     ]
+                }
+            ]
+        },
+        {
+            "name": "sports",
+            "type": "repeater",
+            "label": "Sports (sport designs)",
+            "max": 20,
+            "default": [],
+            "fields": [
+                {
+                    "name": "id",
+                    "type": "text",
+                    "label": "Sport id (brands/sports/library.json)"
+                },
+                {
+                    "name": "picture",
+                    "type": "text",
+                    "label": "Picture (brands/sports/pictures.json)"
                 }
             ]
         },

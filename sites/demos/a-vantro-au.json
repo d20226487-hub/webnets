@@ -50,6 +50,7 @@
       ]
     },
     "showcase": {
+      "sports": [{"id": "aussie-rules", "picture": "aussie-rules-3"}, {"id": "horse-racing", "picture": "horse-racing-5"}, {"id": "rugby", "picture": "rugby-1"}, {"id": "cricket", "picture": "cricket-5"}, {"id": "basketball", "picture": "basketball-3"}, {"id": "football", "picture": "football-5"}, {"id": "tennis", "picture": "tennis-1"}, {"id": "mma", "picture": "mma-1"}],
       "eyebrow": "Tonight",
       "title": "Markets open right now",
       "tabs": [ { "label": "Footy" }, { "label": "Cricket" }, { "label": "Basketball" }, { "label": "Racing" } ],

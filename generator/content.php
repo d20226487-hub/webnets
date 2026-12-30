@@ -116,6 +116,11 @@ function gen_content_pictures(array $cfg, array $verticals): array
                 }
             }
         }
+        if (!empty($v['sports']) && is_array($v['sports'])) { // a sports section: which sports it lists
+            foreach (['eyebrow', 'title', 'note'] as $k) {
+                $out[ltrim("$path/$k", '/')] = 'a section that lists these sports with their leagues (no matches, no odds): ' . implode(', ', array_map(fn($s) => sx_sport_name((string)($s['id'] ?? ''), 'en'), $v['sports']));
+            }
+        }
         foreach ($v as $k => $x) {
             $walk($x, "$path/$k");
         }
@@ -711,7 +716,7 @@ function gen_content_run(int $jobId): void
     $q->closeCursor(); // reads left open would hold the database for the whole run (the worker could not write, nor this run after it)
     $info = gen_project_info(json_decode((string)$p['info'], true) ?: []);
     $docs = gen_pfiles_brief($db, (int)$p['id']);
-    $part = gen_project_brief(['below' => 'none'] + $info, $docs);
+    $part = gen_project_brief(['below' => 'none', 'sports' => gen_job_sports($db, $jobId)] + $info, $docs);
     $part = preg_replace('/\n### Text below sections.*$/s', '', $part); // below-section text is asked per request
     $set = $db->prepare('UPDATE sites SET content = ? WHERE id = ?');
     // sites left "writing" by a run that died are this run's now (one run per job: it holds the job's lock)

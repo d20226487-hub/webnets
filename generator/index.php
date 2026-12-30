@@ -62,7 +62,7 @@ input[type=text],input[type=number],input[type=search],select{font:14px system-u
 .poffers{display:grid;gap:10px;margin:6px 0 8px}.pofr{padding:12px;display:grid;gap:8px}.pofg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pofg .pof:has([data-f="title"]){grid-column:span 2}.pof{display:grid;gap:3px;font-size:13px}.pof[hidden]{display:none}.pof span{color:var(--muted)}
 .pfacts{display:grid;gap:6px;margin:6px 0 8px}.pfrow{display:grid;grid-template-columns:minmax(160px,260px) 1fr auto;gap:6px 10px;align-items:center}.pfrow .pf-fq{grid-column:1/-1;font-size:12px}.pfrow .pf-fname{font-size:14px}.pfrow button{padding:4px 10px}@media (max-width:640px){.pfrow{grid-template-columns:1fr auto}.pfrow .pf-fval{grid-column:1/-1;grid-row:2}}
 .pout{margin:0 0 22px}.poutlist{display:grid;gap:6px;margin:10px 0}.poutlist .inl{display:flex}
-.pinfo{margin:14px 0 22px}.pcsw{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0}.pcsw i{display:inline-block;width:18px;height:18px;border:1px solid var(--line);border-radius:5px}.pf-cwhy{max-width:230px;font-size:12px}.plogo{display:inline-flex;gap:8px;align-items:center}.plogo span{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:56px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}.plogo img{max-height:40px;max-width:220px}.slgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0}.slcard{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.slcard.pool{border-color:var(--accent,#4f46e5)}.slcard img{display:block;width:100%;height:auto;aspect-ratio:36/25;object-fit:cover}.slcard figcaption{display:grid;gap:2px;padding:8px 10px;font-size:13px}.slres{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;max-height:320px;overflow:auto;margin:8px 0;padding:2px}.slopt{display:flex;gap:8px;align-items:center;padding:4px;text-align:left;font-weight:400;font-size:13px;line-height:1.3}.slopt img{width:72px;height:auto;aspect-ratio:36/25;object-fit:cover;border-radius:4px;flex:none}.slopt>span{display:grid;min-width:0}.slopt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slopt.on{border-color:var(--accent,#6d5dfc);box-shadow:inset 0 0 0 1px var(--accent,#6d5dfc)}.slsel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.slchip{display:inline-flex;align-items:center;gap:6px;padding:2px 2px 2px 4px;border:1px solid var(--line);border-radius:8px;font-size:13px}.slchip img{width:40px;height:auto;border-radius:3px}.slchip button{padding:0 7px;min-width:0}#jf-slots input[type=number]{width:84px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
+.pinfo{margin:14px 0 22px}.pcsw{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0}.pcsw i{display:inline-block;width:18px;height:18px;border:1px solid var(--line);border-radius:5px}.pf-cwhy{max-width:230px;font-size:12px}.plogo{display:inline-flex;gap:8px;align-items:center}.plogo span{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:56px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}.plogo img{max-height:40px;max-width:220px}.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0}.spcard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px}.spcard header{display:flex;align-items:center;gap:12px}.spcard svg{flex:none}.spcard h3{margin:0;flex:1}.spcard p{margin:10px 0 0;overflow-wrap:anywhere}.spcard .lbl{display:block;margin:0 0 2px}.spset{display:grid;gap:8px}.spset>*{margin:0}.sppin{display:flex;align-items:center;gap:8px;max-width:420px;border:1px solid var(--line);border-radius:8px;padding:4px 4px 4px 10px}.sppin svg,.spex svg{flex:none;width:20px;height:20px}.sppin b{flex:1;min-width:0;font-weight:500}.sppin button{padding:4px 9px}.spset select{max-width:420px;width:100%}.spset .inl select,.spset .inl input[type=number]{width:auto}.spex{display:grid;gap:4px;font-size:13px}.spedit{display:grid;gap:8px;margin:10px 0 0}.spl{display:flex;gap:4px;align-items:center}.spl>div{flex:1;display:grid;gap:4px;min-width:0}.spl label{display:flex;gap:6px;align-items:center;font-size:12px}.spl label span{flex:none;width:24px}.spl input{flex:1;min-width:0;width:100%;padding:6px 8px}.spl button{padding:6px 9px}.spedit select{width:100%;min-width:0}.sphead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sphead .lbl{margin:0!important}.sphead button{margin-left:auto;padding:3px 10px;font-size:13px}.sppics{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 0}.sppics a{display:block;border-radius:6px;overflow:hidden}.sppics a:first-child{grid-column:1/-1}.sppics img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.sppics a:first-child img{aspect-ratio:2/1}.slgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0}.slcard{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.slcard.pool{border-color:var(--accent,#4f46e5)}.slcard img{display:block;width:100%;height:auto;aspect-ratio:36/25;object-fit:cover}.slcard figcaption{display:grid;gap:2px;padding:8px 10px;font-size:13px}.slres{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;max-height:320px;overflow:auto;margin:8px 0;padding:2px}.slopt{display:flex;gap:8px;align-items:center;padding:4px;text-align:left;font-weight:400;font-size:13px;line-height:1.3}.slopt img{width:72px;height:auto;aspect-ratio:36/25;object-fit:cover;border-radius:4px;flex:none}.slopt>span{display:grid;min-width:0}.slopt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slopt.on{border-color:var(--accent,#6d5dfc);box-shadow:inset 0 0 0 1px var(--accent,#6d5dfc)}.slsel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.slchip{display:inline-flex;align-items:center;gap:6px;padding:2px 2px 2px 4px;border:1px solid var(--line);border-radius:8px;font-size:13px}.slchip img{width:40px;height:auto;border-radius:3px}.slchip button{padding:0 7px;min-width:0}#jf-slots input[type=number]{width:84px}.pdl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;margin:14px 0 0}.pdl dt{font-weight:650}.pdl dd{margin:0}@media (max-width:640px){.pdl{grid-template-columns:1fr}.pdl dd{margin-bottom:6px}}#pf .inl{display:flex}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .list{display:grid;gap:10px;margin-top:14px}.list a.item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none}
 .list a.item:hover{border-color:var(--accent)}.chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
@@ -608,7 +608,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     document.documentElement.lang = LANG;
     document.title = 'WebNets';
     var h = location.hash.replace(/^#\/?/, '').split('/')[0];
-    document.getElementById('topnav').innerHTML = '<a href="#/"' + (['settings', 'markets', 'languages', 'types', 'docs', 'slots'].indexOf(h) < 0 ? ' aria-current="page"' : '') + '>' + L('Projects') + '</a><a href="#/types"' + (h === 'types' ? ' aria-current="page"' : '') + '>' + L('Site types') + '</a><a href="#/markets"' + (h === 'markets' ? ' aria-current="page"' : '') + '>' + L('Markets') + '</a><a href="#/languages"' + (h === 'languages' ? ' aria-current="page"' : '') + '>' + L('Languages') + '</a><a href="#/slots"' + (h === 'slots' ? ' aria-current="page"' : '') + '>' + L('Slots') + '</a><a href="#/settings"' + (h === 'settings' ? ' aria-current="page"' : '') + '>' + L('Settings') + '</a><a href="/">' + L('Gallery') + '</a><a href="/settings/">' + L('AI brief') + '</a><a href="#/docs"' + (h === 'docs' ? ' aria-current="page"' : '') + '>' + L('User guide') + '</a>';
+    document.getElementById('topnav').innerHTML = '<a href="#/"' + (['settings', 'markets', 'languages', 'types', 'docs', 'slots', 'sports'].indexOf(h) < 0 ? ' aria-current="page"' : '') + '>' + L('Projects') + '</a><a href="#/types"' + (h === 'types' ? ' aria-current="page"' : '') + '>' + L('Site types') + '</a><a href="#/markets"' + (h === 'markets' ? ' aria-current="page"' : '') + '>' + L('Markets') + '</a><a href="#/languages"' + (h === 'languages' ? ' aria-current="page"' : '') + '>' + L('Languages') + '</a><a href="#/slots"' + (h === 'slots' ? ' aria-current="page"' : '') + '>' + L('Slots') + '</a><a href="#/sports"' + (h === 'sports' ? ' aria-current="page"' : '') + '>' + L('Sports') + '</a><a href="#/settings"' + (h === 'settings' ? ' aria-current="page"' : '') + '>' + L('Settings') + '</a><a href="/">' + L('Gallery') + '</a><a href="/settings/">' + L('AI brief') + '</a><a href="#/docs"' + (h === 'docs' ? ' aria-current="page"' : '') + '>' + L('User guide') + '</a>';
     var lang = document.getElementById('ui-lang'), th = document.getElementById('ui-theme'), cur = document.documentElement.dataset.theme || 'auto';
     lang.value = LANG;
     lang.setAttribute('aria-label', L('Language'));
@@ -908,10 +908,11 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     if (!editing) {
       box.innerHTML = '<section class="card pinfo"><div class="row"><h3 style="margin:0">' + L('Project information') + '</h3><span class="sp"></span><button type="button" id="pedit">' + L('Edit') + '</button></div>'
         + '<p class="muted" style="margin:8px 0 0;font-size:14px">' + L('Everything here, the files included, goes to the AI: it writes the text of the sites once the SEO approves them, and it is in every AI brief. Changes apply to the next text run and brief download; no rebuild is needed.') + '</p>'
-        + (filled.length || files.length || below !== 'none' || (info.product || 'both') !== 'both' || Object.keys(info.colors || {}).length || (info.logo && info.logo.id)
+        + (filled.length || files.length || (info.sports && info.product !== 'casino') || below !== 'none' || (info.product || 'both') !== 'both' || Object.keys(info.colors || {}).length || (info.logo && info.logo.id)
           ? '<dl class="pdl">' + filled.map(function (f) { return '<dt>' + L(f[1]) + '</dt><dd>' + esc(info[f[0]]).replace(/\n/g, '<br>') + '</dd>'; }).join('')
             + (facts.filter(function (f) { return f.value; }).length ? '<dt>' + L('Master review') + '</dt><dd><ul class="pflist">' + facts.filter(function (f) { return f.value; }).map(function (f) { return '<li><span class="muted">' + esc(factName(f)) + ':</span> ' + esc(f.value) + '</li>'; }).join('') + '</ul></dd>' : '')
             + (offers.length ? '<dt>' + L('Offers') + '</dt><dd><ul class="pflist">' + offers.map(function (o) { return '<li>' + esc(o.title) + ' <span class="muted">' + esc(L(OTYPE_LABEL[o.type] || o.type)) + (o.code ? ' · ' + esc(o.code) : '') + '</span></li>'; }).join('') + '</ul></dd>' : '')
+            + (info.sports && info.product !== 'casino' ? '<dt>' + L('Sports') + '</dt><dd id="psports"></dd>' : '')
             + '<dt>' + L('Products') + '</dt><dd>' + L(PPROD.filter(function (o) { return o[0] === (info.product || 'both'); })[0][1]) + '</dd>'
             + (Object.keys(info.colors || {}).length ? '<dt>' + L('Brand colours') + '</dt><dd>' + colorSwatches(info.colors) + '</dd>' : '')
             + (info.logo && info.logo.id ? '<dt>' + L('Brand logo') + '</dt><dd>' + logoPreview(info.logo) + '</dd>' : '')
@@ -920,6 +921,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           : '<p style="margin:10px 0 0">' + L('Nothing filled in yet: the AI uses only the site and market information.') + '</p>')
         + '</section>';
       document.getElementById('pedit').onclick = function () { projectInfo(id, p, true); };
+      if (document.getElementById('psports')) GEN.sportsLine(document.getElementById('psports'), info.sports);
       return;
     }
     box.innerHTML = '<form class="card mform pinfo" id="pf"><h3 style="margin-top:0">' + L('Project information') + '</h3>'
@@ -927,6 +929,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       + '<div class="field"><label class="lbl" for="pf-name">' + L('Project name') + '</label><input type="text" id="pf-name" required maxlength="120" value="' + esc(p.name) + '"></div>'
       + '<div class="field"><span class="lbl">' + L('Products') + '</span><span class="muted" style="font-size:13px">' + L('What the project\u2019s sites are about. With one product, the job form shows only what fits it, and the AI writes about that product only.') + '</span>'
       + PPROD.map(function (o) { return '<label class="inl"><input type="radio" name="pf-product" value="' + o[0] + '"' + ((info.product || 'both') === o[0] ? ' checked' : '') + '> ' + L(o[1]) + '</label>'; }).join('') + '</div>'
+      + '<div class="field" id="pf-sports"' + (info.product === 'casino' ? ' hidden' : '') + '><span class="lbl">' + L('Sports') + '</span><span class="muted" style="font-size:13px">' + L('The sports of the betting sections on the project’s sites. A job can have its own. Built sites change when they are rebuilt. The pinned sports also go to the AI.') + '</span><div id="pf-spbox"></div></div>'
       + PINFO.map(function (f) {
         var max = f[0] === 'facts' ? '' : ' maxlength="3000"';
         return '<div class="field"><label class="lbl" for="pf-' + f[0] + '">' + L(f[1]) + '</label><span class="muted" style="font-size:13px">' + L(f[2]) + '</span>'
@@ -951,6 +954,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       + '<div class="field"><span class="lbl">' + L('Text below sections') + '</span><span class="muted" style="font-size:13px">' + L('Whether the AI adds a short text below sections, written from this information (useful for search).') + '</span>'
       + PBELOW.map(function (b) { return '<label class="inl"><input type="radio" name="pf-below" value="' + b[0] + '"' + (below === b[0] ? ' checked' : '') + '> ' + L(b[1]) + '</label>'; }).join('') + '</div>'
       + '<div class="row"><button class="primary" type="submit">' + L('Save') + '</button><button type="button" id="pf-cancel">' + L('Cancel') + '</button><span class="err" id="pf-err"></span></div></form>';
+    var PSPORTS = GEN.sportsBox(document.getElementById('pf-spbox'), info.sports, '');
+    [].forEach.call(document.querySelectorAll('input[name="pf-product"]'), function (r) { r.addEventListener('change', function () { document.getElementById('pf-sports').hidden = r.value === 'casino'; }); });
     var fbox = document.getElementById('pf-bfacts'), addf = document.getElementById('pf-addf'), fmsg = document.getElementById('pf-fmsg');
     function readFacts() { // the rows as they are now, typed values included
       return [].map.call(fbox.querySelectorAll('.pfrow'), function (r) {
@@ -1175,6 +1180,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       next.brand_facts = readFacts().filter(function (f) { return PFACTS_LABEL[f.key] || f.label; });
       next.offers = readOffers().filter(function (o) { return o.title; });
       next.logo = LOGO || {};
+      next.sports = PSPORTS.touched() || info.sports ? PSPORTS.value() : null;
       next.colors = {};
       [].forEach.call(document.querySelectorAll('.pf-cnone'), function (cb) { if (!cb.checked) next.colors[cb.dataset.c] = document.getElementById('pf-c-' + cb.dataset.c).value.toUpperCase(); });
       api('projects/' + id, { name: document.getElementById('pf-name').value.trim(), info: next }, 'PUT').then(function () { project(id); })
@@ -1187,9 +1193,9 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     Promise.all([catalog(), editId ? api('jobs/' + editId) : null]).then(function (r) {
       var cat = r[0], ed = r[1] && r[1].job, prefilled = false;
       if (ed) pid = ed.project_id;
-      return api('projects/' + pid).then(function (pd) { var pi = (pd.project || {}).info || {}; return [cat, ed, pi.product || 'both', pi.colors || {}]; });
+      return api('projects/' + pid).then(function (pd) { var pi = (pd.project || {}).info || {}; return [cat, ed, pi.product || 'both', pi.colors || {}, pi.sports || null]; });
     }).then(function (r) {
-      var cat = r[0], ed = r[1], prod = r[2], PCOLS = r[3] || {}, prefilled = false;
+      var cat = r[0], ed = r[1], prod = r[2], PCOLS = r[3] || {}, PROJSPORTS = r[4], prefilled = false;
       // a project of one product: the job form offers only what fits it (brands, product variations, site types)
       var FITS = { casino: ['casino'], sports: ['sports', 'live'] }[prod] || null;
       main.innerHTML = '<p><a href="' + (ed ? '#/j/' + ed.id : '#/p/' + pid) + '">← ' + (ed ? esc(ed.name) : L('Project')) + '</a></p><h2>' + (ed ? L('Edit job') : L('New job')) + '</h2>'
@@ -1229,6 +1235,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         + '<p class="err" id="jshoterr" hidden></p>'
         + '<span class="muted" style="font-size:13px">' + L('Real screenshots of your app, portrait, at least 600 px wide. The main one takes the most prominent phone in every section; the others fill the rest, never twice in one section, in a different order on each site. A section shows no more phones than you upload. A screenshot always fills its phone and is trimmed, never stretched: «Keep in view» picks the part that stays visible, the two previews show a narrow and a wider phone. «What it shows» is used for the image description and the captions.') + '</span></div>'
         + '<div class="field tset-box" id="jf-slots"></div>'
+        + '<div class="field tset-box" id="jf-sports"></div>'
         + '<div class="field tset-box" id="jf-reviews"><span class="lbl">' + L('Sample user reviews') + ' <span class="muted tset-for">' + L('for every site of this job that shows user reviews (brand reviews, app pages)') + '</span></span>'
         + '<div class="row jrrow">' + L('From') + ' <input type="number" id="jrmin" min="1" max="60" value="12" aria-label="' + L('Fewest reviews per site') + '"> ' + L('to') + ' <input type="number" id="jrmax" min="1" max="60" value="30" aria-label="' + L('Most reviews per site') + '"> ' + L('reviews per site') + '</div>'
         + '<div class="row jrrow">' + [['5', 40], ['4', 25], ['3', 15], ['2', 10], ['1', 10]].map(function (x) { return '<label class="inl">' + x[0] + '★ <input type="number" class="jrstar" data-s="' + x[0] + '" min="0" max="100" value="' + x[1] + '" aria-label="' + L('Share of {0}-star reviews, %', x[0]) + '"> %</label>'; }).join('') + '<span class="muted" id="jrsum"></span></div>'
@@ -1474,7 +1481,8 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       }
       // per-type settings (screenshots, sample reviews) sit under the first ticked site type they apply to, and are
       // hidden while none of those types is ticked; the table is redrawn on market changes, so they are parked first
-      var TSET = [['jf-rank', ['casinos', 'casinos-one']], ['jf-shots', ['app', 'app-multi']], ['jf-reviews', ['reviews', 'app', 'app-multi']], ['jf-slots', ['landing', 'satellite']]];
+      var TSET = [['jf-rank', ['casinos', 'casinos-one']], ['jf-shots', ['app', 'app-multi']], ['jf-reviews', ['reviews', 'app', 'app-multi']], ['jf-slots', ['landing', 'satellite']]].concat(prod === 'casino' ? [] : [['jf-sports', ['landing', 'satellite']]]);
+      var SPORTS = GEN.jobSports(document.getElementById('jf-sports'), PROJSPORTS, ed && ed.spec.sports, function () { return mk.value; }); // sports of the betting sections (generator/sports.js)
       var SLOTS = GEN.slotsBox(document.getElementById('jf-slots')); // slots of the casino game strips (generator/slots.js)
       // rankings: the competitors, and whether the ranges leave room for the positions (as the server checks it)
       function rankRow(r) {
@@ -1639,6 +1647,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       var asked = 0;
       function loadMarket() {
         var n = ++asked, m = mk.value;
+        SPORTS.market();
         avail = AVAIL[m] || {};
         drawTypes(!AVAIL[m]);
         if (ed && !prefilled) { prefilled = true; prefillTypes(ed.spec); }
@@ -1736,7 +1745,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         try { localStorage.setItem(bkey, JSON.stringify(brands)); } catch (e) {}
         document.getElementById('go').disabled = true;
         api(ed ? 'jobs/' + ed.id : 'jobs', { project_id: +pid, name: document.getElementById('jname').value, market: mk.value, types: types, colors: colors,
-          brands: brands, copy: document.getElementById('jcopy').value, rows: document.getElementById('jrows').value, sample_brands: +document.getElementById('jsample').value || 0, disclosure: document.getElementById('jdisc').value, h1: document.getElementById('jh1').value, langs: langs, reviews: rv, shots: shotsValue(), rank: rankValue(), slots: SLOTS.value() }, ed ? 'PUT' : 'POST')
+          brands: brands, copy: document.getElementById('jcopy').value, rows: document.getElementById('jrows').value, sample_brands: +document.getElementById('jsample').value || 0, disclosure: document.getElementById('jdisc').value, h1: document.getElementById('jh1').value, langs: langs, reviews: rv, shots: shotsValue(), rank: rankValue(), slots: SLOTS.value(), sports: SPORTS.value() }, ed ? 'PUT' : 'POST')
           .then(function (r) { location.hash = '#/j/' + r.id; })
           .catch(function (x) { err.hidden = false; err.textContent = L(x.message); document.getElementById('go').disabled = false; });
       };
@@ -2760,6 +2769,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
 <?php readfile(__DIR__ . '/markets.js'); ?>
 <?php readfile(__DIR__ . '/languages.js'); ?>
 <?php readfile(__DIR__ . '/slots.js'); ?>
+<?php readfile(__DIR__ . '/sports.js'); ?>
 <?php readfile(__DIR__ . '/types.js'); ?>
 <?php readfile(__DIR__ . '/docs.js'); ?>
 
@@ -2772,6 +2782,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     if (h[0] === 'markets') return GEN.markets(h);
     if (h[0] === 'languages') return GEN.languages(h);
     if (h[0] === 'slots') return GEN.slots(h);
+    if (h[0] === 'sports') return GEN.sports(h);
     if (h[0] === 'types') return GEN.types(h);
     if (h[0] === 'docs') return GEN.docs(h);
     if (h[0] === 'p' && h[2] === 'new') return jobForm(h[1]);

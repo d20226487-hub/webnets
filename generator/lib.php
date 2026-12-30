@@ -1395,6 +1395,9 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
     if (isset($cfg['featured']) && $own) { // the site is made for the job's brand: its labelled slot leads the list and the general buttons lead to it
         $cfg['promote'] = true;
     }
+    require_once __DIR__ . '/sports.php';
+    $cfg['sports'] = gen_site_sports(gen_db(), $site, $cfg, $choice); // the sports of its betting sections: the project's or the job's pinned ones, then its own draw
+    $cfg = gen_sports_apply($cfg, $site['id'], $site['type'], max(0, (int)$site['n'] - 1 + (int)$site['job_id']));
     $cfg = gen_apply_edits($cfg, $site['type'], gen_site_edits($spec, $site['type'], $plan)); // the user's edits (type, then site) go on top of the plan
     [$cfg, $cfg['shots_used']] = gen_shots_apply($cfg, $spec, $site['id']); // the job's real app screenshots in the phones
     if (!empty($cfg['brands']) && ($rs = gen_rank_scores($cfg, $spec, gen_rank_base($cfg, $market)))) { // the job's ranking settings: this site's draw
@@ -1431,7 +1434,7 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
     }
     if ($withAi && !empty($plan['ai'])) { // the text written by the content step (generator/content.php), on top of everything
         require_once __DIR__ . '/content.php';
-        $cfg = gen_apply_ai($cfg, $plan['ai']);
+        $cfg = gen_apply_ai($cfg, gen_sports_ai($cfg, $plan['ai']));
         if ($cfg['disclosure'] === 'off' && isset($cfg['content'])) { // AI text written while the disclosure was on keeps none of it either
             $cfg['content'] = gen_strip_paid_mentions($cfg['content']);
         }

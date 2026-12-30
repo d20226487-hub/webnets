@@ -810,6 +810,97 @@
     "kk": "Таңдау өзгеріп отырады; қазір қолжетімдісін казино лоббиінен қараңыз.",
     "pt": "A seleção varia; veja no lobby o que está disponível."
   },
+  "showcase.sports_leagues": {
+    "en": "Leagues",
+    "ru": "Лиги",
+    "kk": "Лигалар",
+    "pt": "Ligas",
+    "fr": "Compétitions"
+  },
+  "showcase.sports_bets": {
+    "en": "Bet types",
+    "ru": "Типы ставок",
+    "kk": "Бәс түрлері",
+    "pt": "Tipos de aposta",
+    "fr": "Types de paris"
+  },
+  "showcase.sports_eyebrow_1": {
+    "en": "Sports",
+    "ru": "Спорт",
+    "kk": "Спорт",
+    "pt": "Esportes",
+    "fr": "Sports"
+  },
+  "showcase.sports_eyebrow_2": {
+    "en": "Sports betting",
+    "ru": "Ставки на спорт",
+    "kk": "Спортқа бәс тігу",
+    "pt": "Apostas esportivas",
+    "fr": "Paris sportifs"
+  },
+  "showcase.sports_eyebrow_3": {
+    "en": "Leagues and tournaments",
+    "ru": "Лиги и турниры",
+    "kk": "Лигалар мен турнирлер",
+    "pt": "Ligas e torneios",
+    "fr": "Championnats et tournois"
+  },
+  "showcase.sports_title_1": {
+    "en": "Popular sports",
+    "ru": "Популярные виды спорта",
+    "kk": "Танымал спорт түрлері",
+    "pt": "Esportes populares",
+    "fr": "Sports populaires"
+  },
+  "showcase.sports_title_2": {
+    "en": "What you can bet on",
+    "ru": "На что можно ставить",
+    "kk": "Неге бәс тігуге болады",
+    "pt": "Em que você pode apostar",
+    "fr": "Sur quoi parier"
+  },
+  "showcase.sports_title_3": {
+    "en": "Sports and leagues in one place",
+    "ru": "Виды спорта и лиги в одном месте",
+    "kk": "Спорт түрлері мен лигалар бір жерде",
+    "pt": "Esportes e ligas em um só lugar",
+    "fr": "Sports et compétitions au même endroit"
+  },
+  "showcase.sports_title_4": {
+    "en": "Choose your sport",
+    "ru": "Выберите свой вид спорта",
+    "kk": "Өз спорт түріңізді таңдаңыз",
+    "pt": "Escolha o seu esporte",
+    "fr": "Choisissez votre sport"
+  },
+  "showcase.sports_title_5": {
+    "en": "Sports you can bet on",
+    "ru": "Виды спорта в линии",
+    "kk": "Желідегі спорт түрлері",
+    "pt": "Esportes disponíveis para apostas",
+    "fr": "Les sports proposés aux paris"
+  },
+  "showcase.sports_note_1": {
+    "en": "The list of leagues changes with the season.",
+    "ru": "Список лиг меняется в течение сезона.",
+    "kk": "Лигалар тізімі маусымға қарай өзгереді.",
+    "pt": "A lista de ligas muda conforme a temporada.",
+    "fr": "La liste des compétitions change selon la saison."
+  },
+  "showcase.sports_note_2": {
+    "en": "This is a selection; the full list is in the sportsbook.",
+    "ru": "Это часть списка; полный — в разделе ставок.",
+    "kk": "Бұл — тізімнің бір бөлігі; толығы бәс тігу бөлімінде.",
+    "pt": "Esta é uma seleção; a lista completa está na área de apostas.",
+    "fr": "Ceci est une sélection ; la liste complète est dans la section des paris."
+  },
+  "showcase.sports_note_3": {
+    "en": "Some leagues are only open during their season.",
+    "ru": "Некоторые лиги доступны только во время сезона.",
+    "kk": "Кейбір лигалар тек маусым кезінде қолжетімді.",
+    "pt": "Algumas ligas só ficam disponíveis durante a temporada.",
+    "fr": "Certaines compétitions ne sont ouvertes que pendant leur saison."
+  },
   "vendor.play": {
     "en": "Play",
     "ru": "Играть",

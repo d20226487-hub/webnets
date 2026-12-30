@@ -656,6 +656,70 @@
   "phone": "gallery/sections/showcase--odds-board-m.png"
  },
  {
+  "block": "showcase",
+  "design": "sport-icons",
+  "first_screen": false,
+  "page": "review/sec-showcase--sport-icons/index.html",
+  "desktop": "gallery/sections/showcase--sport-icons-d.png",
+  "phone": "gallery/sections/showcase--sport-icons-m.png"
+ },
+ {
+  "block": "showcase",
+  "design": "sport-index",
+  "first_screen": false,
+  "page": "review/sec-showcase--sport-index/index.html",
+  "desktop": "gallery/sections/showcase--sport-index-d.png",
+  "phone": "gallery/sections/showcase--sport-index-m.png"
+ },
+ {
+  "block": "showcase",
+  "design": "sport-mosaic",
+  "first_screen": false,
+  "page": "review/sec-showcase--sport-mosaic/index.html",
+  "desktop": "gallery/sections/showcase--sport-mosaic-d.png",
+  "phone": "gallery/sections/showcase--sport-mosaic-m.png"
+ },
+ {
+  "block": "showcase",
+  "design": "sport-rail",
+  "first_screen": false,
+  "page": "review/sec-showcase--sport-rail/index.html",
+  "desktop": "gallery/sections/showcase--sport-rail-d.png",
+  "phone": "gallery/sections/showcase--sport-rail-m.png"
+ },
+ {
+  "block": "showcase",
+  "design": "sport-rows",
+  "first_screen": false,
+  "page": "review/sec-showcase--sport-rows/index.html",
+  "desktop": "gallery/sections/showcase--sport-rows-d.png",
+  "phone": "gallery/sections/showcase--sport-rows-m.png"
+ },
+ {
+  "block": "showcase",
+  "design": "sport-split",
+  "first_screen": false,
+  "page": "review/sec-showcase--sport-split/index.html",
+  "desktop": "gallery/sections/showcase--sport-split-d.png",
+  "phone": "gallery/sections/showcase--sport-split-m.png"
+ },
+ {
+  "block": "showcase",
+  "design": "sport-tabs",
+  "first_screen": false,
+  "page": "review/sec-showcase--sport-tabs/index.html",
+  "desktop": "gallery/sections/showcase--sport-tabs-d.png",
+  "phone": "gallery/sections/showcase--sport-tabs-m.png"
+ },
+ {
+  "block": "showcase",
+  "design": "sport-tiles",
+  "first_screen": false,
+  "page": "review/sec-showcase--sport-tiles/index.html",
+  "desktop": "gallery/sections/showcase--sport-tiles-d.png",
+  "phone": "gallery/sections/showcase--sport-tiles-m.png"
+ },
+ {
   "block": "steps",
   "design": "row",
   "first_screen": false,

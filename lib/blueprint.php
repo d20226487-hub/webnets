@@ -30,7 +30,7 @@ const SX_CONVERSION_BLOCKS = ['cta-band', 'promo-list', 'bonus-card', 'download-
  * Section designs painted on a tinted or coloured band (block => its designs, '*' = every design): two of them next to
  * each other read as one heavy slab, so the order avoids it. Kept in step with the blocks' CSS (section-level backgrounds).
  */
-const SX_TONED_DESIGNS = ['changelog' => '*', 'showcase' => '*', 'promo-list' => ['cards', 'banners'], 'game-grid' => ['strip'],
+const SX_TONED_DESIGNS = ['changelog' => '*', 'showcase' => ['odds-board', 'game-strip', 'sport-rail', 'sport-index', 'sport-tabs'], 'promo-list' => ['cards', 'banners'], 'game-grid' => ['strip'],
     'app-info' => ['chips'], 'rtp-explainer' => ['inline'], 'review-list' => ['verified'], 'article-list' => ['rail'], 'cta-band' => ['solid']];
 
 /** How many rhythm rules a page order breaks: adjacent conversion blocks, adjacent tinted bands. $seq: [[block, design], ...]. */
