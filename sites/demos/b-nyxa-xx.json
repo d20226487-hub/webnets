@@ -496,7 +496,10 @@
     "length": {
       "full": {},
       "compact": {
-        "layout": "compact"
+        "layout": "compact",
+        "sections": {
+          "offers": false
+        }
       }
     }
   },

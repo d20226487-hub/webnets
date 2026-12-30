@@ -14,4 +14,14 @@
 .sx-plist__foot a { color: var(--c-text); display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 640px) {
   .sx-plist__inner { padding-block: var(--sp-7); }
+  .sx-plist--cards .sx-swipe { display: flex; } /* above the hero (a landing): one row to swipe, so the hero stays close */
+  .sx-plist--cards .sx-swipe > * { flex: 0 0 86%; min-width: 0; }
+  .sx-plist--cards .sx-swipe > :only-child { flex-basis: 100%; }
+  [data-rows=stack] .sx-plist--cards .sx-swipe { flex-direction: column; overflow: visible; margin-inline: 0; padding-inline: 0; }
+  [data-rows=stack] .sx-plist--cards .sx-swipe > * { flex-basis: auto; }
+}
+@media (min-width: 641px) { /* the last row fills the width: no gap beside it; four offers stand two and two */
+  .sx-plist--cards .sx-plist__items, .sx-plist--banners .sx-plist__items { display: flex; flex-wrap: wrap; }
+  .sx-plist--cards .sx-plist__items > *, .sx-plist--banners .sx-plist__items > * { flex: 1 1 280px; min-width: 0; }
+  .sx-plist--cards .sx-plist__items:has(> :nth-child(4):last-child) > *, .sx-plist--banners .sx-plist__items:has(> :nth-child(4):last-child) > * { flex-basis: max(280px, 40%); }
 }

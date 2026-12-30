@@ -29,7 +29,7 @@ header.top nav a{padding:6px 12px;border-radius:8px;color:var(--muted);text-deco
 header.top nav a:hover{color:var(--text);background:var(--bg)}header.top nav a[aria-current]{color:var(--accent);background:var(--accent-2)}
 .prefs{display:flex;gap:6px;align-items:center}.prefs select{padding:5px 8px;font-size:13px}
 details.more{margin-top:16px}details.more>summary{cursor:pointer;font-weight:600;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);list-style-position:inside}
-details.more[open]>summary{margin-bottom:6px}#jmoresum{display:block;margin:2px 0 0 18px;font-size:13px;font-weight:400}#jmore[open] #jmoresum{display:none}#jmore{margin:0 0 18px}#jmore[open]>summary{margin-bottom:14px}
+details.more[open]>summary{margin-bottom:6px}#types{min-width:0}.tset-box{grid-template-columns:minmax(0,1fr)}.tset-box label:has(>select){max-width:100%}.tset-box select{min-width:0;max-width:100%}.pwhy{flex-basis:100%;font-size:13px;color:var(--warn)}.pwhy button{padding:3px 10px;font-size:13px;margin-left:4px}#jmoresum{display:block;margin:2px 0 0 18px;font-size:13px;font-weight:400}#jmore[open] #jmoresum{display:none}#jmore{margin:0 0 18px}#jmore[open]>summary{margin-bottom:14px}
 .bpanel{margin:10px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;gap:12px;max-width:760px}
 .bhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.bhead b{margin-right:auto}
 button.link{background:none;border:0;padding:4px 2px;color:var(--accent);font-weight:600}
@@ -317,6 +317,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Brands': 'Бренды', '+ Add brand': '+ Добавить бренд',
     'Your own brands. Single-brand sites are spread across them; casino reviews and news sites list all of them. Domain is optional (links use it); colour is used by the "brand colours" design. Logos are generated from the initials, other brand data (bonuses, reviews, ratings, games) is placeholder.':
       'Ваши бренды. Сайты одного бренда распределяются между ними; обзоры казино и новостные сайты показывают все. Домен необязателен (на него ведут ссылки); цвет используется в дизайне «Цвета бренда». Логотипы строятся из инициалов, остальные данные бренда (бонусы, отзывы, рейтинги, игры) — заглушки.',
+    'Crossed out because of «Brands» above: {0}.': 'Зачёркнуто из-за настройки в «Брендах» выше: {0}.', 'Switch to «Casino + sport»': 'Переключить на «Казино + спорт»',
     'More options': 'Дополнительные настройки', 'Card rows': 'Ряды карточек', 'Affiliate disclosure': 'Раскрытие партнёрских ссылок',
     'Copy': 'Тексты', 'Demo copy, with your brand names': 'Демо-тексты с вашими брендами', 'Placeholder text': 'Текст-заглушка',
     'The demo copy is in Russian: sites in Russian (demo market, Kazakhstan) get it; sites in other languages (Australia, Brazil) get placeholder text.':
@@ -1476,6 +1477,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
       }
       var saved = [];
       try { saved = JSON.parse(localStorage.getItem(bkey) || '[]'); } catch (e) { saved = []; }
+      saved.forEach(function (b) { delete b.products; }); // the last job's brands come back, but not its products: a new job starts on the project's
       (saved.length ? saved : [{}]).forEach(function (b) { document.getElementById('brows').appendChild(brandRow(b)); });
       document.getElementById('addb').onclick = function () { var r = brandRow(); document.getElementById('brows').appendChild(r); r.querySelector('.bname').focus(); };
       function readTypes() {
@@ -1643,6 +1645,25 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
           if (!ok) o.checked = false;
           lab.classList.toggle('off', !ok);
           lab.title = ok ? '' : why;
+        });
+        // why products are crossed out, and one click to allow them
+        var limit = bs.filter(function (b) { return b.products !== 'both'; });
+        [].forEach.call(document.querySelectorAll('.pwhy'), function (n) { n.remove(); });
+        if (limit.length) [].forEach.call(document.querySelectorAll('.ton'), function (cb) {
+          var off = cb.closest('tr').querySelector('label.off .opt[data-a=product]');
+          if (!off) return;
+          var n = document.createElement('div'), go = document.createElement('button');
+          n.className = 'pwhy';
+          n.textContent = L('Crossed out because of «Brands» above: {0}.', limit.map(function (b) { return b.name + ' — ' + L(b.products === 'casino' ? 'Casino' : 'Sport'); }).join(', ')) + ' ';
+          go.type = 'button';
+          go.textContent = L('Switch to «Casino + sport»');
+          go.onclick = function () {
+            [].forEach.call(document.querySelectorAll('.brow'), function (r) { if (r.querySelector('.bname').value.trim()) r.querySelector('.bprod').value = 'both'; });
+            fitProducts();
+            totals();
+          };
+          n.appendChild(go);
+          off.closest('.axis').appendChild(n);
         });
         [].forEach.call(document.querySelectorAll('.ton'), function (cb) { // keep one product ticked per type
           var row = cb.closest('tr'), opts = row.querySelectorAll('.opt[data-a=product]');

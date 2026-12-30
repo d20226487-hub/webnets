@@ -1323,6 +1323,38 @@ function gen_build_site(array $site, string $market, array $brands = []): array
     return $r;
 }
 
+/**
+ * Sections a landing or satellite should have that its market's template lacks: the slots on every site about casino
+ * (with the slot library, whose own wording is there in every language), the bonus banners on every landing. The user's
+ * edits come later and can still turn them off.
+ */
+function gen_fill_sections(array $cfg, string $type, string $product): array
+{
+    global $GEN_ROOT;
+    require_once __DIR__ . '/slots.php';
+    $base = gen_type_base($type);
+    if ($base === 'landing') {
+        $cfg['content']['offers'] = ($cfg['content']['offers'] ?? []) + ['show_codes' => false];
+        $cfg['sections']['offers'] = true;
+    }
+    if (!in_array($base, ['landing', 'satellite'], true) || !in_array($product, ['both', 'casino'], true) || !gen_slots_library()) {
+        return $cfg;
+    }
+    $w = sx_strings($GEN_ROOT);
+    $t = fn(string $k) => sx_lang_of($w["showcase.slots_$k"], (string)$cfg['locale']) ?? $w["showcase.slots_$k"]['en'];
+    $new = ['eyebrow' => $t('eyebrow'), 'title' => $t('title'), 'note' => $t('note'), 'tiles' => [['name' => '-']]]; // gen_slots_apply puts the site's slots here
+    if ($base === 'landing' && empty($cfg['content']['games']['tiles'])) {
+        $cfg['content']['games'] = $new;
+        $cfg['sections']['games'] = true;
+        unset($cfg['order']); // a hand-picked order does not place it: the engine picks one by its rules
+    } elseif ($base === 'satellite' && empty($cfg['content']['home']['games']['tiles'])) {
+        $cfg['content']['home']['games'] = $new;
+        $cfg['sections']['home']['games'] = true;
+        unset($cfg['order']['home']);
+    }
+    return $cfg;
+}
+
 /** A site's whole config: its plan, the job's settings, the user's edits and (unless $withAi is false) the AI text. */
 function gen_site_full_config(array $site, string $market, array $brands = [], bool $withAi = true): array
 {
@@ -1395,6 +1427,7 @@ function gen_site_full_config(array $site, string $market, array $brands = [], b
     if (isset($cfg['featured']) && $own) { // the site is made for the job's brand: its labelled slot leads the list and the general buttons lead to it
         $cfg['promote'] = true;
     }
+    $cfg = gen_fill_sections($cfg, $site['type'], (string)($choice['product'] ?? 'both'));
     require_once __DIR__ . '/sports.php';
     $cfg['sports'] = gen_site_sports(gen_db(), $site, $cfg, $choice); // the sports of its betting sections: the project's or the job's pinned ones, then its own draw
     $cfg = gen_sports_apply($cfg, $site['id'], $site['type'], max(0, (int)$site['n'] - 1 + (int)$site['job_id']));

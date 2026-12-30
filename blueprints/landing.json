@@ -190,6 +190,17 @@
     "_note": "A layout replaces the section list and order (site config \"layout\").",
     "compact": [
       {
+        "id": "offers",
+        "block": "promo-list",
+        "zone": "top",
+        "rule": "optional",
+        "props": {
+          "include_lead": true,
+          "mobile": "strip",
+          "limit": 3
+        }
+      },
+      {
         "id": "hero",
         "block": "hero",
         "zone": "top",
