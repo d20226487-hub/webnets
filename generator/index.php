@@ -29,7 +29,7 @@ header.top nav a{padding:6px 12px;border-radius:8px;color:var(--muted);text-deco
 header.top nav a:hover{color:var(--text);background:var(--bg)}header.top nav a[aria-current]{color:var(--accent);background:var(--accent-2)}
 .prefs{display:flex;gap:6px;align-items:center}.prefs select{padding:5px 8px;font-size:13px}
 details.more{margin-top:16px}details.more>summary{cursor:pointer;font-weight:600;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);list-style-position:inside}
-details.more[open]>summary{margin-bottom:6px}
+details.more[open]>summary{margin-bottom:6px}#jmoresum{display:block;margin:2px 0 0 18px;font-size:13px;font-weight:400}#jmore[open] #jmoresum{display:none}#jmore{margin:0 0 18px}#jmore[open]>summary{margin-bottom:14px}
 .bpanel{margin:10px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;gap:12px;max-width:760px}
 .bhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.bhead b{margin-right:auto}
 button.link{background:none;border:0;padding:4px 2px;color:var(--accent);font-weight:600}
@@ -317,6 +317,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
     'Brands': 'Бренды', '+ Add brand': '+ Добавить бренд',
     'Your own brands. Single-brand sites are spread across them; casino reviews and news sites list all of them. Domain is optional (links use it); colour is used by the "brand colours" design. Logos are generated from the initials, other brand data (bonuses, reviews, ratings, games) is placeholder.':
       'Ваши бренды. Сайты одного бренда распределяются между ними; обзоры казино и новостные сайты показывают все. Домен необязателен (на него ведут ссылки); цвет используется в дизайне «Цвета бренда». Логотипы строятся из инициалов, остальные данные бренда (бонусы, отзывы, рейтинги, игры) — заглушки.',
+    'More options': 'Дополнительные настройки', 'Card rows': 'Ряды карточек', 'Affiliate disclosure': 'Раскрытие партнёрских ссылок',
     'Copy': 'Тексты', 'Demo copy, with your brand names': 'Демо-тексты с вашими брендами', 'Placeholder text': 'Текст-заглушка',
     'The demo copy is in Russian: sites in Russian (demo market, Kazakhstan) get it; sites in other languages (Australia, Brazil) get placeholder text.':
       'Демо-тексты на русском: их получают русскоязычные сайты (демо-рынок, Казахстан); сайты на других языках (Австралия, Бразилия) получают заглушки.',
@@ -1216,12 +1217,13 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         }).join('') + '</div><p class="note" id="cnote" hidden>' + L('Fixed colours are shared by every site in the job, so the sites look more alike. Leave them automatic for the most different sites.') + '</p>'
         + '<div class="row" id="cprow"' + (Object.keys(PCOLS).length ? '' : ' hidden') + '><button type="button" id="cfromp">' + L('Take the project colours') + '</button><span class="muted" id="cpmsg" role="status" style="font-size:13px"></span></div></div>'
         + '<div class="field"><span class="lbl">' + L('Site types, how many and which variations') + '</span><div id="types" class="muted">' + L('Checking what this market allows…') + '</div></div>'
+        + '<details class="more" id="jmore"><summary>' + L('More options') + '<span class="muted" id="jmoresum"></span></summary>'
         + '<div class="field"><label class="lbl" for="jcopy">' + L('Copy') + '</label><select id="jcopy"><option value="demo">' + L('Demo copy, with your brand names') + '</option><option value="placeholder">' + L('Placeholder text') + '</option></select>'
         + '<span class="muted" style="font-size:13px">' + L('The demo copy is in Russian: sites in Russian (demo market, Kazakhstan) get it; sites in other languages (Australia, Brazil) get placeholder text.') + '</span></div>'
         + '<div class="field"><label class="lbl" for="jrows">' + L('Rows of cards (bonuses, games, screenshots, reviews)') + '</label><select id="jrows"><option value="both">' + L('Both: swipe on some sites, stacked on others') + '</option><option value="swipe">' + L('Swipe: one row you scroll sideways') + '</option><option value="stack">' + L('Stacked: cards wrap into a grid') + '</option></select>'
         + '<span class="muted" style="font-size:13px">' + L('Wide tables keep their sideways scroll either way.') + '</span></div>'
         + '<div class="field"><label class="lbl" for="jdisc">' + L('Affiliate disclosure (casino reviews, brand reviews, news)') + '</label><select id="jdisc"><option value="off" selected>' + L('Off (no disclosure)') + '</option><option value="top">' + L('A strip at the top of every page') + '</option><option value="footer">' + L('In the footer') + '</option></select>'
-        + '<span class="muted" style="font-size:13px">' + L('The line saying the site earns a commission through its links. Most gambling advertising rules require it: with Off, checking the market’s rules is up to you, and each site carries a build note. Off also labels a ranking’s partner slot «Our pick» and leaves out the template’s texts about paid places and commissions.') + '</span></div>'
+        + '<span class="muted" style="font-size:13px">' + L('The line saying the site earns a commission through its links. Most gambling advertising rules require it: with Off, checking the market’s rules is up to you, and each site carries a build note. Off also labels a ranking’s partner slot «Our pick» and leaves out the template’s texts about paid places and commissions.') + '</span></div></details>'
         + '<div class="field"><label class="lbl" for="jh1">' + L('Page H1') + '</label><select id="jh1"><option value="top" selected>' + L('The top block’s heading') + '</option><option value="text">' + L('From the main text (its H1)') + '</option></select>'
         + '<span class="muted" style="font-size:13px">' + L('From the main text: the H1 you write in a page’s main text is the page’s H1, and the top block’s heading stays as it looks, but not as a heading. A page whose main text has no H1 keeps the top block’s.') + '</span></div>'
         + '<div id="jf-park" hidden><div class="field tset-box" id="jf-rank"><span class="lbl">' + L('Rankings') + ' <span class="muted tset-for">' + L('for every casino review site of this job') + '</span></span>'
@@ -1241,6 +1243,13 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         + '<div class="row jrrow">' + [['5', 40], ['4', 25], ['3', 15], ['2', 10], ['1', 10]].map(function (x) { return '<label class="inl">' + x[0] + '★ <input type="number" class="jrstar" data-s="' + x[0] + '" min="0" max="100" value="' + x[1] + '" aria-label="' + L('Share of {0}-star reviews, %', x[0]) + '"> %</label>'; }).join('') + '<span class="muted" id="jrsum"></span></div>'
         + '<span class="muted" style="font-size:13px">' + L('The AI writes your brands’ sample reviews from the master review in these shares by stars. Each site shows its own random number of them within the range, in the same shares, so review sites do not all look alike. At least 20% must have 1–3 stars.') + '</span></div></div>'
         + '<div class="row"><span class="muted" id="total"></span><span class="sp"></span><button class="primary" id="go">' + L('Generate sites') + '</button></div><p class="err" id="ferr" hidden></p></form>';
+      function moreSum() { // what the closed «More options» are set to
+        document.getElementById('jmoresum').textContent = [['jcopy', 'Copy'], ['jrows', 'Card rows'], ['jdisc', 'Affiliate disclosure']].map(function (x) {
+          return L(x[1]) + ': ' + document.getElementById(x[0]).selectedOptions[0].textContent.split(/[:(]/)[0].trim();
+        }).join(' · ');
+      }
+      ['jcopy', 'jrows', 'jdisc'].forEach(function (id) { document.getElementById(id).addEventListener('change', moreSum); });
+      moreSum();
       function reviewsValue() {
         var stars = {};
         [].forEach.call(document.querySelectorAll('.jrstar'), function (i) { stars[i.dataset.s] = +i.value || 0; });
@@ -1671,6 +1680,7 @@ details.warn summary{cursor:pointer;color:var(--warn);font-size:13px}details.war
         document.getElementById('jcopy').value = ed.spec.copy || 'demo';
         document.getElementById('jrows').value = ed.spec.rows || 'swipe';
         document.getElementById('jdisc').value = ed.spec.disclosure || 'off';
+        moreSum();
         document.getElementById('jh1').value = ed.spec.h1 || 'top';
         document.getElementById('jsample').value = ed.spec.sample_brands == null ? 0 : ed.spec.sample_brands;
         if (ed.spec.shots && ed.spec.shots.main) {
