@@ -68,6 +68,28 @@ def t(en, ru):
 SETTINGS_LINK = (f'<p class="lede applinks"><a class="genlink" href="/generator/">{t("Open the generator", "Открыть генератор")} →</a>'
                  f'<a href="/settings/" style="font-weight:600">{t("AI brief", "ИИ-бриф")} →</a></p>') if LOCAL else ''
 
+# what a demo or a section design is about: 'casino', 'betting' (sports and live) or both
+PROD = {'casino': ('Casino', 'Казино'), 'betting': ('Betting', 'Ставки на спорт')}
+CASINO_BLOCKS = {'game-grid', 'rtp-explainer', 'provider-links', 'vendor-hero'}  # blocks about casino games only
+
+def demo_products(c):
+    """The products a demo site covers: its product options, else its type and its brand's own products."""
+    opts = set((c.get('variations') or {}).get('product') or [])
+    if opts:
+        return [p for p, o in (('casino', {'both', 'casino'}), ('betting', {'both', 'sports', 'live'})) if opts & o]
+    if c['type'] in ('vendor', 'casinos', 'casinos-one'):
+        return ['casino']
+    if c['type'] == 'news':
+        return ['casino', 'betting']
+    v = set(ops[c['brand']].get('verticals') or [])
+    return [p for p, o in (('casino', {'casino', 'live-casino'}), ('betting', {'sports', 'live'})) if v & o]
+
+def design_product(block, design):
+    """The product a section design is made for, or 'any'."""
+    if block in CASINO_BLOCKS or (block, design) == ('showcase', 'game-strip'):
+        return 'casino'
+    return 'betting' if block == 'showcase' else 'any'  # the other showcase designs: sports and odds
+
 demos = []
 skipped = []
 for f in sorted(glob.glob(os.path.join(root, 'sites/demos/*.json'))):
@@ -94,7 +116,7 @@ for f in sorted(glob.glob(os.path.join(root, 'sites/demos/*.json'))):
     demos.append({
         'id': did, 'type': c['type'], 'letter': letter, 'loc': loc, 'who': who, 'market': c['market'], 'lang': LANG[loc],
         'preset': c['preset'], 'angle': c.get('angle', ''), 'pages': len(files), 'kb': round(max(sizes) / 1024, 1),
-        'link': f'review/{did}/index.html' if LOCAL and os.path.isfile(os.path.join(root, 'dist/review', did, 'index.html')) else (None if LOCAL else links.get(did)), 'extra': extra, 'sample': bool(c.get('demo')),
+        'link': f'review/{did}/index.html' if LOCAL and os.path.isfile(os.path.join(root, 'dist/review', did, 'index.html')) else (None if LOCAL else links.get(did)), 'extra': extra, 'prod': demo_products(c), 'sample': bool(c.get('demo')),
         'title': (c.get('page') or c.get('meta', {}).get('home', {})).get('title', ''),
     })
 
@@ -104,7 +126,7 @@ for tid, phase, name, desc, status in TYPES:
     cards = []
     for d in items:
         angle = (d['angle'].replace('-', ' ').capitalize(), ANGLE_RU.get(d['angle'], d['angle'])) if d['angle'] else None
-        meta = [MARKET[d['market']], d['lang'], (d['preset'].replace('-', ' ').title(),) * 2] + ([angle] if angle else []) + d['extra']
+        meta = [MARKET[d['market']], d['lang'], (d['preset'].replace('-', ' ').title(),) * 2] + ([angle] if angle else []) + [tuple(' + '.join(PROD[p][i] for p in d['prod']) for i in (0, 1))] + d['extra']
         n = d['pages']
         pages = t(f'{n} page' + ('' if n == 1 else 's'), f'{n} ' + ru_plural(n, 'страница', 'страницы', 'страниц'))
         size = t(f'max {d["kb"]} KB', f'макс. {str(d["kb"]).replace(".", ",")} КБ')
@@ -112,7 +134,7 @@ for tid, phase, name, desc, status in TYPES:
         link = (f'<a class="open" href="{esc(d["link"])}" target="_blank" rel="noopener">{t("Open site" if multi else "Open page", "Открыть сайт" if multi else "Открыть страницу")}<span aria-hidden="true">↗</span></a>'
                 if d['link'] else f'<span class="open off">{t("Not published", "Не опубликовано")}</span>')
         cards.append(f'''
-      <article class="card" data-type="{tid}" data-market="{d['market']}">
+      <article class="card" data-type="{tid}" data-market="{d['market']}" data-prod=" {' '.join(d['prod'])} ">
         <div class="shots">
           <img class="desk" src="{SHOTS}{d['id']}-d.png" data-alt-en="Desktop view of {esc(d['who'])} demo {d['letter']}" data-alt-ru="Вид на компьютере: {esc(d['who'])}, демо {d['letter']}" alt="Desktop view of {esc(d['who'])} demo {d['letter']}" width="640" height="400" loading="lazy">
           <div class="phone"><img src="{SHOTS}{d['id']}-m.png" data-alt-en="Phone view" data-alt-ru="Вид на телефоне" alt="Phone view" width="416" height="624" loading="lazy"></div>
@@ -126,7 +148,7 @@ for tid, phase, name, desc, status in TYPES:
       </article>''')
     if not items:
         cards.append(f'''
-      <article class="card empty" data-type="{tid}" data-market="none">
+      <article class="card empty" data-type="{tid}" data-market="none" data-prod="">
         <div class="shots blank"><p>{t("No demo yet", "Демо пока нет")}</p></div>
         <div class="body"><p class="eyebrow">{t(f"Phase {phase}", f"Этап {phase}")}</p><h3>{t("Skipped for now", "Пока пропущено")}</h3>
           <p class="note">{t("The app blocks from Phase 2 and the multi-page plumbing from Phase 5 already exist, so this type mostly needs its page set and APK rules.",
@@ -203,16 +225,16 @@ for gid, gname, blocks in SEC_GROUPS:
         sec_blocks.append((gid, bl, en, SEC_RU.get(bl, en)))
         view = lambda x: 'gallery/section.html?' + urllib.parse.urlencode({'p': x['page'], 's': f"{bl}.{x['design']}", 'en': en, 'ru': SEC_RU.get(bl, en)})  # the section on its own
         tiles = ''.join(f'''
-          <figure class="dtile">
+          <figure class="dtile" data-prod="{design_product(bl, x['design'])}">
             <a class="shots" href="{esc(view(x))}" target="_blank" rel="noopener" title="{esc(x['page'])}">
               <img class="desk" src="{esc(x['desktop'])}" alt="{esc(en)}: {esc(x['design'])}" width="640" height="450" loading="lazy">
               <span class="phone"><img src="{esc(x['phone'])}" alt="" width="416" height="624" loading="lazy"></span>
             </a>
-            <figcaption><b>{esc(x['design'].replace('-', ' '))}</b><span class="dlinks"><a href="{esc(view(x))}" target="_blank" rel="noopener">{t("Open section", "Открыть секцию")} ↗</a><a class="dpage" href="{esc(x['page'])}" target="_blank" rel="noopener">{t("Whole page", "Вся страница")}</a></span></figcaption>
+            <figcaption><span class="dname"><b>{esc(x['design'].replace('-', ' '))}</b>{f'<span class="ptag">{t(*PROD[design_product(bl, x["design"])])}</span>' if design_product(bl, x['design']) in PROD else ''}</span><span class="dlinks"><a href="{esc(view(x))}" target="_blank" rel="noopener">{t("Open section", "Открыть секцию")} ↗</a><a class="dpage" href="{esc(x['page'])}" target="_blank" rel="noopener">{t("Whole page", "Вся страница")}</a></span></figcaption>
           </figure>''' for x in designs)
         cards_.append(f'''
       <article class="scard" data-group="{gid}" data-block="{bl}" data-types=" {' '.join(types_)} " data-share="{'many' if len(types_) > 1 else 'one'}">
-        <header class="shead"><h3>{t(en, SEC_RU.get(bl, en))}</h3><span class="sshare{' many' if len(types_) > 1 else ''}">{share}</span><span class="scount">{t(f"{len(designs)} of {n} designs", f"{len(designs)} из {n} " + ru_plural(n, 'дизайна', 'дизайнов', 'дизайнов'))}</span></header>
+        <header class="shead"><h3>{t(en, SEC_RU.get(bl, en))}</h3><span class="sshare{' many' if len(types_) > 1 else ''}">{share}</span><span class="scount"><span data-dn>{len(designs)}</span> {t(f"of {n} designs", f"из {n} " + ru_plural(n, 'дизайна', 'дизайнов', 'дизайнов'))}</span></header>
         <ul class="meta">{''.join(f'<li>{w}</li>' for w in where)}</ul>
         <div class="dgrid">{tiles}
         </div>
@@ -227,6 +249,7 @@ SEC_VIEW = f'''
   <div id="secview" hidden>
     <div class="filters sfilters" role="group" aria-label="Filter sections / Фильтр секций">
       <div class="frow"><span class="lbl">{t("Site type", "Тип сайта")}</span>{''.join(f'<button type="button" class="chip" data-sfilter="type" data-value="{x[0]}" aria-pressed="false">{t(*x[2])}</button>' for x in TYPES if x[0] in sec_types)}</div>
+      <div class="frow"><span class="lbl">{t("Product", "Продукт")}</span>{''.join(f'<button type="button" class="chip" data-sfilter="prod" data-value="{k}" aria-pressed="false">{t(*n)}</button>' for k, n in [*PROD.items(), ('any', ('Fits any product', 'Для любого продукта'))])}</div>
       <div class="frow"><span class="lbl">{t("Section type", "Тип секции")}</span>{''.join(f'<button type="button" class="chip" data-sfilter="group" data-value="{g[0]}" aria-pressed="false">{t(*g[1])}</button>' for g in SEC_GROUPS if any(b in sec_by for b in g[2]))}</div>
       <div class="frow"><span class="lbl">{t("Section", "Секция")}</span><select id="sblock" class="ssel" aria-label="Section / Секция"><option value="" data-en="All sections" data-ru="Все секции">All sections</option>{''.join(f'<option value="{b}" data-group="{g}" data-en="{esc(en_)}" data-ru="{esc(ru_)}">{esc(en_)}</option>' for g, b, en_, ru_ in sec_blocks)}</select></div>
       <div class="frow"><span class="lbl">{t("Use", "Где")}</span><button type="button" class="chip" data-sfilter="share" data-value="many" aria-pressed="false">{t("Shared by several types", "Общие для нескольких типов")}</button><button type="button" class="chip" data-sfilter="share" data-value="one" aria-pressed="false">{t("One type only", "Только у одного типа")}</button><span class="scount" id="sshown"></span><button type="button" class="clear" id="sclear" hidden>{t("Show all", "Показать все")}</button></div>
@@ -238,13 +261,14 @@ VIEW_SWITCH = f'''<div class="seg" role="group" aria-label="View / Вид"><butt
 
 markets = sorted({d['market'] for d in demos}, key=lambda m: list(MARKET).index(m))
 chips_type = ''.join(f'<button type="button" class="chip" data-filter="type" data-value="{x[0]}" aria-pressed="false">{t(*x[2])}</button>' for x in TYPES)
+chips_prod = ''.join(f'<button type="button" class="chip" data-filter="prod" data-value="{k}" aria-pressed="false">{t(*n)}</button>' for k, n in PROD.items())
 chips_market = ''.join(f'<button type="button" class="chip" data-filter="market" data-value="{m}" aria-pressed="false">{t(*MARKET[m])}</button>' for m in markets)
 n_pages = sum(d['pages'] for d in demos)
 n_types = len(TYPES); n_built = len({d['type'] for d in demos}); n_demos = len(demos); n_langs = len({d['lang'] for d in demos})
 
 DARK = '--bg: #111417; --paper: #1A1E23; --ink: #E8ECEF; --muted: #9AA3AD; --line: #2C333A; --accent: #5CC4B2; --accent-soft: #163631; --warn: #F2C266; --warn-soft: #3A2E12; --off: #7D8690; color-scheme: dark;'
 page = f'''<title>WebNets Gallery</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:viewport-fit-sides" content="cover">{chr(10) + '<meta name="viewport" content="width=device-width, initial-scale=1">' if LOCAL else ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap&subset=cyrillic">
@@ -343,6 +367,8 @@ html:not([data-gview="sections"]) .only-sections, html[data-gview="sections"] .o
 .dtile .shots {{ display: block; border: 1px solid var(--line); border-radius: 10px; }}
 .dtile figcaption {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }}
 .dtile figcaption b {{ text-transform: capitalize; }}
+.dname {{ display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }}
+.ptag {{ font: 500 11px/1 var(--f-body); color: var(--accent); background: var(--accent-soft); padding: 4px 7px; border-radius: 4px; white-space: nowrap; }}
 .dtile figcaption a {{ color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }}
 .dlinks {{ display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 14px; }}
 .dtile figcaption a.dpage {{ color: var(--muted); font-weight: 500; font-size: 13px; }}
@@ -397,6 +423,7 @@ html:not([data-gview="sections"]) .only-sections, html[data-gview="sections"] .o
   <div class="viewbar">{VIEW_SWITCH}</div>
   <div class="filters" role="group" aria-label="Filter demos / Фильтр демо">
     <div class="frow"><span class="lbl">{t("Type", "Тип")}</span>{chips_type}</div>
+    <div class="frow"><span class="lbl">{t("Product", "Продукт")}</span>{chips_prod}</div>
     <div class="frow"><span class="lbl">{t("Market", "Рынок")}</span>{chips_market}<button type="button" class="clear" id="clear" hidden>{t("Show all", "Показать все")}</button></div>
   </div>
   <p class="none-msg" id="none" hidden>{t("No demo matches these filters.", "Нет демо под эти фильтры.")} <button type="button" class="clear" id="clear2">{t("Show all", "Показать все")}</button></p>
@@ -436,7 +463,7 @@ html:not([data-gview="sections"]) .only-sections, html[data-gview="sections"] .o
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {{ b.addEventListener('click', function () {{ setLang(b.dataset.setLang, true); }}); }});
   document.querySelectorAll('[data-set-theme]').forEach(function (b) {{ b.addEventListener('click', function () {{ setTheme(b.dataset.setTheme, true); }}); }});
 
-  var state = {{ type: null, market: null }};
+  var state = {{ type: null, market: null, prod: null }};
   var chips = document.querySelectorAll('.chip[data-filter]');
   var cards = document.querySelectorAll('.card');
   var sections = document.querySelectorAll('.type');
@@ -445,12 +472,13 @@ html:not([data-gview="sections"]) .only-sections, html[data-gview="sections"] .o
   function apply() {{
     var shown = 0;
     cards.forEach(function (c) {{
-      var ok = (!state.type || c.dataset.type === state.type) && (!state.market || c.dataset.market === state.market);
+      var ok = (!state.type || c.dataset.type === state.type) && (!state.market || c.dataset.market === state.market)
+        && (!state.prod || c.dataset.prod.indexOf(' ' + state.prod + ' ') >= 0);
       c.hidden = !ok; if (ok) shown++;
     }});
     sections.forEach(function (s) {{ s.hidden = !s.querySelector('.card:not([hidden])'); }});
     chips.forEach(function (b) {{ b.setAttribute('aria-pressed', String(state[b.dataset.filter] === b.dataset.value)); }});
-    clear.hidden = !state.type && !state.market;
+    clear.hidden = !state.type && !state.market && !state.prod;
     none.hidden = shown > 0;
   }}
   chips.forEach(function (b) {{
@@ -460,7 +488,7 @@ html:not([data-gview="sections"]) .only-sections, html[data-gview="sections"] .o
       apply();
     }});
   }});
-  function reset() {{ state = {{ type: null, market: null }}; apply(); }}
+  function reset() {{ state = {{ type: null, market: null, prod: null }}; apply(); }}
   var filters = document.querySelector('.filters'), siteview = document.getElementById('siteview'), secview = document.getElementById('secview');
   function setView(v, save) {{
     if (!secview) return;
@@ -475,16 +503,18 @@ html:not([data-gview="sections"]) .only-sections, html[data-gview="sections"] .o
   setView(/^#(sections|s-)/.test(location.hash) ? 'sections' : (load('sxg-view') || 'sites'), false);
   clear.addEventListener('click', reset);
   // "By section" filters: site type, section type (group), one section, shared or one type only
-  var sst = {{ type: null, group: null, share: null, block: '' }}, sel = document.getElementById('sblock');
+  var sst = {{ type: null, prod: null, group: null, share: null, block: '' }}, sel = document.getElementById('sblock');
   function fits(c, skipBlock) {{
     return (!sst.type || c.dataset.types.indexOf(' ' + sst.type + ' ') >= 0) && (!sst.group || c.dataset.group === sst.group)
-      && (!sst.share || c.dataset.share === sst.share) && (skipBlock || !sst.block || c.dataset.block === sst.block);
+      && (!sst.share || c.dataset.share === sst.share) && (!sst.prod || c.querySelector('.dtile[data-prod="' + sst.prod + '"]')) && (skipBlock || !sst.block || c.dataset.block === sst.block);
   }}
   function sapply() {{
     var shown = 0, designs = 0;
     document.querySelectorAll('.scard').forEach(function (c) {{
       var ok = fits(c, false);
-      c.hidden = !ok; if (ok) {{ shown++; designs += c.querySelectorAll('.dtile').length; }}
+      c.querySelectorAll('.dtile').forEach(function (d) {{ d.hidden = !!sst.prod && d.dataset.prod !== sst.prod; }});
+      c.querySelector('[data-dn]').textContent = c.querySelectorAll('.dtile:not([hidden])').length;
+      c.hidden = !ok; if (ok) {{ shown++; designs += c.querySelectorAll('.dtile:not([hidden])').length; }}
     }});
     document.querySelectorAll('.sgroup').forEach(function (g) {{
       var n = g.querySelectorAll('.scard:not([hidden])').length;
@@ -495,7 +525,7 @@ html:not([data-gview="sections"]) .only-sections, html[data-gview="sections"] .o
     }});
     document.querySelectorAll('[data-sfilter]').forEach(function (b) {{ b.setAttribute('aria-pressed', String(sst[b.dataset.sfilter] === b.dataset.value)); }});
     document.getElementById('snone').hidden = shown > 0;
-    document.getElementById('sclear').hidden = !sst.type && !sst.group && !sst.share && !sst.block;
+    document.getElementById('sclear').hidden = !sst.type && !sst.prod && !sst.group && !sst.share && !sst.block;
     window.sxgShown = [shown, designs]; window.sxgCount();
   }}
   window.sxgCount = function () {{
@@ -513,7 +543,7 @@ html:not([data-gview="sections"]) .only-sections, html[data-gview="sections"] .o
       }});
     }});
     sel.addEventListener('change', function () {{ sst.block = sel.value; sapply(); }});
-    document.getElementById('sclear').addEventListener('click', function () {{ sst = {{ type: null, group: null, share: null, block: '' }}; sel.value = ''; sapply(); }});
+    document.getElementById('sclear').addEventListener('click', function () {{ sst = {{ type: null, prod: null, group: null, share: null, block: '' }}; sel.value = ''; sapply(); }});
     sapply();
   }}
   document.getElementById('clear2').addEventListener('click', reset);

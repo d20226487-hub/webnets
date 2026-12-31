@@ -319,3 +319,5 @@ for (b, v), x in sorted(found.items()):
                     'desktop': f"gallery/sections/{x['name']}-d.png", 'phone': f"gallery/sections/{x['name']}-m.png"})
 json.dump(catalog, open('dist/gallery/sections.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f'{len(catalog)} section designs pictured ({len({c["block"] for c in catalog})} blocks) in {OUT}')
+sys.stdout.flush()
+subprocess.run([sys.executable, 'build/gallery.py', '--local'], check=True)  # the page lists the pictures: always rebuilt with them
